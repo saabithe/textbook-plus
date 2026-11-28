@@ -3997,6 +3997,78 @@ export const CATALOG: CatalogEntry[] = [
     "renderable": true
   },
   {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#AdvantagePanel",
+    "name": "AdvantagePanel",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#CauseEffectStrip",
+    "name": "CauseEffectStrip",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#CautionNote",
+    "name": "CautionNote",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#InstrumentOverview",
+    "name": "InstrumentOverview",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#MagnificationCasePair",
+    "name": "MagnificationCasePair",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#RevisionSheet",
+    "name": "RevisionSheet",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#StagePair",
+    "name": "StagePair",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/OpticalInstrumentsPanels.tsx#WorkedFlow",
+    "name": "WorkedFlow",
+    "path": "content/physics/OpticalInstrumentsPanels.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
     "id": "content/physics/OscillationPlayer.tsx#OscillationPlayer",
     "name": "OscillationPlayer",
     "path": "content/physics/OscillationPlayer.tsx",
