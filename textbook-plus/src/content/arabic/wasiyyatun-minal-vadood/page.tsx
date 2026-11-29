@@ -180,63 +180,59 @@ const ESSAY_POCKETS: PocketItem[] = [
   {
     id: "childrens-rights",
     icon: "👨‍👩‍👧",
-    label: "حُقُوقُ الأَوْلاَدِ · Children's Rights",
+    label: "حقوق الأولاد · Rights of Children",
     note: "4 writing lines",
     content: (
       <EssayLines
         lines={[
           {
-            arabic: "تُعْتَبَرُ حُقُوقُ الأَوْلاَدِ مِنْ أَهَمِّ الحُقُوقِ فِي الإِسْلاَمِ وَالمُجْتَمَعِ.",
+            arabic: "للأولاد حقوق شرعية يجب حصولها من الوالدين والأقرباء والأوصياء والمجتمع والحكومة.",
             english:
-              "Children's rights are considered among the most important rights in Islam and society.",
+              "Children have legitimate rights that must be fulfilled by parents, relatives, guardians, society, and the government.",
           },
           {
-            arabic:
-              "يَجِبُ عَلَى الآبَاءِ تَأْمِينُ الرِّعَايَةِ وَالتَّرْبِيَةِ الصَّالِحَةِ وَالتَّعْلِيمِ لِلأَطْفَالِ.",
-            english:
-              "Parents must ensure proper care, good upbringing, and education for children.",
+            arabic: "ومن حقوقهم الأصليّة الطعام واللباس والمسكن.",
+            english: "Among their basic rights are food, clothing, and shelter.",
           },
           {
-            arabic: "حَرَّمَ اللهُ تَعَالَى قَتْلَ الأَوْلاَدِ أَوْ إِهْمَالَهُمْ خَشْيَةَ الفَقْرِ.",
+            arabic: "وكذا لا ينكر في أن من حقوقهم الود والتربية وحفظ العرض والدم والمال،",
             english:
-              "Allah Almighty prohibited killing children or neglecting them out of fear of poverty.",
+              "Likewise, it is undeniable that their rights include love, upbringing/education, and the protection of honor, life (blood), and wealth,",
           },
           {
-            arabic:
-              "تَأْمِينُ الحِمَايَةِ وَالمَحَبَّةِ لِلأَوْلاَدِ يَبْنِي مُجْتَمَعًا قَوِيًّا وَمُتَمَاسِكًا.",
+            arabic: "فيلزم على هؤلاء أداء هذه الحقوق في أحسن صورته حق الأداء.",
             english:
-              "Providing protection and love for children builds a strong and cohesive society.",
+              "Therefore, it is obligatory upon these (guardians/society) to fulfill these rights in the best possible manner.",
           },
         ]}
       />
     ),
   },
   {
-    id: "orphan-care",
-    icon: "🫱",
-    label: "كَفَالَةُ اليَتِيمِ · Caring for Orphans",
+    id: "suicide",
+    icon: "🕊️",
+    label: "قتل النفس / الانتحار · Suicide / Killing Oneself",
     note: "4 writing lines",
     content: (
       <EssayLines
         lines={[
           {
-            arabic: "تُعَدُّ كَفَالَةُ اليَتِيمِ مِنْ أَعْظَمِ الأَعْمَالِ الخَيْرِيَّةِ فِي المُجْتَمَعِ.",
-            english: "Caring for an orphan is considered one of the greatest charitable deeds in society.",
-          },
-          {
-            arabic: "حَثَّ الإِسْلاَمُ عَلَى حِمَايَةِ أَمْوَالِ اليَتَامَى وَعَدَمِ الإِسَاءَةِ إِلَيْهِمْ.",
-            english: "Islam encouraged the protection of orphans' property and forbade mistreating them.",
-          },
-          {
-            arabic: "قَالَ اللهُ تَعَالَى: «وَلَا تَقْرَبُوا مَالَ الْيَتِيمِ إِلَّا بِالَّتِي هِيَ أَحْسَنُ».",
+            arabic: "الحياة نعمة عظيمة من الله تبارك وتعالى، وحرّمها الله تعالى حق الاحترام.",
             english:
-              'Allah Almighty said: "And do not approach the property of an orphan except in the best manner."',
+              "Life is a great blessing from Allah (Blessed and Exalted), and Allah has made it sacred and worthy of true respect.",
           },
           {
-            arabic:
-              "تَوْفِيرُ الرِّعَايَةِ لِلْيَتِيمِ يَضْمَنُ لَهُ المَسْتَقْبَلَ الكَرِيمَ وَيُعَزِّزُ التَّكَافُلَ.",
+            arabic: "وهو الله الذي خلق الموت والحياة وليس لأحد سواه القضاء عليه.",
+            english: "It is Allah who created death and life, and no one besides Him has the right to end it.",
+          },
+          {
+            arabic: "فواجب علينا أن نحترم الروح والحياة حق الاحترام.",
+            english: "So it is obligatory upon us to respect the soul and life with the respect it deserves.",
+          },
+          {
+            arabic: "وليس لأحد اتلاف روح نفسه أيضا لأي سبب كانت الفقر والمرض وغيرها.",
             english:
-              "Providing care for orphans guarantees them a dignified future and strengthens social solidarity.",
+              "And no one has the right to destroy their own soul either, for any reason whatsoever—such as poverty, illness, or anything else.",
           },
         ]}
       />
@@ -245,56 +241,66 @@ const ESSAY_POCKETS: PocketItem[] = [
   {
     id: "wealth",
     icon: "⚖️",
-    label: "تَصَرُّفُ الأَمْوَالِ · Financial Responsibility",
-    note: "4 writing lines",
+    label: "تصرف الأموال · Spending / Management of Wealth",
+    note: "5 writing lines",
     content: (
       <EssayLines
         lines={[
           {
-            arabic: "يُعَدُّ التَّصَرُّفُ السَّلِيمُ فِي الأَمْوَالِ وَاجِبًا أَخْلاَقِيًّا وَاجْتِمَاعِيًّا.",
-            english: "Proper management of wealth is an ethical and social duty.",
-          },
-          {
-            arabic: "أَمَرَ الإِسْلاَمُ بِالعَدْلِ فِي الكَيْلِ وَالمِيزَانِ وَعَدَمِ الغَشِّ فِي التِّجَارَةِ.",
-            english: "Islam commanded justice in weights and measures and forbade cheating in trade.",
-          },
-          {
-            arabic: "يَجِبُ تَجَنُّبُ التَّبْذِيرِ وَالإِسْرَافِ وَأَكْلِ أَمْوَالِ النَّاسِ بِالبَاطِلِ.",
+            arabic: "المال نعمة عظيمة من الله تبارك وتعالى، يعطي لمن يشاء من عباده،",
             english:
-              "Extravagance, wastefulness, and wrongfully consuming people's wealth must be avoided.",
+              "Wealth is a great blessing from Allah (Blessed and Exalted), which He gives to whomever He wills among His servants,",
           },
           {
-            arabic: "الإِنْفَاقُ الحَكِيمُ يُسَاهِمُ فِي اسْتِقْرَارِ الاَقْتِصَادِ وَرَفَاهِيَةِ المُجْتَمَعِ.",
-            english: "Wise spending contributes to economic stability and social welfare.",
+            arabic: "ولكن الله هو المالك الحقيق لهذه الأموال كلّها،",
+            english: "However, Allah is the true Owner of all this wealth,",
+          },
+          {
+            arabic: "فواجب على كل من حصل عليها حفظها حق الحفاظ والتصرف بها كما يحبه الله ويرضى،",
+            english:
+              "Thus, it is obligatory upon everyone who acquires it to safeguard it properly and spend/manage it in ways that Allah loves and is pleased with,",
+          },
+          {
+            arabic: "وكذا نكتسبها في سبيل الخير والصلاح أيضا.",
+            english: "And similarly, we must earn it through good and righteous means as well.",
+          },
+          {
+            arabic:
+              "وحينما ننفق هذا المال لصلاحيتنا ولصلاحية الأسرة والعائلة والمجتمع أيضا، لا سيما لصلاحية الفقراء والبئسين.",
+            english:
+              "And when we spend this wealth, it should be for our own benefit, and for the benefit of the family, household, and society as well—especially for the welfare of the poor and the needy.",
           },
         ]}
       />
     ),
   },
   {
-    id: "sanctity-of-life",
-    icon: "🕊️",
-    label: "قَتْلُ النَّفْسِ · Sanctity of Life",
+    id: "orphan-care",
+    icon: "🫱",
+    label: "كفالة اليتيم · Caring for the Orphan",
     note: "4 writing lines",
     content: (
       <EssayLines
         lines={[
           {
-            arabic: "حَرَّمَ اللهُ تَعَالَى قَتْلَ النَّفْسِ البَشَرِيَّةِ بِغَيْرِ حَقٍّ.",
-            english: "Allah Almighty forbade taking innocent human life without legal justification.",
-          },
-          {
-            arabic: "تُعْتَبَرُ الحَيَاةُ هَدِيَّةً إِلهِيَّةً مُقَدَّسَةً يَجِبُ الحِفَاظُ عَلَيْهَا.",
-            english: "Life is considered a sacred divine gift that must be preserved.",
-          },
-          {
-            arabic: "حَذَّرَ النَّبِيُّ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ مِنَ الاِنْتِحَارِ وَإِذَايَةِ النَّفْسِ.",
-            english: "The Prophet (peace be upon him) warned against suicide and harming oneself.",
-          },
-          {
-            arabic: "حِمَايَةُ أَرْوَاحِ النَّاسِ تُشَكِّلُ أَسَاسَ الأَمْنِ وَالأَمَانِ فِي المُجْتَمَعِ.",
+            arabic: "اليتيم من مات أبوه أو أمه صغير حتّى يصير بالغا أشدا مكلفا،",
             english:
-              "Protecting human lives forms the foundation of peace and security in society.",
+              "An orphan is one whose father or mother dies while they are young, until they reach maturity, full strength, and legal accountability.",
+          },
+          {
+            arabic: "الاسلام يحرضنا على كفالة الأيتام وتربيتهم وحمايتهم كما نربي أولادنا وأطفالنا،",
+            english:
+              "Islam encourages us to sponsor/care for orphans, raise them, and protect them just as we raise our own children,",
+          },
+          {
+            arabic: "ونسدّ لهم حاجاتهم ونلاطف لهم حتى لا يشعرون بحزن ولا مشقة في حياتهم،",
+            english:
+              "And to fulfill their needs and treat them with kindness so they do not feel sadness or hardship in their lives,",
+          },
+          {
+            arabic: "يرى الاسلام كفالة اليتيم شيئا هاما يسبب دخول الجنة، وازعاجهم ذنبا عظيما.",
+            english:
+              "Islam views caring for an orphan as a vital act that leads to entering Paradise, and harming/distressing them as a major sin.",
           },
         ]}
       />
@@ -505,7 +511,7 @@ export default function WasiyyatunPage() {
         Essay Helper Lines
       </h2>
       <p dir="ltr" className="translation !mb-4 !font-semibold !text-foreground/80">
-        Four topics — four lines each
+        Four topics — Arabic line with English translation
       </p>
       <PocketGrid items={ESSAY_POCKETS} title="Essay helper lines" columns={2} />
     </div>
