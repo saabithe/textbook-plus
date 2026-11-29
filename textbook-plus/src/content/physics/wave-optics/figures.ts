@@ -6,20 +6,28 @@
  */
 import {
   add,
+  angleOf,
   arcPoints,
   dir,
+  dist,
+  mid,
   mul,
+  rad,
   vec,
   type Vec,
 } from "../../../components/content/physics/diagram/geometry.ts";
 import {
+  angleMark,
   arrow,
   circle,
   dot,
   label,
   line,
+  normal,
+  polygon,
   rightAngle,
   s,
+  tick,
   type FigureSpec,
   type Stroke,
 } from "../../../components/content/physics/diagram/scene.ts";
@@ -246,6 +254,201 @@ export const pyqWavefrontSketches: FigureSpec = {
   ],
 };
 
+/* ------------------------------------------------------------------ */
+/* 10.3 — Huygens verification of reflection and refraction            */
+/* ------------------------------------------------------------------ */
+
+/** Reflection: BE is the surface; DE and BF are the equal paths in time t. */
+const reflectionIncidence = 55;
+const reflectionPath = 34;
+const reflectionSurface = reflectionPath / Math.sin(rad(reflectionIncidence));
+const reflectionB = at(42, 16);
+const reflectionE = add(reflectionB, vec(reflectionSurface, 0));
+const reflectionD = add(
+  reflectionE,
+  mul(dir(reflectionIncidence - 90), -reflectionPath),
+);
+const reflectionF = add(reflectionB, mul(dir(90 - reflectionIncidence), reflectionPath));
+
+export const reflectionWavefrontConstruction: FigureSpec = {
+  id: "huygens-reflection-wavefront-construction",
+  title: "Huygens construction for reflection at a plane surface",
+  alt: "BE is a horizontal reflecting surface; BD and EF are wavefronts, while DE and BF are equal paths marked with matching ticks. Normals at B and E show equal angles i and r.",
+  caption:
+    "BD ⟂ incident ray, EF ⟂ reflected ray. In time t, DE = BF = vt; the right triangles BDE and EFB share BE, so they are congruent.",
+  frame: { width: 140, height: 72 },
+  elements: [
+    line(reflectionB, reflectionE, s("ink", 1.4)),
+    ...Array.from({ length: 7 }, (_, k) => {
+      const p = add(reflectionB, mul(vec(reflectionSurface, 0), (k + 0.5) / 7));
+      return line(p, add(p, vec(-1.4, -2.4)), GUIDE);
+    }),
+    ...normal(reflectionB, 90, 13, { text: "normal", labelShift: vec(-12, 3) }),
+    ...normal(reflectionE, 90, 13),
+    line(reflectionB, reflectionD, WAVEFRONT),
+    line(reflectionE, reflectionF, WAVEFRONT),
+    arrow(reflectionD, reflectionE, s("hot", 0.9)),
+    arrow(reflectionB, reflectionF, s("ok", 0.9)),
+    tick(mid(reflectionD, reflectionE), angleOf(reflectionD, reflectionE), 1.8, s("warn", 1)),
+    tick(mid(reflectionB, reflectionF), angleOf(reflectionB, reflectionF), 1.8, s("warn", 1)),
+    tick(add(reflectionB, mul(vec(reflectionSurface, 0), 0.38)), 0, 1.5, s("ink", 0.8)),
+    tick(add(reflectionB, mul(vec(reflectionSurface, 0), 0.62)), 0, 1.5, s("ink", 0.8)),
+    rightAngle(reflectionD, angleOf(reflectionD, reflectionB), angleOf(reflectionD, reflectionE), 3.2),
+    rightAngle(reflectionF, angleOf(reflectionF, reflectionB), angleOf(reflectionF, reflectionE), 3.2),
+    ...angleMark(reflectionB, 0, reflectionIncidence, { r: 7, label: "i", labelR: 10.2, color: "hot" }),
+    ...angleMark(reflectionE, 180 - reflectionIncidence, 180, { r: 7, label: "r", labelR: 10.2, color: "hot" }),
+    dot(reflectionB, 1.4, "ink"),
+    dot(reflectionE, 1.4, "ink"),
+    dot(reflectionD, 1.4, "ink"),
+    dot(reflectionF, 1.4, "ink"),
+    label(add(reflectionB, vec(-3, -3.5)), "B", { anchor: "end", size: 3.2 }),
+    label(add(reflectionE, vec(3, -3.5)), "E", { anchor: "start", size: 3.2 }),
+    label(add(reflectionD, vec(-3.4, 3.6)), "D", { anchor: "end", size: 3.2 }),
+    label(add(reflectionF, vec(3.4, 3.6)), "F", { anchor: "start", size: 3.2 }),
+    label(add(mid(reflectionB, reflectionD), vec(-3.5, 0)), "BD", { anchor: "end", size: 2.8, color: "ray" }),
+    label(add(mid(reflectionE, reflectionF), vec(3.5, 0)), "EF", { anchor: "start", size: 2.8, color: "ray" }),
+    label(mid(reflectionB, reflectionE), "BE · reflecting surface", { anchor: "middle", size: 2.7, color: "muted" }),
+    label(at(62, 51), "BF = DE = vt", { anchor: "middle", size: 2.9, color: "warn" }),
+  ],
+  checks: [
+    { kind: "reflect", i: reflectionIncidence, r: reflectionIncidence },
+    {
+      kind: "value",
+      label: "BF = DE = vt",
+      actual: Math.abs(dist(reflectionB, reflectionF) - dist(reflectionD, reflectionE)),
+      expected: 0,
+      tol: 1e-9,
+    },
+    {
+      kind: "value",
+      label: "surface length BE = vt / sin i",
+      actual: reflectionSurface,
+      expected: reflectionPath / Math.sin(rad(reflectionIncidence)),
+      tol: 1e-9,
+    },
+  ],
+};
+
+/** Coplanarity: a translucent plane cuts the board and carries both rays. */
+const coplanarO = at(78, 25);
+const coplanarIncident = at(44, 58);
+const coplanarReflected = at(112, 58);
+
+export const reflectionCoplanarity: FigureSpec = {
+  id: "huygens-reflection-coplanarity",
+  title: "Reflection rays and normal share one plane",
+  alt: "A board plane in perspective, with a reflecting surface on it. A translucent common plane carries the incident ray, reflected ray and normal through the same point.",
+  caption: "Incident ray, reflected ray and normal lie in the same plane.",
+  frame: { width: 150, height: 80 },
+  elements: [
+    polygon(
+      [at(16, 18), at(104, 18), at(136, 32), at(48, 32)],
+      { stroke: s("muted", 0.5), fill: "muted" },
+    ),
+    polygon(
+      [coplanarIncident, at(78, 68), coplanarReflected, coplanarO],
+      { stroke: s("ray", 0.4), fill: "ray" },
+    ),
+    line(at(42, 25), at(116, 25), s("ink", 1.3)),
+    line(coplanarO, at(78, 65), s("muted", 0.4, "dash")),
+    arrow(coplanarIncident, coplanarO, s("hot", 0.9)),
+    arrow(coplanarO, coplanarReflected, s("ok", 0.9)),
+    dot(coplanarO, 1.6, "ink"),
+    label(at(22, 36), "board plane", { anchor: "start", size: 2.8, color: "muted" }),
+    label(at(78, 19), "reflecting surface", { anchor: "middle", size: 2.8, color: "ink" }),
+    label(at(82, 55), "normal", { anchor: "start", size: 2.8, color: "muted" }),
+    label(at(45, 63), "incident ray", { anchor: "middle", size: 2.8, color: "hot" }),
+    label(at(113, 63), "reflected ray", { anchor: "middle", size: 2.8, color: "ok" }),
+    label(at(78, 73), "common plane", { anchor: "middle", size: 2.9, color: "ray" }),
+    label(add(coplanarO, vec(-4, 5)), "O", { anchor: "end", size: 3 }),
+  ],
+};
+
+/** Refraction: a wavelet in the denser medium is smaller than the path in medium 1. */
+const refractionI = 45;
+const refractionN1 = 1;
+const refractionN2 = 1.5;
+const refractionR =
+  (Math.asin((refractionN1 * Math.sin(rad(refractionI))) / refractionN2) * 180) / Math.PI;
+const refractionHypotenuse = 70;
+const refractionB = at(45, 42);
+const refractionF = add(refractionB, vec(refractionHypotenuse, 0));
+const refractionD = add(refractionB, vec(
+  refractionHypotenuse * Math.cos(rad(refractionI)) ** 2,
+  refractionHypotenuse * Math.cos(rad(refractionI)) * Math.sin(rad(refractionI)),
+));
+const refractionE = add(refractionB, vec(
+  refractionHypotenuse * Math.sin(rad(refractionR)) ** 2,
+  -refractionHypotenuse * Math.sin(rad(refractionR)) * Math.cos(rad(refractionR)),
+));
+const refractionWaveletR = refractionHypotenuse * Math.sin(rad(refractionR));
+
+export const refractionWavefrontConstruction: FigureSpec = {
+  id: "huygens-refraction-wavefront-construction",
+  title: "Huygens construction for refraction into a denser medium",
+  alt: "A horizontal boundary BF separates a rarer medium above from a denser medium below. The incident wavefront BD meets the boundary at B; the secondary wavelet in medium 2 reaches only E, and the tangent EF is the refracted wavefront.",
+  caption:
+    "In time t, DF = v₁t and BE = v₂t. Since v₁ > v₂, the wavelet radius BE is shorter than DF; EF is the refracted wavefront.",
+  frame: { width: 150, height: 96 },
+  elements: [
+    line(at(12, 42), at(140, 42), s("ink", 1.4)),
+    ...Array.from({ length: 9 }, (_, k) => {
+      const x = 14 + k * 15;
+      return line(at(x, 42), at(x - 1.4, 39.6), GUIDE);
+    }),
+    circle(refractionB, refractionWaveletR, { stroke: WAVELET, fill: null }),
+    line(refractionB, refractionD, WAVEFRONT),
+    line(refractionE, refractionF, WAVEFRONT),
+    arrow(refractionD, refractionF, s("hot", 0.9)),
+    arrow(refractionB, refractionE, s("ok", 0.9)),
+    rightAngle(refractionD, angleOf(refractionD, refractionB), angleOf(refractionD, refractionF), 3.2),
+    rightAngle(refractionE, angleOf(refractionE, refractionF), angleOf(refractionE, refractionB), 3.2),
+    ...angleMark(refractionB, 0, refractionI, { r: 7, label: "i", labelR: 10.2, color: "hot" }),
+    ...angleMark(refractionF, 180, 180 + refractionR, { r: 7, label: "r", labelR: 10.2, color: "hot" }),
+    dot(refractionB, 1.5, "ink"),
+    dot(refractionD, 1.5, "ink"),
+    dot(refractionE, 1.5, "ink"),
+    dot(refractionF, 1.5, "ink"),
+    label(add(refractionB, vec(-3, 3)), "B", { anchor: "end", size: 3.2 }),
+    label(add(refractionF, vec(3, 3)), "F", { anchor: "start", size: 3.2 }),
+    label(add(refractionD, vec(3, 3)), "D", { anchor: "start", size: 3.2 }),
+    label(add(refractionE, vec(-3, -3)), "E", { anchor: "end", size: 3.2 }),
+    label(add(mid(refractionB, refractionD), vec(-3.5, 0)), "BD", { anchor: "end", size: 2.8, color: "ray" }),
+    label(add(mid(refractionE, refractionF), vec(3.5, 0)), "EF", { anchor: "start", size: 2.8, color: "ray" }),
+    label(at(17, 88), "medium 1 · n₁, v₁", { anchor: "start", size: 2.8, color: "muted" }),
+    label(at(140, 88), "v₁ > v₂ · n₂ > n₁", { anchor: "end", size: 2.8, color: "muted" }),
+    label(at(17, 8), "medium 2 · n₂, v₂", { anchor: "start", size: 2.8, color: "muted" }),
+    label(at(105, 68), "DF = v₁t", { anchor: "start", size: 2.8, color: "hot" }),
+    label(at(39, 24), "BE = v₂t", { anchor: "end", size: 2.8, color: "ok" }),
+    label(at(20, 56), "secondary wavelet", { anchor: "start", size: 2.7, color: "ok" }),
+    label(at(79, 47), "boundary BF", { anchor: "middle", size: 2.7, color: "muted" }),
+  ],
+  checks: [
+    { kind: "snell", i: refractionI, r: refractionR, n1: refractionN1, n2: refractionN2 },
+    {
+      kind: "value",
+      label: "DF = v₁t",
+      actual: Math.hypot(refractionF.x - refractionD.x, refractionF.y - refractionD.y),
+      expected: refractionHypotenuse * Math.sin(rad(refractionI)),
+      tol: 1e-9,
+    },
+    {
+      kind: "value",
+      label: "BE = v₂t",
+      actual: refractionWaveletR,
+      expected: refractionHypotenuse * Math.sin(rad(refractionR)),
+      tol: 1e-9,
+    },
+    {
+      kind: "value",
+      label: "BE shorter than DF",
+      actual: refractionWaveletR,
+      expected: (refractionHypotenuse * Math.sin(rad(refractionI))) / refractionN2,
+      tol: 1e-9,
+    },
+  ],
+};
+
 export const WAVE_OPTICS_FIGURES: readonly FigureSpec[] = [
   corpuscularStream,
   expandingWavefront,
@@ -255,4 +458,7 @@ export const WAVE_OPTICS_FIGURES: readonly FigureSpec[] = [
   sphericalPlanePropagation,
   timeEvolution,
   pyqWavefrontSketches,
+  reflectionWavefrontConstruction,
+  reflectionCoplanarity,
+  refractionWavefrontConstruction,
 ];

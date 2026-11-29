@@ -21,6 +21,9 @@ import {
   expandingWavefront,
   huygensThreeSteps,
   pyqWavefrontSketches,
+  reflectionCoplanarity,
+  reflectionWavefrontConstruction,
+  refractionWavefrontConstruction,
   sphericalPlanePropagation,
   timeEvolution,
   wavefrontPropagation,
@@ -123,164 +126,6 @@ function Pyq({
       <p className="mt-2 text-base leading-relaxed text-foreground">{question}</p>
       <Expandable title="Show answer">{children}</Expandable>
     </div>
-  );
-}
-
-function RefractionHuygens() {
-  const hatch = [40, 90, 140, 190, 240, 290, 340, 380];
-  return (
-    <Figure
-      n="10.4"
-      caption="A plane wave AB falls at angle i on the surface PP′ between medium 1 (speed v₁) and medium 2 (speed v₂ < v₁). While B travels to C, the wavelet from A grows to AE; the tangent CE is the refracted wavefront, and it is tilted towards the normal."
-    >
-      <svg viewBox="0 0 410 215" className="h-auto w-full" role="img" aria-label="Refraction of a plane wavefront at a denser medium">
-        <line x1="18" y1="110" x2="392" y2="110" stroke={STRUCT} strokeWidth="2.2" />
-        {hatch.map((x) => (
-          <line key={x} x1={x} y1="110" x2={x - 12} y2="123" stroke={MUTED} strokeWidth="1" strokeOpacity="0.45" />
-        ))}
-        <Ray d="M 150 28 L 150 200" color={MUTED} dash="5 4" width={1.1} />
-        <Ray d="M 330 34 L 330 172" color={MUTED} dash="5 4" width={1.1} />
-        <circle cx="150" cy="110" r="76.4" fill="none" stroke={AMBER} strokeWidth="1.1" strokeDasharray="3 3" />
-        <Ray d="M 54 10 L 150 110" color={WAVE} width={1.9} />
-        <Ray d="M 255.6 21.4 L 330 110" color={WAVE} width={1.9} />
-        <Ray d="M 330 110 L 349 133" color={WAVE} width={1.2} dash="4 4" />
-        <Ray d="M 150 110 L 182.4 179.2" color={SECONDARY} width={1.9} />
-        <Ray d="M 150 110 L 255.6 21.4" color={VIOLET} width={2.4} />
-        <Ray d="M 330 110 L 182.4 179.2" color={VIOLET} width={2.4} />
-        <Arrow x={140} y={100} angle={140} color={WAVE} size={4} />
-        <Arrow x={170} y={148} angle={65} color={SECONDARY} size={4} />
-        <Ray d="M 330 80 A 30 30 0 0 0 311 87" color={AMBER} width={1.3} />
-        <Ray d="M 150 140 A 30 30 0 0 1 162.7 137.2" color={AMBER} width={1.3} />
-        <circle cx="150" cy="110" r="2.8" fill={STRUCT} />
-        <circle cx="330" cy="110" r="2.8" fill={STRUCT} />
-        <Lbl x={140} y={104} color={STRUCT}>A</Lbl>
-        <Lbl x={264} y={18} color={VIOLET}>B</Lbl>
-        <Lbl x={338} y={104} color={STRUCT}>C</Lbl>
-        <Lbl x={176} y={194} color={VIOLET}>E</Lbl>
-        <Lbl x={10} y={104} color={STRUCT}>P</Lbl>
-        <Lbl x={378} y={104} color={STRUCT}>P′</Lbl>
-        <Lbl x={316} y={72} color={AMBER}>i</Lbl>
-        <Lbl x={172} y={150} color={AMBER}>r</Lbl>
-        <Lbl x={34} y={48} anchor="start">medium 1 (v₁)</Lbl>
-        <Lbl x={34} y={152} anchor="start">medium 2 (v₂)</Lbl>
-        <Lbl x={262} y={58} anchor="start" size={9}>BC = v₁τ</Lbl>
-        <Lbl x={196} y={196} anchor="start" size={9}>AE = v₂τ</Lbl>
-      </svg>
-    </Figure>
-  );
-}
-
-function RarerRefraction() {
-  return (
-    <Figure
-      n="10.5"
-      caption="The same construction for a rarer second medium (v₂ > v₁). The refracted wavefront is now tilted away from the normal, so r > i — and at i = i_c the refracted ray would graze the surface (r = 90°)."
-    >
-      <svg viewBox="0 0 400 225" className="h-auto w-full" role="img" aria-label="Refraction of a plane wavefront at a rarer medium">
-        <line x1="18" y1="120" x2="382" y2="120" stroke={STRUCT} strokeWidth="2.2" />
-        <Ray d="M 130 40 L 130 190" color={MUTED} dash="5 4" width={1.1} />
-        <Ray d="M 290 40 L 290 190" color={MUTED} dash="5 4" width={1.1} />
-        <Ray d="M 44 22 L 130 120" color={WAVE} width={1.9} />
-        <Ray d="M 250 40.7 L 290 120" color={WAVE} width={1.9} />
-        <Ray d="M 130 120 L 208.4 200" color={SECONDARY} width={1.9} />
-        <Ray d="M 130 120 L 250 40.7" color={VIOLET} width={2.4} />
-        <Ray d="M 290 120 L 208.4 200" color={VIOLET} width={2.4} />
-        <Ray d="M 290 94 A 26 26 0 0 0 274.3 99" color={AMBER} width={1.3} />
-        <Ray d="M 130 146 A 26 26 0 0 1 148.2 138.6" color={AMBER} width={1.3} />
-        <circle cx="130" cy="120" r="2.8" fill={STRUCT} />
-        <circle cx="290" cy="120" r="2.8" fill={STRUCT} />
-        <Lbl x={120} y={114} color={STRUCT}>A</Lbl>
-        <Lbl x={256} y={36} color={VIOLET}>B</Lbl>
-        <Lbl x={298} y={114} color={STRUCT}>C</Lbl>
-        <Lbl x={202} y={214} color={VIOLET}>E</Lbl>
-        <Lbl x={278} y={88} color={AMBER}>i</Lbl>
-        <Lbl x={156} y={158} color={AMBER}>r</Lbl>
-        <Lbl x={26} y={60} anchor="start">medium 1 (v₁)</Lbl>
-        <Lbl x={26} y={164} anchor="start">medium 2 (v₂ &gt; v₁)</Lbl>
-        <Lbl x={210} y={140} anchor="start" size={9}>r &gt; i</Lbl>
-      </svg>
-    </Figure>
-  );
-}
-
-function ReflectionHuygens() {
-  const hatch = [70, 120, 170, 220, 270, 320, 370];
-  return (
-    <Figure
-      n="10.6"
-      caption="Reflection of the plane wavefront AB by the surface MN. While B reaches C, the wavelet from A grows to AE = BC; the tangent CE is the reflected wavefront. Triangles EAC and BAC are congruent, so i = r."
-    >
-      <svg viewBox="0 0 410 200" className="h-auto w-full" role="img" aria-label="Reflection of a plane wavefront at a plane surface">
-        <line x1="30" y1="150" x2="392" y2="150" stroke={STRUCT} strokeWidth="2.4" />
-        {hatch.map((x) => (
-          <line key={x} x1={x} y1="150" x2={x - 12} y2={163} stroke={MUTED} strokeWidth="1" strokeOpacity="0.45" />
-        ))}
-        <Ray d="M 110 60 L 110 150" color={MUTED} dash="5 4" width={1.1} />
-        <Ray d="M 330 60 L 330 150" color={MUTED} dash="5 4" width={1.1} />
-        <Ray d="M 26 40 L 110 150" color={WAVE} width={1.9} />
-        <Ray d="M 239.1 31.7 L 330 150" color={WAVE} width={1.9} />
-        <Ray d="M 110 150 L 200.9 31.7" color={SECONDARY} width={1.9} />
-        <Ray d="M 110 150 L 239.1 31.7" color={VIOLET} width={2.4} />
-        <Ray d="M 330 150 L 200.9 31.7" color={VIOLET} width={2.4} />
-        <Arrow x={272} y={75} angle={129} color={WAVE} size={4} />
-        <Arrow x={150} y={98} angle={-50} color={SECONDARY} size={4} />
-        <Ray d="M 330 120 A 30 30 0 0 0 311 127" color={AMBER} width={1.3} />
-        <Ray d="M 110 120 A 30 30 0 0 1 129.3 127" color={AMBER} width={1.3} />
-        <circle cx="110" cy="150" r="2.8" fill={STRUCT} />
-        <circle cx="330" cy="150" r="2.8" fill={STRUCT} />
-        <Lbl x={100} y={144} color={STRUCT}>A</Lbl>
-        <Lbl x={238} y={24} color={VIOLET}>B</Lbl>
-        <Lbl x={338} y={144} color={STRUCT}>C</Lbl>
-        <Lbl x={196} y={24} color={VIOLET}>E</Lbl>
-        <Lbl x={316} y={112} color={AMBER}>i</Lbl>
-        <Lbl x={124} y={112} color={AMBER}>r</Lbl>
-        <Lbl x={30} y={142} anchor="start" color={STRUCT}>M</Lbl>
-        <Lbl x={376} y={142} anchor="start" color={STRUCT}>N</Lbl>
-        <Lbl x={244} y={186} anchor="start" size={9}>AB — incident wavefront</Lbl>
-        <Lbl x={244} y={198} anchor="start" size={9}>CE — reflected wavefront</Lbl>
-      </svg>
-    </Figure>
-  );
-}
-/* ------------------------------------------------------------------ */
-/* 10.3.3 — what the wavefront does inside a prism and a lens          */
-/* ------------------------------------------------------------------ */
-
-function WavefrontsThroughOptics() {
-  return (
-    <Figure
-      n="10.7"
-      caption="Wavefronts (a) through a thin prism, (b) through a convex lens, (c) reflected by a concave mirror. Glass slows the wave, so the part of the wavefront that travels through the most glass is delayed the most — and the flat wavefront tilts (prism) or becomes spherical and converges (lens, mirror)."
-    >
-      <svg viewBox="0 0 560 200" className="h-auto w-full" role="img" aria-label="Wavefronts through a prism, a lens and a concave mirror">
-        <polygon points="60,40 130,150 20,150" fill={VIOLET} fillOpacity="0.12" stroke={STRUCT} strokeWidth="1.6" />
-        <line x1="16" y1="46" x2="34" y2="86" stroke={WAVE} strokeWidth="1.4" />
-        <line x1="44" y1="40" x2="62" y2="80" stroke={WAVE} strokeWidth="1.4" />
-        <line x1="134" y1="70" x2="152" y2="110" stroke={SECONDARY} strokeWidth="1.4" />
-        <line x1="152" y1="66" x2="170" y2="106" stroke={SECONDARY} strokeWidth="1.4" strokeOpacity="0.7" />
-        <Ray d="M 168 138 L 190 152" color={AMBER} width={1.2} />
-        <Lbl x={76} y={168}>(a) prism — wavefront tilts</Lbl>
-
-        <ellipse cx="290" cy="95" rx="17" ry="52" fill={VIOLET} fillOpacity="0.12" stroke={STRUCT} strokeWidth="1.6" />
-        <line x1="214" y1="45" x2="214" y2="145" stroke={WAVE} strokeWidth="1.5" />
-        <line x1="240" y1="45" x2="240" y2="145" stroke={WAVE} strokeWidth="1.4" strokeOpacity="0.75" />
-        <Ray d="M 272 60 Q 330 78 396 92" color={SECONDARY} width={1.5} />
-        <Ray d="M 272 130 Q 330 112 396 98" color={SECONDARY} width={1.5} />
-        <Ray d="M 272 95 L 396 95" color={SECONDARY} width={1.4} />
-        <circle cx="398" cy="95" r="3" fill={AMBER} />
-        <Lbl x={404} y={99} color={AMBER} anchor="start">F</Lbl>
-        <Lbl x={290} y={168}>(b) convex lens — flat → spherical</Lbl>
-
-        <path d="M 500 30 Q 532 95 500 160" fill="none" stroke={STRUCT} strokeWidth="2.4" />
-        <line x1="428" y1="46" x2="428" y2="144" stroke={WAVE} strokeWidth="1.5" />
-        <line x1="452" y1="46" x2="452" y2="144" stroke={WAVE} strokeWidth="1.4" strokeOpacity="0.75" />
-        <Ray d="M 488 48 L 522 48" color={SECONDARY} width={1.3} />
-        <Ray d="M 488 142 L 522 142" color={SECONDARY} width={1.3} />
-        <circle cx="470" cy="95" r="3" fill={AMBER} />
-        <Lbl x={462} y={112} color={AMBER}>F</Lbl>
-        <Lbl x={470} y={168}>(c) concave mirror</Lbl>
-      </svg>
-    </Figure>
   );
 }
 
@@ -529,7 +374,10 @@ export default function WaveOpticsChapter() {
   return (
     <>
       <h2 id="h-10-1">10.1 Introduction</h2>
-      <p>Two models competed to explain how light travels.</p>
+      <p>
+        The nature of light was explained through two major models: the <strong>corpuscular model</strong> and the{" "}
+        <strong>wave model</strong>.
+      </p>
 
       <Comparison
         columns={[
@@ -543,7 +391,8 @@ export default function WaveOpticsChapter() {
                   Newton · <em>Opticks</em>
                 </p>
                 <ul className="mt-2 space-y-1 text-sm text-foreground/80">
-                  <li>Light is a stream of particles.</li>
+                  <li>Light consists of tiny, fast-moving particles called corpuscles.</li>
+                  <li>Light is treated as a stream of particles.</li>
                 </ul>
               </>
             ),
@@ -553,9 +402,9 @@ export default function WaveOpticsChapter() {
             children: (
               <>
                 <PhysicsFigure spec={expandingWavefront} showCaption={false} labelScale={1.25} />
-                <p className="mt-2 text-sm font-semibold text-foreground">Huygens · 1678</p>
+                <p className="mt-2 text-sm font-semibold text-foreground">Christiaan Huygens · 1678</p>
                 <ul className="mt-2 space-y-1 text-sm text-foreground/80">
-                  <li>Light spreads as a wavefront.</li>
+                  <li>Light is treated as a wave propagating through space.</li>
                 </ul>
               </>
             ),
@@ -563,9 +412,11 @@ export default function WaveOpticsChapter() {
         ]}
       />
 
-      <Callout type="note" title="Why the wave model met resistance">
-        <p>Newton&apos;s authority supported the particle picture.</p>
-        <p>Waves were believed to need a material medium.</p>
+      <Callout type="note" title="Initial resistance to wave theory">
+        <ul>
+          <li>Newton&apos;s immense scientific authority influenced acceptance of the corpuscular model.</li>
+          <li>There was a misconception that all waves required a material medium to travel through vacuum.</li>
+        </ul>
       </Callout>
 
       <Timeline
@@ -575,29 +426,33 @@ export default function WaveOpticsChapter() {
         events={[
           { date: "1637", label: "Descartes", detail: "Corpuscular model of light." },
           { date: "1678", label: "Huygens", detail: "Wave model of light." },
-          { date: "1801", label: "Young", detail: "Interference and small wavelengths." },
-          { date: "1850", label: "Foucault", detail: "Measured light speed in water." },
+          { date: "1801", label: "Young", detail: "Interference and small wavelengths of visible light." },
+          { date: "1850", label: "Foucault", detail: "Measured the speed of light in water." },
         ]}
       />
 
-      <p>Two experiments decided between the models.</p>
+      <p className="t-micro">Experimental evidence for the wave nature of light</p>
       <div className="my-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-lg border border-border border-l-[3px] border-l-[var(--subject-physics)] bg-card px-4 py-4 sm:px-5">
-          <div className="t-micro">1850 · Foucault</div>
-          <p className="mt-2 text-lg font-semibold tracking-tight">Measured speed in water</p>
+          <div className="t-micro">1850 · Foucault&apos;s Experiment</div>
+          <p className="mt-2 text-lg font-semibold tracking-tight">Measured the speed of light in water directly</p>
           <div className="mt-2">
-            <Formula>{String.raw`v_{\mathrm{water}}<v_{\mathrm{air}}`}</Formula>
+            <FormulaBlock latex={String.raw`v_{\mathrm{water}}<v_{\mathrm{air}}`} />
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The result matched the wave prediction.
-          </p>
+          <ul className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <li>Contradicted the corpuscular model&apos;s prediction.</li>
+            <li>Supported the wave theory prediction.</li>
+          </ul>
         </div>
         <div className="rounded-lg border border-border border-l-[3px] border-l-[var(--subject-physics)] bg-card px-4 py-4 sm:px-5">
-          <div className="t-micro">1801 · Young</div>
-          <p className="mt-2 text-lg font-semibold tracking-tight">Demonstrated interference</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Yellow light has a small wavelength: <Formula>{String.raw`\lambda\approx0.6\,\mu\mathrm{m}=600\,\mathrm{nm}`}</Formula>.
-          </p>
+          <div className="t-micro">1801 · Young&apos;s Double-Slit Experiment</div>
+          <ul className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <li>Demonstrated interference of light.</li>
+            <li>Established the wave nature of light.</li>
+            <li>Measured extremely small wavelengths of visible light.</li>
+          </ul>
+          <p className="mt-2 text-sm">Example — yellow light:</p>
+          <FormulaBlock latex={String.raw`\lambda\approx0.6\,\mu\mathrm{m}=600\,\mathrm{nm}`} />
         </div>
       </div>
 
@@ -605,81 +460,46 @@ export default function WaveOpticsChapter() {
         title="What each experiment established"
         headers={["Experiment", "Established"]}
         rows={[
-          { cells: ["Foucault, 1850", "Water slows light below its speed in air."] },
-          { cells: ["Young, 1801", "Interference proved the wave nature; yellow light was about 600 nm."] },
+          {
+            cells: [
+              "Foucault, 1850",
+              <>
+                Speed of light in water is less than in air; contradicted the corpuscular prediction and supported the
+                wave prediction.
+              </>,
+            ],
+          },
+          {
+            cells: ["Young, 1801", "Demonstrated interference and established the wave nature of light."],
+          },
         ]}
       />
 
       <h2 id="h-10-2">10.2 Huygens&apos; Principle</h2>
+      <div className="t-micro">1. Huygens&apos; Wave Theory of Light (1678) · Core idea</div>
       <Callout type="note" title="Historical note — ether">
-        <p>Huygens treated light as a mechanical wave.</p>
-        <p>He pictured a material medium, ether, carrying the wave.</p>
-      </Callout>
-
-      <h3 id="h-10-2-1">10.2.1 Wavefront</h3>
-      <Callout type="important" title="Wavefront" subjectColor="var(--subject-physics)">
-        <p>
-          A <strong>wavefront</strong> is the locus of points vibrating in the <strong>same phase</strong>.
-        </p>
-      </Callout>
-      <ul>
-        <li>The wavefront moves outward with the <strong>wave speed</strong>.</li>
-        <li>Energy travels perpendicular to the wavefront.</li>
-        <li>Particle vibration lies in the wavefront; propagation is across it.</li>
-      </ul>
-      <p>
-        Propagation makes <Formula>{String.raw`\theta=90^\circ`}</Formula> with the wavefront.
-      </p>
-      <PhysicsFigure spec={wavefrontPropagation} />
-
-      <h3 id="h-10-2-2">10.2.2 Shapes of wavefronts</h3>
-      <p>The source fixes the shape of the wavefront.</p>
-      <PhysicsFigure spec={wavefrontShapes} />
-
-      <h3 id="h-10-2-3">10.2.3 Huygens principle</h3>
-      <Callout type="important" title="Huygens principle" subjectColor="var(--subject-physics)">
+        <p>Huygens treated light as a <strong>mechanical wave</strong> that requires a medium for propagation.</p>
         <ul>
-          <li>Every point of a wavefront emits a secondary disturbance.</li>
-          <li>The wavelets spread in all directions with the wave speed.</li>
-          <li>Their forward envelope is the new wavefront.</li>
+          <li>Light travels from the Sun to the Earth through space.</li>
+          <li>Space appeared to have no material medium for mechanical waves.</li>
+          <li>
+            A hypothetical medium called <strong>ether</strong> was proposed to explain propagation through space.
+          </li>
         </ul>
+        <FormulaBlock latex={String.raw`\text{Universe}\longrightarrow\text{Ether}`} />
+        <p>Ether was a hypothetical medium proposed in the historical theory.</p>
       </Callout>
-      <Stepper
-        steps={[
-          {
-            label: "Start with a wavefront",
-            description: <>The primary wavefront is the surface reached at one instant.</>,
-          },
-          {
-            label: "Draw secondary wavelets",
-            description: (
-              <>
-                Every point on it sends out wavelets; after <Formula>{String.raw`\Delta t`}</Formula> each has radius{" "}
-                <Formula>{String.raw`d=v\Delta t`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Take the forward envelope",
-            description: <>The common tangent to the wavelets is the new wavefront.</>,
-          },
-        ]}
-      />
-      <PhysicsFigure spec={huygensThreeSteps} />
-      <PhysicsFigure spec={sphericalPlanePropagation} />
-      <FormulaBlock latex={String.raw`d=v\Delta t`} label="Distance moved by a secondary wavelet in time Δt" />
-      <FormulaBlock latex={String.raw`t_2=t_1+\Delta t`} label="Time of the new wavefront" />
-      <PhysicsFigure spec={timeEvolution} />
 
+      <div className="t-micro">Merits and limitation</div>
       <Comparison
         columns={[
           {
-            title: "Merits",
+            title: "Merits — phenomena explained",
             children: (
               <ul>
                 <li>Rectilinear propagation</li>
-                <li>Reflection</li>
-                <li>Refraction</li>
+                <li>Laws of reflection</li>
+                <li>Laws of refraction</li>
                 <li>Interference</li>
                 <li>Diffraction</li>
               </ul>
@@ -687,28 +507,166 @@ export default function WaveOpticsChapter() {
           },
           {
             title: "Limitation",
-            children: (
-              <p>
-                Huygens&apos; original theory was longitudinal, so it could not explain polarisation.
-              </p>
-            ),
+            children: <p>Could not explain polarisation</p>,
           },
         ]}
       />
+      <p>
+        Huygens&apos; original theory treated light as a longitudinal mechanical wave, whereas polarisation requires
+        transverse wave behaviour.
+      </p>
 
-      <h3 id="h-10-2-4">10.2.4 Past-year questions</h3>
-      <Pyq exam="March 2023" number={1} question="What is the shape of the wavefront from a point source?">
-        <p>(a) Spherical.</p>
+      <h3 id="h-10-2-1">2. Wavefront</h3>
+      <Callout type="important" title="Wavefront" subjectColor="var(--subject-physics)">
+        <p>
+          <strong>Definition:</strong> A wavefront is the locus of all points in a medium that are vibrating in the{" "}
+          <strong>same phase</strong>.
+        </p>
+        <p>In other words, all points on a wavefront have the same phase at a given instant.</p>
+      </Callout>
+      <ul>
+        <li>The wavefront advances with the speed of the wave.</li>
+        <li>Energy travels in a direction perpendicular to the wavefront.</li>
+      </ul>
+      <FormulaBlock latex={String.raw`\boxed{\text{Direction of propagation}\perp\text{Wavefront}}`} />
+      <FormulaBlock latex={String.raw`\theta=90^\circ`} />
+      <PhysicsFigure spec={wavefrontPropagation} />
+
+      <h3 id="h-10-2-2">3. Types of wavefronts</h3>
+      <p>The shape of a wavefront depends on the type and position of the source.</p>
+      <TableCard
+        headers={["Source", "Wavefront shape"]}
+        rows={[
+          { cells: ["Point source", "Spherical"] },
+          { cells: ["Line source", "Cylindrical"] },
+          { cells: ["Source at infinity (distant star)", "Plane"] },
+        ]}
+      />
+      <ul>
+        <li>
+          <strong>Spherical wavefront:</strong> Produced by a point source emitting waves uniformly in all directions;
+          consists of concentric spherical surfaces of constant phase.
+        </li>
+        <li>
+          <strong>Cylindrical wavefront:</strong> Produced by a line source. Example from notes: tubelight.
+        </li>
+        <li>
+          <strong>Plane wavefront:</strong> At a very large distance from a source, a small portion of a spherical
+          wavefront can be approximated as a plane wavefront. Example: light from a distant star.
+        </li>
+      </ul>
+      <PhysicsFigure spec={wavefrontShapes} />
+
+      <h3 id="h-10-2-3">4. Huygens&apos; Principle</h3>
+      <Callout type="important" title="Core postulates" subjectColor="var(--subject-physics)">
+        <ol className="list-decimal space-y-2 pl-5">
+          <li>
+            <strong>Postulate 1 — Secondary sources:</strong> Every point on a primary wavefront acts as a source of
+            secondary disturbances, emitting secondary wavelets.
+          </li>
+          <li>
+            <strong>Postulate 2 — Secondary wavelets:</strong> Secondary wavelets spread in all directions through the
+            medium with the speed of the wave.
+          </li>
+          <li>
+            <strong>Postulate 3 — New wavefront:</strong> The common forward tangent (envelope) to the secondary
+            wavelets gives the new position and shape of the wavefront at a later instant.
+          </li>
+        </ol>
+      </Callout>
+      <p className="t-micro">Huygens&apos; principle — quick recall</p>
+      <Stepper
+        steps={[
+          {
+            label: "Every point on the wavefront becomes a secondary source",
+            description: <>The primary wavefront carries several marked source points.</>,
+          },
+          {
+            label: "Secondary wavelets spread in all directions",
+            description: <>Each wavelet expands through the medium with the speed of the wave.</>,
+          },
+          {
+            label: "The forward envelope forms the new wavefront",
+            description: <>The common tangent to the wavelets gives the later wavefront.</>,
+          },
+        ]}
+      />
+      <PhysicsFigure spec={huygensThreeSteps} />
+
+      <div className="t-micro">Propagation of wavefronts</div>
+      <ul>
+        <li>
+          <strong>A. Spherical wavefront propagation:</strong> A point source <Formula>{String.raw`S`}</Formula> emits
+          spherical wavefronts. Points on the primary wavefront act as secondary sources. Secondary wavelets expand
+          outward. Their common forward envelope forms the new spherical wavefront.
+        </li>
+        <li>
+          <strong>B. Plane wavefront propagation:</strong> Points on the primary plane wavefront emit secondary
+          wavelets. Their forward common tangent forms a new parallel plane wavefront.
+        </li>
+      </ul>
+      <PhysicsFigure spec={sphericalPlanePropagation} />
+
+      <div className="t-micro">Wavefront propagation relations</div>
+      <p>Distance travelled by a secondary wavelet:</p>
+      <FormulaBlock latex={String.raw`\boxed{\text{Distance}=\text{Velocity}\times\Delta t}`} />
+      <FormulaBlock latex={String.raw`d=v\Delta t`} />
+      <p>Time relationship:</p>
+      <FormulaBlock latex={String.raw`\boxed{t_2=t_1+\Delta t}`} />
+      <ul>
+        <li>
+          <Formula>{String.raw`t_1`}</Formula> = initial time.
+        </li>
+        <li>
+          <Formula>{String.raw`t_2`}</Formula> = later time.
+        </li>
+        <li>
+          <Formula>{String.raw`\Delta t`}</Formula> = time interval.
+        </li>
+        <li>
+          <Formula>{String.raw`v`}</Formula> = wave velocity.
+        </li>
+      </ul>
+      <PhysicsFigure spec={timeEvolution} />
+
+      <h3 id="h-10-2-4">Previous Year Questions (PYQs)</h3>
+      <div className="t-micro">March 2023</div>
+      <Pyq
+        exam="March 2023"
+        number={1}
+        question={
+          <span>
+            When the speed of light is independent of direction, the secondary waves are:
+            <br />
+            (a) Spherical &nbsp; (b) Cylindrical &nbsp; (c) Plane &nbsp; (d) Rectangular
+          </span>
+        }
+      >
+        <p>Answer: (a) Spherical.</p>
       </Pyq>
-      <Pyq exam="March 2023" number={2} question={"State Huygens' principle in three points."}>
+      <Pyq exam="March 2023" number={2} question="State Huygens' principle.">
         <ol className="list-decimal space-y-1 pl-5">
-          <li>Every point of a wavefront emits a secondary disturbance.</li>
-          <li>The wavelets spread with the speed of the wave.</li>
-          <li>Their forward envelope gives the new wavefront.</li>
+          <li>Every point on a primary wavefront acts as a source of secondary disturbances called secondary wavelets.</li>
+          <li>Secondary wavelets spread in all directions with the speed of the wave.</li>
+          <li>The common forward tangent to these wavelets gives the new wavefront.</li>
         </ol>
       </Pyq>
-      <Pyq exam="Model 2023" number={3} question="Sketch the wavefront from a point source and from a distant source.">
-        <p>Point source: spherical. Distant source: plane.</p>
+      <div className="t-micro">Model 2023</div>
+      <Pyq
+        exam="Model 2023"
+        number={3}
+        question={
+          <span>
+            Sketch the wavefront corresponding to light from:
+            <br />
+            (i) A point source
+            <br />
+            (ii) A distant source
+          </span>
+        }
+      >
+        <p>(i) A point source → Spherical wavefront.</p>
+        <p>(ii) A distant source → Plane wavefront.</p>
       </Pyq>
       <PhysicsFigure spec={pyqWavefrontSketches} />
 
@@ -723,277 +681,410 @@ export default function WaveOpticsChapter() {
         }
       >
         <TableCard
-          headers={["Item", "Meaning", "Expression"]}
+          headers={["Concept", "Key point"]}
           rows={[
-            { cells: ["Wavefront", "Locus of points vibrating in the same phase", "—"] },
-            { cells: ["Propagation", "Energy path perpendicular to the wavefront", <Formula>{String.raw`\theta=90^\circ`}</Formula>] },
-            { cells: ["Secondary wavelet", "Distance moved in time Δt", <Formula>{String.raw`d=v\Delta t`}</Formula>] },
-            { cells: ["New wavefront", "Time of the forward envelope", <Formula>{String.raw`t_2=t_1+\Delta t`}</Formula>] },
-            { cells: ["Point source", "Spherical wavefront", "—"] },
-            { cells: ["Line source", "Cylindrical wavefront", "—"] },
-            { cells: ["Distant source", "Plane wavefront", "—"] },
+            { cells: ["Corpuscular model", "Light consists of particles"] },
+            { cells: ["Wave model", "Light behaves as a wave"] },
+            { cells: ["Foucault (1850)", "Speed of light in water is less than in air"] },
+            { cells: ["Young (1801)", "Demonstrated interference"] },
+            { cells: ["Wavefront", "Locus of points in the same phase"] },
+            { cells: ["Propagation direction", "Perpendicular to wavefront"] },
+            { cells: ["Point source", "Spherical wavefront"] },
+            { cells: ["Line source", "Cylindrical wavefront"] },
+            { cells: ["Distant source", "Plane wavefront"] },
+            { cells: ["Huygens' principle", "Every point on a wavefront emits secondary wavelets"] },
+            { cells: ["New wavefront", "Forward envelope of secondary wavelets"] },
           ]}
         />
+        <div className="t-micro mt-4">Important equations</div>
         <div className="grid gap-4 sm:grid-cols-3 [&>div]:my-0">
           <FormulaCard label="Perpendicular propagation">
-            <FormulaBlock latex={String.raw`\theta=90^\circ`} />
+            <FormulaBlock latex={String.raw`\boxed{\theta=90^\circ}`} />
           </FormulaCard>
-          <FormulaCard label="Wavelet radius">
-            <FormulaBlock latex={String.raw`d=v\Delta t`} />
+          <FormulaCard label="Wavelet distance">
+            <FormulaBlock latex={String.raw`\boxed{d=v\Delta t}`} />
           </FormulaCard>
-          <FormulaCard label="Later wavefront">
-            <FormulaBlock latex={String.raw`t_2=t_1+\Delta t`} />
+          <FormulaCard label="Time relationship">
+            <FormulaBlock latex={String.raw`\boxed{t_2=t_1+\Delta t}`} />
           </FormulaCard>
         </div>
       </CollapsibleRevision>
-      <h2 id="h-10-3">10.3 Refraction and Reflection of Plane Waves Using Huygens Principle</h2>
-      <p>
-        We now use Huygens principle to derive the laws of refraction and reflection — the same laws that Chapter 9
-        used, but now obtained from the wave picture instead of being assumed.
-      </p>
 
-      <h3 id="h-10-3-1">10.3.1 Refraction of a Plane Wave</h3>
-      <p>
-        Let PP′ represent the surface separating medium 1 and medium 2, with light speeds{" "}
-        <Formula>{String.raw`v_1`}</Formula> and <Formula>{String.raw`v_2`}</Formula> respectively. A plane wavefront AB
-        travelling in the direction A′A is incident on the interface at an angle <Formula>{String.raw`i`}</Formula>.
-        Let τ be the time taken by the wavefront to travel the distance BC.
-      </p>
-      <RefractionHuygens />
-      <Stepper
-        steps={[
-          {
-            label: "Distance covered while the wavefront reaches the surface",
-            description: (
-              <>
-                In time τ the end B of the wavefront travels to C, so{" "}
-                <Formula>{String.raw`BC=v_1\tau`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Construct the refracted wavefront",
-            description: (
-              <>
-                Draw a sphere of radius <Formula>{String.raw`v_2\tau`}</Formula> from the point A in the second medium.
-                The tangent plane drawn from C to this sphere touches it at E, so{" "}
-                <Formula>{String.raw`AE=v_2\tau`}</Formula> and CE is the refracted wavefront.
-              </>
-            ),
-          },
-          {
-            label: "Two right triangles",
-            description: (
-              <>
-                In triangle ABC, <Formula>{String.raw`\sin i=\frac{BC}{AC}=\frac{v_1\tau}{AC}`}</Formula>; in triangle
-                AEC, <Formula>{String.raw`\sin r=\frac{AE}{AC}=\frac{v_2\tau}{AC}`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Divide the two equations",
-            description: (
-              <>
-                The common factor <Formula>{String.raw`\tau/AC`}</Formula> cancels, leaving{" "}
-                <Formula>{String.raw`\frac{\sin i}{\sin r}=\frac{v_1}{v_2}`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Put in the refractive indices",
-            description: (
-              <>
-                With <Formula>{String.raw`n_1=\frac{c}{v_1}`}</Formula> and{" "}
-                <Formula>{String.raw`n_2=\frac{c}{v_2}`}</Formula>, the ratio of speeds becomes{" "}
-                <Formula>{String.raw`\frac{v_1}{v_2}=\frac{n_2}{n_1}`}</Formula>, giving Snell&apos;s law.
-              </>
-            ),
-          },
-        ]}
-      />
-      <FormulaBlock latex={String.raw`\sin i=\frac{BC}{AC}=\frac{v_1\tau}{AC}`} tag="Eq. (10.1)" />
-      <FormulaBlock latex={String.raw`\sin r=\frac{AE}{AC}=\frac{v_2\tau}{AC}`} tag="Eq. (10.2)" />
-      <FormulaBlock
-        latex={String.raw`\frac{\sin i}{\sin r}=\frac{v_1}{v_2}`}
-        label="Ratio of the sines equals the ratio of the speeds"
-        tag="Eq. (10.3)"
-      />
-      <p>
-        From Eq. (10.3) comes the important result: if <Formula>{String.raw`r < i`}</Formula> — that is, if the ray
-        bends towards the normal — the speed of the light wave in the second medium is <em>less</em> than the speed in
-        the first medium. This prediction is opposite to the prediction of the corpuscular model, and experiments have
-        shown that the wave theory is correct.
-      </p>
-      <FormulaBlock latex={String.raw`n_1=\frac{c}{v_1}`} label="Refractive index of medium 1" tag="Eq. (10.4)" />
-      <FormulaBlock latex={String.raw`n_2=\frac{c}{v_2}`} label="Refractive index of medium 2" tag="Eq. (10.5)" />
-      <FormulaBlock
-        latex={String.raw`n_1\sin i=n_2\sin r`}
-        label="Snell's law of refraction"
-        tag="Eq. (10.6)"
-        important
-      />
-      <p>
-        If <Formula>{String.raw`\lambda_1`}</Formula> and <Formula>{String.raw`\lambda_2`}</Formula> denote the
-        wavelengths in the two media, and the distance BC is equal to <Formula>{String.raw`\lambda_1`}</Formula>, then AE
-        will be equal to <Formula>{String.raw`\lambda_2`}</Formula> — because if the crest from B has reached C in time τ,
-        the crest from A should also have reached E in the same time τ.
-      </p>
-      <FormulaBlock
-        latex={String.raw`\frac{\lambda_1}{\lambda_2}=\frac{v_1}{v_2}`}
-        label="Wavelength changes with speed"
-        tag="Eq. (10.7)"
-        important
-      />
-      <ul>
-        <li>When a wave is refracted into a denser medium <Formula>{String.raw`(v_1>v_2)`}</Formula>, the wavelength and the speed of propagation both decrease.</li>
-        <li>The frequency <Formula>{String.raw`\nu=v/\lambda`}</Formula> remains the same in the two media.</li>
-        <li>What changes at an interface is the speed and the wavelength; what stays fixed is the colour, i.e. the frequency.</li>
-      </ul>
-      <MistakeCard
-        mistake="Assuming the frequency of light changes when it enters glass, because the wavelength and speed change."
-        correction="Frequency is set by the source and is unchanged by refraction. Only v and λ change, and they change by the same factor, so ν = v/λ stays constant across the interface."
-        example="589 nm yellow sodium light in water: λ becomes 443 nm and v becomes 2.26 × 10⁸ m s⁻¹, but ν stays 5.09 × 10¹⁴ Hz."
-      />
-
-      <h3 id="h-10-3-2">10.3.2 Refraction at a Rarer Medium</h3>
-      <p>
-        Now consider a plane wave refracted into a rarer medium, so that <Formula>{String.raw`v_2>v_1`}</Formula>.
-        Proceeding in exactly the same manner, the refracted wavefront is constructed as shown in Fig. 10.5.
-      </p>
-      <RarerRefraction />
-      <ul>
-        <li>The angle of refraction is now <em>greater</em> than the angle of incidence — the wave bends away from the normal.</li>
-        <li>Snell&apos;s law still holds in the form <Formula>{String.raw`n_1\sin i=n_2\sin r`}</Formula>.</li>
-        <li>The critical angle <Formula>{String.raw`i_c`}</Formula> is defined by the condition that the refracted ray grazes the surface.</li>
-      </ul>
-      <FormulaBlock
-        latex={String.raw`\sin i_c=\frac{n_2}{n_1}`}
-        label="Critical angle (light going to the rarer medium)"
-        tag="Eq. (10.8)"
-        important
-      />
-      <ul>
-        <li>If <Formula>{String.raw`i=i_c`}</Formula>, then <Formula>{String.raw`\sin r=1`}</Formula> and <Formula>{String.raw`r=90^\circ`}</Formula>.</li>
-        <li>For <Formula>{String.raw`i>i_c`}</Formula> there can be no refracted wave at all.</li>
-        <li>
-          The wave is then entirely reflected back into the denser medium — the phenomenon of{" "}
-          <strong>total internal reflection</strong>, discussed with its applications in Chapter 9.
-        </li>
-      </ul>
-      <Callout type="note" title="Same result, two routes">
-        Eq. (10.8) is the critical-angle condition you already met in ray optics — here it comes out of the Huygens
-        construction rather than out of the ray picture. Total internal reflection is the reason optical fibres and
-        sparkling diamonds behave as they do.
+      <h2 id="h-10-3">10.3 Verification of Laws of Reflection and Refraction by Huygens&apos; Theory</h2>
+      <h3 id="h-10-3-1">1. Proof of Laws of Reflection</h3>
+      <Callout type="important" title="Laws of reflection" subjectColor="var(--subject-physics)">
+        <ul>
+          <li>
+            <strong>First law:</strong> Angle of incidence equals angle of reflection.{" "}
+            <Highlight>
+              <Formula>{String.raw`i=r`}</Formula>
+            </Highlight>
+          </li>
+          <li>
+            <strong>Second law:</strong> Incident ray, reflected ray and normal lie in the same plane.
+          </li>
+        </ul>
       </Callout>
 
-      <h3 id="h-10-3-3">10.3.3 Reflection of a Plane Wave by a Plane Surface</h3>
-      <p>
-        Next, a plane wavefront AB is incident at an angle <Formula>{String.raw`i`}</Formula> on a reflecting surface MN.
-        Let <Formula>{String.raw`v`}</Formula> be the speed of the wave in the medium and τ the time taken by the
-        wavefront to advance from the point B to C, so that <Formula>{String.raw`BC=v\tau`}</Formula>.
-      </p>
+      <p className="t-micro">Geometrical construction — wavefront reflection at a plane reflecting surface</p>
+      <ul>
+        <li>
+          <strong>BE</strong> = Plane reflecting surface.
+        </li>
+        <li>
+          <strong>BD</strong> = Incident wavefront.
+        </li>
+        <li>
+          <strong>EF</strong> = Reflected wavefront.
+        </li>
+        <li>
+          <strong>B</strong> = Point where the incident wavefront first strikes the surface.
+        </li>
+        <li>
+          <strong>F</strong> = Point reached by the secondary wavelet.
+        </li>
+        <li>
+          <strong>D</strong> = Upper end of the incident wavefront.
+        </li>
+        <li>
+          <strong>E</strong> = Point reached by the disturbance from D.
+        </li>
+      </ul>
+      <p>Important perpendicular relationships:</p>
+      <FormulaBlock latex={String.raw`BD\perp\text{Incident ray}`} />
+      <FormulaBlock latex={String.raw`EF\perp\text{Reflected ray}`} />
+      <p>The angles are:</p>
+      <FormulaBlock latex={String.raw`\angle DBE=i`} />
+      <FormulaBlock latex={String.raw`\angle FEB=r`} />
+      <PhysicsFigure spec={reflectionWavefrontConstruction} />
+
+      <h4 id="h-10-3-1-1">1.1 Proof of the first law — <Formula>{String.raw`i=r`}</Formula></h4>
       <Stepper
         steps={[
           {
-            label: "Draw the reflected wavelet from A",
+            label: "Distance travelled in time t",
             description: (
               <>
-                A sphere of radius <Formula>{String.raw`v\tau`}</Formula> is drawn from the point A.
-              </>
-            ),
-          },
-          {
-            label: "Draw the tangent from C",
-            description: (
-              <>
-                CE is the tangent plane drawn from C to this sphere, and obviously{" "}
-                <Formula>{String.raw`AE=BC=v\tau`}</Formula>.
+                <p>In the same medium, the wave velocity is <Formula>{String.raw`v`}</Formula>.</p>
+                <FormulaBlock latex={String.raw`v=\frac dt`} />
+                <FormulaBlock latex={String.raw`d=vt`} />
+                <p>Therefore, in time <Formula>{String.raw`t`}</Formula>:</p>
+                <ul>
+                  <li>
+                    Secondary wavelet from B travels: <Formula>{String.raw`BF=vt`}</Formula>.
+                  </li>
+                  <li>
+                    Disturbance from D reaches E: <Formula>{String.raw`DE=vt`}</Formula>.
+                  </li>
+                </ul>
+                <p>
+                  Hence, <Highlight><Formula>{String.raw`BF=DE=vt`}</Formula></Highlight>.
+                </p>
               </>
             ),
           },
           {
             label: "Compare the two triangles",
-            description: <>The triangles EAC and BAC are right-angled, share the hypotenuse AC, and have equal legs AE = BC. They are therefore congruent.</>,
-          },
-          {
-            label: "Conclusion",
             description: (
               <>
-                The angles <Formula>{String.raw`i`}</Formula> and <Formula>{String.raw`r`}</Formula> subtend equal sides
-                in congruent triangles, so <Formula>{String.raw`i=r`}</Formula>.
+                <p>Consider <Formula>{String.raw`\triangle BDE`}</Formula> and <Formula>{String.raw`\triangle EFB`}</Formula>.</p>
+                <TableCard
+                  headers={["Property", "Equality", "Reason"]}
+                  rows={[
+                    { cells: ["First side", <Formula>{String.raw`BE=EB`}</Formula>, "Common side"] },
+                    { cells: ["Second side", <Formula>{String.raw`DE=BF`}</Formula>, "Both equal vt"] },
+                    {
+                      cells: [
+                        "Angle",
+                        <Formula>{String.raw`\angle BDE=\angle EFB=90^\circ`}</Formula>,
+                        "Wavefront perpendicular to ray",
+                      ],
+                    },
+                  ]}
+                />
+                <p>Therefore, by RHS congruence:</p>
+                <FormulaBlock latex={String.raw`\triangle BDE\cong\triangle EFB`} important />
+              </>
+            ),
+          },
+          {
+            label: "Corresponding angles",
+            description: (
+              <>
+                <p>Corresponding angles of congruent triangles are equal.</p>
+                <FormulaBlock latex={String.raw`\angle DBE=\angle FEB`} important />
+                <p>
+                  Since <Formula>{String.raw`\angle DBE=i`}</Formula> and{" "}
+                  <Formula>{String.raw`\angle FEB=r`}</Formula>:
+                </p>
+                <p className="t-micro">FIRST LAW VERIFIED</p>
+                <FormulaBlock latex={String.raw`i=r`} important />
               </>
             ),
           },
         ]}
       />
-      <ReflectionHuygens />
-      <FormulaBlock latex={String.raw`i=r`} label="Law of reflection" important />
-      <Highlight color="yellow">
-        The incident ray, the reflected ray and the normal lie in one plane, and the angle of reflection equals the angle
-        of incidence.
-      </Highlight>
-      <p>
-        Once the laws of reflection and refraction are in hand, the behaviour of prisms, lenses and mirrors follows.
-        Chapter 9 described these devices using rectilinear propagation; here we watch what happens to the wavefronts
-        themselves.
-      </p>
-      <WavefrontsThroughOptics />
-      <ul>
-        <li>
-          <strong>Thin prism:</strong> the lower part of the wavefront passes through the greatest thickness of glass and
-          is delayed the most, so the emerging wavefront is tilted.
-        </li>
-        <li>
-          <strong>Convex lens:</strong> the central part of the wavefront crosses the thickest portion and is delayed the
-          most, so the emerging wavefront has a depression at the centre, becomes spherical, and converges to the focus F.
-        </li>
-        <li>
-          <strong>Concave mirror:</strong> the reflected wavefront is spherical and converges to the focal point F.
-        </li>
-        <li>Concave lenses and convex mirrors are understood in the same way, with the wavefronts diverging instead.</li>
-      </ul>
-      <Highlight color="blue">
-        The total time taken from a point on the object to the corresponding point on the image is the same measured along
-        any ray.
-      </Highlight>
-      <p>
-        When a convex lens focusses light to form a real image, the ray going through the centre traverses a shorter
-        path, but because of the slower speed in glass the time taken is the same as for rays travelling near the edge of
-        the lens.
-      </p>
 
-      <Expandable title="Example 10.1 — Frequency, speed and intensity of reflected and refracted light" variant="example">
-        <ProblemSolution.Problem>
-          <p>
-            (a) When monochromatic light is incident on a surface separating two media, the reflected and refracted light
-            both have the same frequency as the incident frequency. Explain why.
-          </p>
-          <p>
-            (b) When light travels from a rarer to a denser medium, the speed decreases. Does the reduction in speed imply
-            a reduction in the energy carried by the light wave?
-          </p>
-          <p>
-            (c) In the wave picture of light, intensity of light is determined by the square of the amplitude of the wave.
-            What determines the intensity of light in the photon picture of light?
-          </p>
-        </ProblemSolution.Problem>
-        <ProblemSolution.Solution>
-          <p>
-            <strong>(a)</strong> Reflection and refraction arise through interaction of incident light with the atomic
-            constituents of matter. Atoms may be viewed as oscillators, which take up the frequency of the external agency
-            (light) causing forced oscillations. The frequency of light emitted by a charged oscillator equals its
-            frequency of oscillation. Thus, the frequency of scattered light equals the frequency of incident light.
-          </p>
-          <p className="mt-2">
-            <strong>(b)</strong> No. Energy carried by a wave depends on the amplitude of the wave, not on the speed of
-            wave propagation.
-          </p>
-          <p className="mt-2">
-            <strong>(c)</strong> For a given frequency, intensity of light in the photon picture is determined by the
-            number of photons crossing a unit area per unit time.
-          </p>
-        </ProblemSolution.Solution>
-      </Expandable>
+      <h4 id="h-10-3-1-2">1.2 Proof of the second law — Coplanarity</h4>
+      <p>The following geometrical relationships hold:</p>
+      <ul>
+        <li><strong>Incident wavefront</strong> ⟂ board.</li>
+        <li><strong>Reflected wavefront</strong> ⟂ board.</li>
+        <li><strong>Reflecting surface</strong> ⟂ board.</li>
+        <li><strong>Normal</strong> ⟂ reflecting surface.</li>
+        <li><strong>Incident ray</strong> ⟂ incident wavefront.</li>
+        <li><strong>Reflected ray</strong> ⟂ reflected wavefront.</li>
+      </ul>
+      <p>Therefore, the incident ray, reflected ray and normal lie in the same plane.</p>
+      <p className="t-micro">SECOND LAW VERIFIED</p>
+      <p><strong>Incident ray, reflected ray and normal are coplanar.</strong></p>
+      <PhysicsFigure spec={reflectionCoplanarity} />
+
+      <h4 id="h-10-3-pyq-model-2023">Previous Year Question — Model 2023</h4>
+      <Pyq
+        exam="Model 2023"
+        number={1}
+        question={
+          <>
+            (a) State Huygens&apos; principle. (1 mark)
+            <br />
+            (b) Using Huygens&apos; wave theory, verify the law of reflection. (2 marks)
+          </>
+        }
+      >
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>Every point on a primary wavefront acts as a source of secondary wavelets.</li>
+          <li>Secondary wavelets spread in all directions with the speed of the wave.</li>
+          <li>The common forward tangent to the secondary wavelets forms the new wavefront.</li>
+        </ol>
+        <p className="t-micro mt-4">Answer structure</p>
+        <Stepper
+          steps={[
+            {
+              label: "Draw the wavefront reflection construction",
+              description: <PhysicsFigure spec={reflectionWavefrontConstruction} showCaption={false} labelScale={1.15} />,
+            },
+            {
+              label: "In time t",
+              description: <FormulaBlock latex={String.raw`BF=DE=vt`} />,
+            },
+            {
+              label: "BE is common and both triangles are right-angled",
+              description: <p>Compare <Formula>{String.raw`\triangle BDE`}</Formula> and <Formula>{String.raw`\triangle EFB`}</Formula>.</p>,
+            },
+            {
+              label: "By RHS congruence, corresponding angles are equal",
+              description: <FormulaBlock latex={String.raw`i=r`} important />,
+            },
+          ]}
+        />
+      </Pyq>
+
+      <h3 id="h-10-3-2">2. Proof of Laws of Refraction</h3>
+      <Callout type="important" title="Laws of refraction" subjectColor="var(--subject-physics)">
+        <ul>
+          <li>
+            <strong>First law:</strong> Incident ray, refracted ray and normal lie in the same plane.
+          </li>
+        </ul>
+        <p className="mt-3 text-sm font-semibold">Second law — Snell&apos;s law</p>
+        <div className="[&>div]:my-2">
+          <FormulaBlock
+            latex={String.raw`\frac{\sin i}{\sin r}=\text{constant}=n_{21}`}
+            important
+          />
+        </div>
+      </Callout>
+
+      <p className="t-micro">Geometrical construction — refraction of a plane wavefront, rarer to denser medium</p>
+      <p>Two media are separated by a plane boundary <Formula>{String.raw`BF`}</Formula>.</p>
+      <div className="my-4 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-border bg-card px-4 py-3">
+          <div className="t-micro">Medium 1 — Rarer</div>
+          <ul className="mt-2">
+            <li>Refractive index: <Formula>{String.raw`n_1`}</Formula></li>
+            <li>Velocity: <Formula>{String.raw`v_1`}</Formula></li>
+          </ul>
+        </div>
+        <div className="rounded-lg border border-border bg-card px-4 py-3">
+          <div className="t-micro">Medium 2 — Denser</div>
+          <ul className="mt-2">
+            <li>Refractive index: <Formula>{String.raw`n_2`}</Formula></li>
+            <li>Velocity: <Formula>{String.raw`v_2`}</Formula></li>
+          </ul>
+        </div>
+      </div>
+      <FormulaBlock latex={String.raw`v_1>v_2`} />
+      <FormulaBlock latex={String.raw`n_2>n_1`} />
+
+      <p className="t-micro">Wavefront construction</p>
+      <ul>
+        <li><strong>BF</strong> = Boundary between the two media.</li>
+        <li><strong>BD</strong> = Incident wavefront.</li>
+        <li><strong>B</strong> = First point of the incident wavefront to reach the boundary.</li>
+        <li><strong>D</strong> = Other end of the incident wavefront.</li>
+        <li><strong>DF</strong> = Distance travelled by the disturbance in Medium 1.</li>
+        <li><strong>BE</strong> = Distance travelled by the secondary wavelet in Medium 2.</li>
+        <li><strong>EF</strong> = Refracted wavefront.</li>
+      </ul>
+      <PhysicsFigure spec={refractionWavefrontConstruction} />
+      <p>In time <Formula>{String.raw`t`}</Formula>:</p>
+      <FormulaBlock latex={String.raw`DF=v_1t`} />
+      <FormulaBlock latex={String.raw`BE=v_2t`} />
+      <p>Since Medium 2 is denser:</p>
+      <FormulaBlock latex={String.raw`BE<DF`} important />
+
+      <h4 id="h-10-3-2-1">2.1 Proof of Snell&apos;s law</h4>
+      <div className="my-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-border bg-card px-4 py-3">
+          <div className="t-micro">1 · From right-angled triangle BDF</div>
+          <div className="mt-2 [&>div]:my-3">
+            <FormulaBlock latex={String.raw`\sin i=\frac{\text{Opposite}}{\text{Hypotenuse}}`} />
+            <FormulaBlock latex={String.raw`\sin i=\frac{DF}{BF}`} />
+            <p className="text-sm">Since <Formula>{String.raw`DF=v_1t`}</Formula>:</p>
+            <FormulaBlock latex={String.raw`\sin i=\frac{v_1t}{BF}`} tag="(1)" />
+          </div>
+        </div>
+        <div className="rounded-lg border border-border bg-card px-4 py-3">
+          <div className="t-micro">2 · From right-angled triangle BEF</div>
+          <div className="mt-2 [&>div]:my-3">
+            <FormulaBlock latex={String.raw`\sin r=\frac{\text{Opposite}}{\text{Hypotenuse}}`} />
+            <FormulaBlock latex={String.raw`\sin r=\frac{BE}{BF}`} />
+            <p className="text-sm">Since <Formula>{String.raw`BE=v_2t`}</Formula>:</p>
+            <FormulaBlock latex={String.raw`\sin r=\frac{v_2t}{BF}`} tag="(2)" />
+          </div>
+        </div>
+      </div>
+      <div className="my-6 space-y-6">
+        <section className="border-l-[3px] border-l-border bg-muted/25 px-4 py-3">
+          <div className="t-micro">3 · Divide equation (1) by equation (2)</div>
+          <div className="mt-2 [&>div]:my-3">
+            <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r} = \frac{\frac{v_1t}{BF}}{\frac{v_2t}{BF}}`} />
+            <p>
+              Cancelling common terms: <Highlight color="blue"><Formula>{String.raw`t`}</Formula> and <Formula>{String.raw`BF`}</Formula></Highlight>.
+            </p>
+            <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r}=\frac{v_1}{v_2}`} important />
+          </div>
+        </section>
+        <section className="border-l-[3px] border-l-border bg-muted/25 px-4 py-3">
+          <div className="t-micro">4 · Express in terms of refractive indices</div>
+          <div className="mt-2 [&>div]:my-3">
+            <p>Absolute refractive index:</p>
+            <FormulaBlock latex={String.raw`n=\frac cv`} />
+            <p>For Medium 1:</p>
+            <FormulaBlock latex={String.raw`n_1=\frac c{v_1}`} />
+            <FormulaBlock latex={String.raw`v_1=\frac c{n_1}`} />
+            <p>For Medium 2:</p>
+            <FormulaBlock latex={String.raw`n_2=\frac c{v_2}`} />
+            <FormulaBlock latex={String.raw`v_2=\frac c{n_2}`} />
+            <p>Substituting:</p>
+            <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r} = \frac{\frac c{n_1}}{\frac c{n_2}}`} />
+            <FormulaBlock latex={String.raw`=\frac c{n_1}\times\frac{n_2}{c}`} />
+            <p>Therefore:</p>
+            <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r}=\frac{n_2}{n_1}`} important />
+            <p>
+              Since <Formula>{String.raw`n_{21}=\frac{n_2}{n_1}`}</Formula>:
+            </p>
+            <p className="t-micro">SNELL&apos;S LAW VERIFIED</p>
+            <FormulaBlock
+              latex={String.raw`\frac{\sin i}{\sin r}=\frac{n_2}{n_1}=n_{21}`}
+              important
+            />
+          </div>
+        </section>
+      </div>
+
+      <h4 id="h-10-3-2-2">2.2 First law of refraction — Coplanarity</h4>
+      <p>The construction uses four elements:</p>
+      <ul>
+        <li><strong>Incident wavefront</strong></li>
+        <li><strong>Refracted wavefront</strong></li>
+        <li><strong>Boundary</strong></li>
+        <li><strong>Normal</strong></li>
+      </ul>
+      <p>These establish that the incident ray, refracted ray and normal lie in the same plane.</p>
+      <p className="t-micro">FIRST LAW VERIFIED</p>
+      <p><strong>Incident ray, refracted ray and normal are coplanar.</strong></p>
+
+      <h4 id="h-10-3-pyq-march-2023">Previous Year Question — March 2023</h4>
+      <Pyq
+        exam="March 2023"
+        number={1}
+        question={
+          <>
+            (a) State Huygens&apos; principle. (2 marks)
+            <br />
+            (b) Explain the refraction of a plane wave using Huygens&apos; principle. Prove Snell&apos;s law. (3 marks)
+          </>
+        }
+      >
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>Every point on a primary wavefront acts as a source of secondary wavelets.</li>
+          <li>Secondary wavelets spread in all directions with the speed of the wave.</li>
+          <li>The common forward tangent to the secondary wavelets forms the new wavefront.</li>
+        </ol>
+        <p className="t-micro mt-4">Answer structure</p>
+        <Stepper
+          steps={[
+            {
+              label: "Draw the plane-wavefront refraction diagram",
+              description: <PhysicsFigure spec={refractionWavefrontConstruction} showCaption={false} labelScale={1.15} />,
+            },
+            {
+              label: "In time t",
+              description: (
+                <div className="[&>div]:my-2">
+                  <FormulaBlock latex={String.raw`DF=v_1t`} />
+                  <FormulaBlock latex={String.raw`BE=v_2t`} />
+                </div>
+              ),
+            },
+            {
+              label: "From the two right-angled triangles",
+              description: (
+                <div className="[&>div]:my-2">
+                  <FormulaBlock latex={String.raw`\sin i=\frac{v_1t}{BF}`} />
+                  <FormulaBlock latex={String.raw`\sin r=\frac{v_2t}{BF}`} />
+                </div>
+              ),
+            },
+            {
+              label: "Divide",
+              description: <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r}=\frac{v_1}{v_2}`} />,
+            },
+            {
+              label: "Using n=c/v",
+              description: <FormulaBlock latex={String.raw`\frac{\sin i}{\sin r}=\frac{n_2}{n_1}=n_{21}`} important />,
+            },
+          ]}
+        />
+      </Pyq>
+
+      <h3 id="h-10-3-final-revision">Final Revision — Both Proofs</h3>
+      <TableCard
+        headers={["Reflection", "Refraction"]}
+        rows={[
+          { cells: ["Same medium", "Two different media"] },
+          {
+            cells: [
+              <Formula>{String.raw`BF=DE=vt`}</Formula>,
+              <>
+                <Formula>{String.raw`DF=v_1t`}</Formula>
+                <span className="block" />
+                <Formula>{String.raw`BE=v_2t`}</Formula>
+              </>,
+            ],
+          },
+          { cells: ["RHS congruence", "Ratio of sine values"] },
+          {
+            cells: [
+              <Formula>{String.raw`i=r`}</Formula>,
+              <Formula>{String.raw`\dfrac{\sin i}{\sin r}=\dfrac{n_2}{n_1}`}</Formula>,
+            ],
+          },
+        ]}
+      />
+
       <h2 id="h-10-4">10.4 Coherent and Incoherent Addition of Waves</h2>
       <p>
         The entire field of interference is based on the <strong>superposition principle</strong>, which you met in
