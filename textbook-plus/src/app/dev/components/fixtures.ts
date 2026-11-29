@@ -66,16 +66,16 @@ export const ARABIC_CHAPTER: Chapter = {
   id: "arabic-1",
   subjectSlug: "arabic",
   number: 1,
-  title: "الرحلة إلى الجبل",
-  titleArabic: "الرحلة إلى الجبل",
+  title: "الرِّحْلَةُ إِلَى الْجَبَلِ",
+  titleArabic: "الرِّحْلَةُ إِلَى الْجَبَلِ",
   slug: "ar-1",
   author: "K. T. Muhammad",
-  authorArabic: "ك. ت. محمد",
+  authorArabic: "كْ. تْ. مُحَمَّدٌ",
   genre: "Travelogue",
-  genreArabic: "رحلة",
+  genreArabic: "رِحْلَةٌ",
   authorDetails: [
-    { label: "Birthplace", labelArabic: "مكان الميلاد", value: "Kadavathoor, Kannur", valueArabic: "كادافاثور، كانور" },
-    { label: "Born", labelArabic: "الميلاد", value: "1929", valueArabic: "١٩٢٩" },
+    { label: "Birthplace", labelArabic: "مَكَانُ الْمِيلَادِ", value: "Kadavathoor, Kannur", valueArabic: "كَدَوَتُورَ، كَانُورَ" },
+    { label: "Born", labelArabic: "الْمِيلَادُ", value: "1929", valueArabic: "١٩٢٩" },
   ],
 };
 

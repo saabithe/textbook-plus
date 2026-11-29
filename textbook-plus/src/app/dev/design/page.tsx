@@ -3516,7 +3516,7 @@ export default function DesignPage() {
       </Section>
 
       <Section title="Chapter furniture">
-        <ChapterIntro author="Humpy Dumpty" subname="Egg pants" genre="Insect fiction" genreArabic="قصة خيالية" characters={["Humpy", "Dumpty"]} />
+        <ChapterIntro author="Humpy Dumpty" subname="Egg pants" genre="Insect fiction" genreArabic="قِصَّةٌ خَيَالِيَّةٌ" characters={["Humpy", "Dumpty"]} />
         <TopicIndex items={[{ id: "h-1", icon: "·", label: "Introduction", note: "Frames the argument" }]} />
       </Section>
 

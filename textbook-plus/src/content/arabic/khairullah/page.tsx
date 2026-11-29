@@ -6,12 +6,12 @@ import { Checklist } from "@/components/content/data/Checklist";
 import { RevealAnswer } from "@/components/content/process/RevealAnswer";
 
 /**
- * Chapter 1 — خير الله / Khairullah
- * Unit 1: لغة الله في بلد الله (God's Language in God's Country)
+ * Chapter 1 — خَيْرُ اللَّهِ / Khairullah
+ * Unit 1: لُغَةُ اللَّهِ فِي بَلَدِ اللَّهِ (God's Language in God's Country)
  *
  * Two sections, both supplied by the user:
  *   1. اللُّغَةُ العَرَبِيَّةُ فِي وِلايَةِ كَيْرَالَا — the prose text
- *   2. خَيْرُ الله — the numbered introduction to the poem
+ *   2. خَيْرُ اللَّهِ — the numbered introduction to the poem
  */
 
 const LANGUAGE_IN_KERALA = [
@@ -69,7 +69,7 @@ const LANGUAGE_IN_KERALA = [
 const KHAIRULLAH_INTRO = [
   {
     arabic:
-      "خَيْرُ اللهِ \"مَنْظُومٌ\" لِشَاعِرٍ كَيْرَلِيٍّ مَشْهُورٍ ن.ك. أَحْمَدُ الْمَوْلَوِي. هُوَ وُلِدَ فِي قَزْيَةِ كَدَوْتُورٍ بِمُقَاطَعَةِ كَنُّورٍ",
+      "خَيْرُ اللَّهِ \"مَنْظُومٌ\" لِشَاعِرٍ كَيْرَلِيٍّ مَشْهُورٍ نْ. كْ. أَحْمَدُ الْمَوْلَوِي. هُوَ وُلِدَ فِي قَزْيَةِ كَدَوْتُورٍ بِمُقَاطَعَةِ كَنُّورٍ",
     english:
       "\"Khairullah\" is a poem by a famous Keralite poet, N. K. Ahamed Moulavi. He was born in Kadavathur village in Kannur district.",
   },
@@ -149,7 +149,7 @@ const VERSES = [
 ];
 
 const CENTRAL_MESSAGE_ARABIC =
-  "هَذَا السَّطْرُ مِنْ مَنْظُومِ خَيْرِ اللَّهِ لِلشَّاعِرِ الْمَشْهُورِ ن. ك. أَحْمَدِ الْمَوْلَوِي، يَقُولُ الشَّاعِرُ فِي هَذَا الْمَنْظُومِ عَنْ وِلَايَةِ كَيْرَالا وَطَبِيعَتِهَا الْجَمِيلَةِ.";
+  "هَذَا السَّطْرُ مِنْ مَنْظُومِ خَيْرِ اللَّهِ لِلشَّاعِرِ الْمَشْهُورِ نْ. كْ. أَحْمَدِ الْمَوْلَوِي، يَقُولُ الشَّاعِرُ فِي هَذَا الْمَنْظُومِ عَنْ وِلَايَةِ كَيْرَالا وَطَبِيعَتِهَا الْجَمِيلَةِ.";
 
 const CENTRAL_MESSAGE_ENGLISH =
   'This line is from the poem "Khairullah" by the famous poet N.K. Ahmed Moulavi. The poet speaks in this poem about the state of Kerala and its beautiful nature.';
@@ -171,7 +171,7 @@ const TASREEH_PAIRS = [
     verseEnglish:
       "The green crops across your fields are as if a fine garment of green silk adorns you for beauty!",
     tasreehArabic:
-      "قَدْ أَنْعَمَكِ اللهُ بِنِعَمٍ كَثِيرَةٍ بِمُخْتَلِفِ الْجِنَانِ الْجَمِيلَةِ وَالْمَوَارِدِ وَغَيْرِهَا.",
+      "قَدْ أَنْعَمَكِ اللَّهُ بِنِعَمٍ كَثِيرَةٍ بِمُخْتَلِفِ الْجِنَانِ الْجَمِيلَةِ وَالْمَوَارِدِ وَغَيْرِهَا.",
     tasreehEnglish:
       "God has blessed you abundantly with various beautiful gardens, natural resources and other things.",
   },
@@ -211,7 +211,7 @@ export default function KhairullahPage() {
         Arabic Language in Kerala State
       </p>
       <p dir="rtl" className="arabic-body !mb-1 !text-[1.1rem] !font-bold text-foreground/90">
-        اللَّغَةُ العَرَبِيَّةُ فِي بَلَدِ اللهِ
+        اللَّغَةُ العَرَبِيَّةُ فِي بَلَدِ اللَّهِ
       </p>
       <p dir="ltr" className="translation !mb-8 !font-semibold !text-foreground/80">
         Arabs&rsquo; language in God&rsquo;s own country
@@ -225,9 +225,9 @@ export default function KhairullahPage() {
         />
       ))}
 
-      {/* ── 2. خَيْرُ الله ─────────────────────────────────────────────── */}
+      {/* ── 2. خَيْرُ اللَّهِ ─────────────────────────────────────────────── */}
       <h2 id="khairullah" className="arabic-body !text-3xl !font-bold !mt-14 !mb-1 text-foreground">
-        خَيْرُ اللهِ
+        خَيْرُ اللَّهِ
       </h2>
       <p dir="ltr" className="translation !mb-8 !font-semibold !text-foreground/80">
         Khairullah
@@ -262,7 +262,7 @@ export default function KhairullahPage() {
           </div>
 
           {/* The central message written for this verse */}
-          <Callout type="important" title="الرسالة المركزية · Central Message">
+          <Callout type="important" title="الرِّسَالَةُ الْمَرْكَزِيَّةُ · Central Message">
             <p dir="rtl" className="arabic-body !mb-1.5 text-foreground">
               {CENTRAL_MESSAGE_ARABIC}
             </p>
@@ -279,7 +279,7 @@ export default function KhairullahPage() {
         </div>
       ))}
 
-      {/* ── التصريح المناسب for each verse ────────────────────────────── */}
+      {/* ── التَّصْرِيحُ الْمُنَاسِبُ for each verse ────────────────────────────── */}
       <h2 id="tasreeh" className="arabic-body !text-3xl !font-bold !mt-14 !mb-1 text-foreground">
         التَّصْرِيحُ الْمُنَاسِبُ لِلْأَبْيَاتِ
       </h2>
@@ -308,7 +308,7 @@ export default function KhairullahPage() {
               </span>
             </span>
           }
-          buttonLabel="التصريح المناسب — Reveal the answer"
+          buttonLabel="التَّصْرِيحُ الْمُنَاسِبُ — Reveal the answer"
           answer={
             <>
               <span dir="rtl" className="arabic-body block !text-[1.15rem] !font-normal">
@@ -330,7 +330,7 @@ export default function KhairullahPage() {
         Grammar Note: Prepositions
       </p>
 
-      <Callout type="note" title="المفهوم الأساسي · Core Concept">
+      <Callout type="note" title="الْمَفْهُومُ الْأَسَاسِيُّ · Core Concept">
         <ul className="mb-0 space-y-2 ps-5 list-disc">
           <li>
             <strong>Definition:</strong> <span dir="rtl" className="arabic-body !text-[1.1rem]">حُرُوفُ الْجَرِّ</span>{" "}
@@ -394,7 +394,7 @@ export default function KhairullahPage() {
       />
 
       {/* ── Exam note ─────────────────────────────────────────────────── */}
-      <KeyPoint title="ملاحظة الامتحان · Exam Note">
+      <KeyPoint title="مُلَاحَظَةُ الاِمْتِحَانِ · Exam Note">
         <p dir="rtl" className="arabic-body !mb-1.5 text-foreground">
           عِنْدَ سُؤَالٍ عَنْ جَمَالِ كَيْرَالا، اسْتَخْدِمِ النُّقَاطَ ١، ٢، ٣، ٤، ٥.
         </p>

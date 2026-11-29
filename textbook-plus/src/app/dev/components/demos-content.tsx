@@ -63,7 +63,7 @@ export const CONTENT_DEMOS: Record<string, ReactNode> = {
     <div className="max-w-2xl space-y-4">
       <BilingualParagraph
         number={1}
-        arabic="الرحلةُ إلى الجبلِ تجربةٌ لا تُنسى."
+        arabic="الرِّحْلَةُ إِلَى الْجَبَلِ تَجْرِبَةٌ لَا تُنْسَى."
         english="The journey to the mountain is an unforgettable experience."
       />
       <BilingualParagraph
@@ -91,7 +91,7 @@ export const CONTENT_DEMOS: Record<string, ReactNode> = {
         author="Humpy Dumpty"
         subname="Egg pants"
         genre="Insect fiction"
-        genreArabic="قصة خيالية"
+        genreArabic="قِصَّةٌ خَيَالِيَّةٌ"
         characters={["Humpy", "Dumpty"]}
       />
     </div>

@@ -7,7 +7,7 @@ import { Expandable } from "@/components/content/Expandable";
 
 /**
  * Chapter 2 — عَبْقَرِيٌّ مِنْ أَبْنَاءِ كَيْرَالَ / A Genius from Kerala
- * Unit 1: لغة الله في بلد الله (God's Language in God's Country)
+ * Unit 1: لُغَةُ اللَّهِ فِي بَلَدِ اللَّهِ (God's Language in God's Country)
  *
  * All text supplied by the user (Arabic + English translation).
  */
@@ -29,7 +29,7 @@ const WHO_HE_IS = [
 
 const BIRTH = [
   {
-    arabic: `هُوَ وُلِدَ فِي أَوَّلِ يُونِيُو سَنَةَ 1925م، فِي قَرْيَةِ "وِيلِيتُونَاد" قَرِيبَةٍ مِنْ مَدِينَةِ "آلُوا".`,
+    arabic: `هُوَ وُلِدَ فِي أَوَّلِ يُونِيُو سَنَةَ 1925مْ، فِي قَرْيَةِ "وِيلِيتُونَاد" قَرِيبَةٍ مِنْ مَدِينَةِ "آلُوا".`,
     english:
       "He was born on June 1, 1925, in the village of Veliyathunadu near the city of Aluva.",
   },
@@ -54,18 +54,18 @@ const EDUCATION = [
       'Then he joined the "Baqiyat Salihat" College in Vellore and graduated from it with the "Al-Moulavi Al-Fadil" degree.',
   },
   {
-    arabic: `ثُمَّ حَصَلَ عَلَى شَهَادَةِ "أَفْضَلِ العُلَمَاءِ" عَامَ 1949م مِنْ جَامِعَةِ مَدْرَاس.`,
+    arabic: `ثُمَّ حَصَلَ عَلَى شَهَادَةِ "أَفْضَلِ العُلَمَاءِ" عَامَ 1949مْ مِنْ جَامِعَةِ مَدْرَاس.`,
     english:
       'Then he obtained the "Afzal Al-Ulama" degree in 1949 from Madras University.',
   },
   {
     arabic:
-      "وَرَحَلَ إِلَى مِصْرَ سَنَةَ 1950م لِيَلْتَحِقَ بِجَامِعِ الأَزْهَرِ الشَّرِيفِ لِلدِّرَاسَةِ وَالبَحْثِ، وَحَصَلَ عَلَى الدُّكْتُورَاه مِنْ جَامِعِ الأَزْهَرِ.",
+      "وَرَحَلَ إِلَى مِصْرَ سَنَةَ 1950مْ لِيَلْتَحِقَ بِجَامِعِ الأَزْهَرِ الشَّرِيفِ لِلدِّرَاسَةِ وَالبَحْثِ، وَحَصَلَ عَلَى الدُّكْتُورَاه مِنْ جَامِعِ الأَزْهَرِ.",
     english:
       "He travelled to Egypt in 1950 to join Al-Azhar University for study and research, and obtained his Doctorate from Al-Azhar University.",
   },
   {
-    arabic: `حَوْلَ مَوْضُوعِ "الدَّعْوَةُ الإِسْلاَمِيَّةُ وَتَطَوُّرُهَا فِي شِبْهِ القَارَّةِ الهِنْدِيَّةِ" سَنَةَ 1971م.`,
+    arabic: `حَوْلَ مَوْضُوعِ "الدَّعْوَةُ الإِسْلاَمِيَّةُ وَتَطَوُّرُهَا فِي شِبْهِ القَارَّةِ الهِنْدِيَّةِ" سَنَةَ 1971مْ.`,
     english:
       'On the dissertation topic "Islamic Dawah and its Development in the Indian Subcontinent", in 1971.',
   },
@@ -112,7 +112,7 @@ const WORKS = [
 
 const DEATH = {
   arabic:
-    "وَقَدْ انْتَقَلَ الدُّكْتُورُ الآلُوائِيُّ إِلَى ذِمَّةِ اللهِ فِي 23 يُولِيُو 1996م بَعْدَ خِدْمَاتٍ جَلِيلَةٍ لِلُّغَةِ العَرَبِيَّةِ.",
+    "وَقَدْ انْتَقَلَ الدُّكْتُورُ الآلُوائِيُّ إِلَى ذِمَّةِ اللَّهِ فِي 23 يُولِيُو 1996مْ بَعْدَ خِدْمَاتٍ جَلِيلَةٍ لِلُّغَةِ العَرَبِيَّةِ.",
   english:
     "Dr. Al-Alwaye passed away on 23 July 1996, after rendering great services to the Arabic language.",
 };
@@ -122,28 +122,28 @@ const LIFE_YEARS = [
   {
     event: "وِلَادَتُهُ",
     eventEn: "His birth",
-    year: "١٩٢٥م",
+    year: "١٩٢٥مْ",
     words: "أَلْفٌ وَتِسْعُمِائَةٍ وَخَمْسٌ وَعِشْرُونَ",
     english: "Nineteen twenty-five (one thousand nine hundred and twenty-five)",
   },
   {
     event: "ارْتَحَلَ إِلَى مِصْرَ",
     eventEn: "He travelled to Egypt",
-    year: "١٩٥٠م",
+    year: "١٩٥٠مْ",
     words: "أَلْفٌ وَتِسْعُمِائَةٍ وَخَمْسُونَ",
     english: "Nineteen fifty (one thousand nine hundred and fifty)",
   },
   {
     event: "تَوَجَّهَ إِلَى الْبِلَادِ الْعَرَبِيَّةِ",
     eventEn: "He headed to the Arab lands",
-    year: "١٩٧٧م",
+    year: "١٩٧٧مْ",
     words: "أَلْفٌ وَتِسْعُمِائَةٍ وَسَبْعَةٌ وَسَبْعُونَ",
     english: "Nineteen seventy-seven (one thousand nine hundred and seventy-seven)",
   },
   {
-    event: "انْتَقَلَ إِلَى ذِمَّةِ اللهِ تَعَالَى",
+    event: "انْتَقَلَ إِلَى ذِمَّةِ اللَّهِ تَعَالَى",
     eventEn: "He passed away",
-    year: "١٩٩٦م",
+    year: "١٩٩٦مْ",
     words: "أَلْفٌ وَتِسْعُمِائَةٍ وَسِتَّةٌ وَتِسْعُونَ",
     english: "Nineteen ninety-six (one thousand nine hundred and ninety-six)",
   },
@@ -155,7 +155,7 @@ const MORE_NUMBERS = [
   { words: "أَلْفٌ وَسَبْعُمِائَةٍ وَسَبْعٌ وَسَبْعُونَ", figures: "١٧٧٧", english: "1777" },
   {
     words: "أَلْفٌ وَأَرْبَعُمِائَةٍ وَثَمَانٍ وَثَلَاثُونَ هِجْرِيَّةً",
-    figures: "١٤٣٨هـ",
+    figures: "١٤٣٨هـْ",
     english: "1438 AH",
   },
   { words: "أَرْبَعُمِائَةٍ وَسِتٌّ وَثَلَاثُونَ", figures: "٤٣٦", english: "436" },
@@ -322,7 +322,7 @@ const ESSAY_SECTIONS = [
     paragraphs: [
       {
         arabic:
-          "الْقَاضِي مُحَمَّدُ بْنُ الْقَاضِي عَبْدِ الْعَزِيزِ (تُوَفِّيَ 1025 هـ) هُوَ مِنْ أَبْرَزِ قُضَاةِ كَالِيكُوت.",
+          "الْقَاضِي مُحَمَّدُ بْنُ الْقَاضِي عَبْدِ الْعَزِيزِ (تُوَفِّيَ 1025 هـْ) هُوَ مِنْ أَبْرَزِ قُضَاةِ كَالِيكُوت.",
         english:
           "Qadi Muhammad bin Qadi Abdul Aziz (d. 1025 AH) was one of the most prominent judges of Calicut.",
       },
@@ -347,7 +347,7 @@ const ESSAY_SECTIONS = [
     ],
   },
   {
-    title: "عَبْدُ الْقَادِرِ الْوَكَّمِيُّ (1873 – 1932م)",
+    title: "عَبْدُ الْقَادِرِ الْوَكَّمِيُّ (1873 – 1932مْ)",
     titleEn: "Vakkom Abdul Qadir Moulavi",
     paragraphs: [
       {
@@ -511,7 +511,7 @@ export default function AbqariyyunPage() {
 
       {/* ── 6. وَفَاتُهُ ────────────────────────────────────────────────── */}
       <SectionHeading id="death" arabic="وَفَاتُهُ" english="His Death" />
-      <Callout type="note" title="انْتَقَلَ إِلَى ذِمَّةِ اللهِ · He Passed Away">
+      <Callout type="note" title="انْتَقَلَ إِلَى ذِمَّةِ اللَّهِ · He Passed Away">
         <p dir="rtl" className="arabic-body !mb-1.5 text-foreground">
           {DEATH.arabic}
         </p>
