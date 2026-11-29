@@ -33,7 +33,7 @@
 | 3 | 3 | لَآلِئُ لُغَوِيَّةٌ | `la'ali'u-lughawiyyah` | Essay | 🔲 Pending |
 | 4 | 1 | هَلْ أَنْتِ وَحِيدَةٌ | `hal-anti-waheedah` | Poem | 🔲 Pending |
 | 4 | 2 | لا تَقْتُلُوا أَنْفُسَكُمْ | `la-taqtuloo-anfusakum` | Essay | 🔲 Pending |
-| 4 | 3 | وَصِيَّةٌ مِنَ الوَدُودِ | `wasiyyatun-minal-vadood` | Essay | 🔲 Pending |
+| 4 | 3 | وَصِيَّةٌ مِنَ الوَدُودِ | `wasiyyatun-minal-vadood` | Essay | ✅ Content live |
 | 5 | 1 | أَيْنَ الْمَفَرُّ ؟ | `ayna-al-mafarr` | TBD | 🔲 Pending |
 | 5 | 2 | أَخْبَارُ الْيَوْمِ | `akhbar-al-yawm` | TBD | 🔲 Pending |
 

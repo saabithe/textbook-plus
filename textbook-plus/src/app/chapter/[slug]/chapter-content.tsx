@@ -74,6 +74,7 @@ const chapterComponents: Record<string, React.ComponentType> = {
   "crime-and-punishment": dynamic(() => import("@/content/english/crime-and-punishment/page")) as React.ComponentType,
   "khairullah": dynamic(() => import("@/content/arabic/khairullah/page")) as React.ComponentType,
   "abqariyyun-min-abna'i-kerala": dynamic(() => import("@/content/arabic/abqariyyun-min-abna'i-kerala/page")) as React.ComponentType,
+  "wasiyyatun-minal-vadood": dynamic(() => import("@/content/arabic/wasiyyatun-minal-vadood/page")) as React.ComponentType,
 };
 
 export function ChapterContent({ slug }: { slug: string }) {
