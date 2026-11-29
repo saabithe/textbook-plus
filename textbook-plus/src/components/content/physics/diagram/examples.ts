@@ -40,6 +40,7 @@ import {
 } from "./scene.ts";
 import { RAY_OPTICS_FIGURES } from "../../../../content/physics/ray-optics-and-optical-instruments/figures.ts";
 import { SPHERICAL_LENS_FIGURES } from "../../../../content/physics/ray-optics-and-optical-instruments/sphericalLensFigures.ts";
+import { WAVE_OPTICS_FIGURES } from "../../../../content/physics/wave-optics/figures.ts";
 import {
   cassegrainCrossSection,
   compoundMicroscopeEyepieceStage,
@@ -236,6 +237,7 @@ export const FIGURES: readonly FigureSpec[] = [
   prismMinimumDeviation,
   ...RAY_OPTICS_FIGURES,
   ...SPHERICAL_LENS_FIGURES,
+  ...WAVE_OPTICS_FIGURES,
   opticalOverviewSimpleMicroscope,
   opticalOverviewCompoundMicroscope,
   opticalOverviewRefractingTelescope,

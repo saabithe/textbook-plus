@@ -11,10 +11,21 @@ import { Highlight } from "@/components/content/Highlight";
 import { KeyPoint } from "@/components/content/KeyPoint";
 import { ProblemSolution } from "@/components/content/ProblemSolution";
 import { Stepper } from "@/components/content/Stepper";
+import { PhysicsFigure } from "@/components/content/physics/diagram/PhysicsFigure";
+import { Timeline } from "@/components/content/process/Timeline";
 import { FactCard } from "@/components/content/concept/FactCard";
 import { TableCard } from "@/components/content/data/TableCard";
-import { MetricCard } from "@/components/content/study/MetricCard";
 import { MistakeCard } from "@/components/content/study/MistakeCard";
+import {
+  corpuscularStream,
+  expandingWavefront,
+  huygensThreeSteps,
+  pyqWavefrontSketches,
+  sphericalPlanePropagation,
+  timeEvolution,
+  wavefrontPropagation,
+  wavefrontShapes,
+} from "./figures";
 
 /* ------------------------------------------------------------------ */
 /* Figure shell + SVG primitives (local to this chapter)               */
@@ -92,76 +103,26 @@ function Arrow({ x, y, angle = 0, color = WAVE, size = 5 }: { x: number; y: numb
 }
 
 /* ------------------------------------------------------------------ */
-/* 10.1 / 10.2 — wavefronts and the Huygens construction               */
+/* Past-year question shell — question always visible, answer collapsed */
 /* ------------------------------------------------------------------ */
 
-function WavefrontShapes() {
+function Pyq({
+  exam,
+  number,
+  question,
+  children,
+}: {
+  exam: string;
+  number: number;
+  question: ReactNode;
+  children: ReactNode;
+}) {
   return (
-    <Figure
-      n="10.1"
-      caption="(a) A point source sends out spherical wavefronts. (b) Far from the source a small patch of the sphere is practically flat — a plane wave. The rays are always perpendicular to the wavefronts."
-    >
-      <svg viewBox="0 0 520 205" className="h-auto w-full" role="img" aria-label="Spherical and plane wavefronts">
-        <circle cx="40" cy="100" r="42" fill="none" stroke={WAVE} strokeWidth="1.6" />
-        <circle cx="40" cy="100" r="82" fill="none" stroke={WAVE} strokeWidth="1.4" strokeOpacity="0.7" />
-        <circle cx="40" cy="100" r="122" fill="none" stroke={WAVE} strokeWidth="1.2" strokeOpacity="0.45" />
-        <circle cx="40" cy="100" r="3.4" fill={STRUCT} />
-        <Ray d="M 44 100 L 168 100" color={MUTED} dash="4 4" width={1.1} />
-        <Ray d="M 44 78 L 150 22" color={MUTED} dash="4 4" width={1.1} />
-        <Ray d="M 44 122 L 150 178" color={MUTED} dash="4 4" width={1.1} />
-        <Arrow x={166} y={100} angle={0} color={MUTED} />
-        <Lbl x={40} y={118} color={STRUCT}>O</Lbl>
-        <Lbl x={92} y={40} anchor="start">spherical wavefront</Lbl>
-        <Lbl x={60} y={196}>(a) point source</Lbl>
-
-        <line x1="300" y1="22" x2="300" y2="178" stroke={WAVE} strokeWidth="1.6" />
-        <line x1="352" y1="22" x2="352" y2="178" stroke={WAVE} strokeWidth="1.5" strokeOpacity="0.75" />
-        <line x1="404" y1="22" x2="404" y2="178" stroke={WAVE} strokeWidth="1.4" strokeOpacity="0.5" />
-        <Ray d="M 258 100 L 446 100" color={MUTED} width={1.3} />
-        <Arrow x={444} y={100} color={MUTED} />
-        <Lbl x={420} y={88} anchor="middle">ray</Lbl>
-        <Lbl x={300} y={196}>(b) plane wavefronts</Lbl>
-        <Lbl x={420} y={40} anchor="middle">direction of</Lbl>
-        <Lbl x={420} y={52} anchor="middle">propagation</Lbl>
-      </svg>
-    </Figure>
-  );
-}
-
-function HuygensConstruction() {
-  return (
-    <Figure
-      n="10.2"
-      caption="F₁F₂ is the spherical wavefront at t = 0. Secondary wavelets of radius vτ are drawn from every point of it; their forward envelope G₁G₂ is the wavefront at the later time τ. The backward envelope D₁D₂ (dashed) is the backwave, which does not exist."
-    >
-      <svg viewBox="0 0 460 205" className="h-auto w-full" role="img" aria-label="Huygens construction for a spherical wavefront">
-        <circle cx="70" cy="100" r="90" fill="none" stroke={WAVE} strokeWidth="1.9" />
-        <circle cx="70" cy="100" r="116" fill="none" stroke={SECONDARY} strokeWidth="1.9" />
-        <circle cx="70" cy="100" r="64" fill="none" stroke={MUTED} strokeWidth="1.2" strokeDasharray="4 4" />
-        <circle cx="158.9" cy="42.1" r="26" fill="none" stroke={AMBER} strokeWidth="1.1" strokeDasharray="3 3" />
-        <circle cx="160" cy="100" r="26" fill="none" stroke={AMBER} strokeWidth="1.1" strokeDasharray="3 3" />
-        <circle cx="158.9" cy="157.9" r="26" fill="none" stroke={AMBER} strokeWidth="1.1" strokeDasharray="3 3" />
-        <Ray d="M 70 100 L 158.9 42.1" color={MUTED} dash="3 3" width={1} />
-        <Ray d="M 70 100 L 186 100" color={MUTED} dash="3 3" width={1} />
-        <Ray d="M 70 100 L 158.9 157.9" color={MUTED} dash="3 3" width={1} />
-        <circle cx="70" cy="100" r="3.2" fill={STRUCT} />
-        <circle cx="158.9" cy="42.1" r="2.6" fill={STRUCT} />
-        <circle cx="160" cy="100" r="2.6" fill={STRUCT} />
-        <circle cx="158.9" cy="157.9" r="2.6" fill={STRUCT} />
-        <Lbl x={70} y={118} color={STRUCT}>O</Lbl>
-        <Lbl x={176} y={30} color={WAVE} anchor="start">F₁</Lbl>
-        <Lbl x={176} y={176} color={WAVE} anchor="start">F₂</Lbl>
-        <Lbl x={196} y={24} color={SECONDARY} anchor="start">G₁</Lbl>
-        <Lbl x={196} y={186} color={SECONDARY} anchor="start">G₂</Lbl>
-        <Lbl x={60} y={40} color={MUTED} anchor="start" size={9}>D₁</Lbl>
-        <Lbl x={60} y={172} color={MUTED} anchor="start" size={9}>D₂</Lbl>
-        <Lbl x={268} y={96} anchor="start">secondary</Lbl>
-        <Lbl x={268} y={108} anchor="start">wavelets (radius vτ)</Lbl>
-        <Lbl x={268} y={140} anchor="start" color={SECONDARY}>envelope =</Lbl>
-        <Lbl x={268} y={152} anchor="start" color={SECONDARY}>new wavefront</Lbl>
-        <Lbl x={84} y={140} color={MUTED} size={9}>backwave</Lbl>
-      </svg>
-    </Figure>
+    <div className="my-4 rounded-lg border border-border bg-card px-4 py-3 sm:px-5">
+      <div className="t-micro">{exam} · Q{number}</div>
+      <p className="mt-2 text-base leading-relaxed text-foreground">{question}</p>
+      <Expandable title="Show answer">{children}</Expandable>
+    </div>
   );
 }
 
@@ -568,185 +529,223 @@ export default function WaveOpticsChapter() {
   return (
     <>
       <h2 id="h-10-1">10.1 Introduction</h2>
-      <p>
-        In 1637 Descartes gave the corpuscular model of light and derived Snell&apos;s law. It explained the laws of
-        reflection and refraction at an interface. Two rival pictures of light then competed for two centuries — and
-        the chapter you are reading is the story of the one that won.
-      </p>
-      <TableCard
-        title="How the wave picture was established"
-        headers={["Year", "Who", "What it settled"]}
-        rows={[
-          { cells: ["1637", "Descartes", "Corpuscular (particle) model; derived Snell\u2019s law and explained reflection and refraction at an interface."] },
-          { cells: ["later 1600s", "Isaac Newton", "Developed the corpuscular model in OPTICKS; its popularity meant the model was very often attributed to Newton."] },
-          { cells: ["1678", "Christiaan Huygens", "Put forward the wave theory of light — the model used throughout this chapter."] },
-          { cells: ["1801", "Thomas Young", "Interference experiment; from then on it was firmly established that light is a wave phenomenon."] },
-          { cells: ["1850", "L\u00e9on Foucault", "Measured the speed of light in water: less than in air — exactly what the wave model predicted."] },
-          { cells: ["around 1855", "James Clerk Maxwell", "Electromagnetic theory of light: light is an electromagnetic wave, so it needs no medium to travel through vacuum."] },
-        ]}
-        caption="The wave model was not readily accepted at first — partly because of Newton's authority, and partly because a wave was thought to need a medium, while light travels through vacuum."
-      />
+      <p>Two models competed to explain how light travels.</p>
+
       <Comparison
         columns={[
           {
-            title: "Corpuscular model (Descartes, Newton)",
+            title: "Corpuscular model",
             children: (
-              <ul>
-                <li>Light is a stream of particles.</li>
-                <li>Explains reflection and refraction, and gives Snell&apos;s law.</li>
-                <li>Predicts that if the ray bends towards the normal, light is <em>faster</em> in the second medium.</li>
-              </ul>
+              <>
+                <PhysicsFigure spec={corpuscularStream} showCaption={false} labelScale={1.25} />
+                <p className="mt-2 text-sm font-semibold text-foreground">Descartes · 1637</p>
+                <p className="text-sm font-semibold text-foreground">
+                  Newton · <em>Opticks</em>
+                </p>
+                <ul className="mt-2 space-y-1 text-sm text-foreground/80">
+                  <li>Light is a stream of particles.</li>
+                </ul>
+              </>
             ),
           },
           {
-            title: "Wave model (Huygens)",
+            title: "Wave model",
             children: (
-              <ul>
-                <li>Light is a wave spreading out from a source.</li>
-                <li>Explains reflection, refraction and — through superposition — interference and diffraction.</li>
-                <li>Predicts that if the ray bends towards the normal, light is <em>slower</em> in the second medium: <Formula>{String.raw`v_2 < v_1`}</Formula>.</li>
-              </ul>
+              <>
+                <PhysicsFigure spec={expandingWavefront} showCaption={false} labelScale={1.25} />
+                <p className="mt-2 text-sm font-semibold text-foreground">Huygens · 1678</p>
+                <ul className="mt-2 space-y-1 text-sm text-foreground/80">
+                  <li>Light spreads as a wavefront.</li>
+                </ul>
+              </>
             ),
           },
         ]}
       />
-      <p>
-        The two models made opposite predictions about the speed of light in water, so one experiment could decide
-        between them. Foucault&apos;s measurement of 1850 showed that the speed of light in water is less than the speed
-        in air — the prediction of the wave model.
-      </p>
-      <p>
-        The wavelength of visible light turned out to be extremely small — about <Formula>{String.raw`0.6\ \mu\text{m}`}</Formula>{" "}
-        for yellow light. Compared with the dimensions of ordinary mirrors and lenses, that is nearly nothing, which is
-        why light appears to travel in straight lines.
-      </p>
-      <Callout type="important" title="Geometrical optics and the ray">
-        The branch of optics in which one completely neglects the finiteness of the wavelength is called{" "}
-        <strong>geometrical optics</strong>, and a <strong>ray</strong> is defined as the path of energy propagation in
-        the limit of wavelength tending to zero.
-      </Callout>
-      <MetricCard
-        label="Wavelength of yellow light"
-        value="≈ 0.6"
-        unit="µm"
-        description="About a hundredth of the width of a human hair. Because λ is so small next to the size of lenses and mirrors, light can be treated as travelling in straight lines — the ray picture of Chapter 9."
-      />
-      <Callout type="note" title="Maxwell's prediction — and its confirmation">
-        <p>
-          Maxwell derived the wave equation from his equations of electricity and magnetism and predicted the existence
-          of electromagnetic waves around 1855. The theoretical speed in free space came out very close to the measured
-          speed of light, so he propounded that light must be an electromagnetic wave.
-        </p>
-        <p className="mt-2">
-          Radio waves were produced in the laboratory much later, around 1890, by Heinrich Hertz; J. C. Bose and
-          G. Marconi made the practical applications of the Hertzian waves.
-        </p>
-      </Callout>
-      <KeyPoint title="The road through this chapter">
-        <ul>
-          <li>
-            Huygens&apos; principle → the laws of <strong>reflection and refraction</strong> (§10.3).
-          </li>
-          <li>
-            Superposition of waves → <strong>coherent and incoherent</strong> addition, and <strong>interference</strong>{" "}
-            in Young&apos;s double slit (§10.4, §10.5).
-          </li>
-          <li>
-            Huygens–Fresnel principle → <strong>diffraction</strong> at a single slit (§10.6).
-          </li>
-          <li>
-            The transverse nature of the electromagnetic wave → <strong>polarisation</strong> (§10.7).
-          </li>
-        </ul>
-      </KeyPoint>
 
-      <h2 id="h-10-2">10.2 Huygens Principle</h2>
-      <p>
-        Drop a small stone on a calm pool of water and waves spread out from the point of impact. Every point on the
-        surface starts oscillating with time, and at any instant a photograph of the surface would show circular rings on
-        which the disturbance is maximum.
-      </p>
-      <Callout type="important" title="Wavefront">
-        A <strong>wavefront</strong> is defined as a <strong>surface of constant phase</strong>. All points on such a
-        circle are oscillating in phase because they are at the same distance from the source; the locus of points which
-        oscillate in phase is called a wavefront.
+      <Callout type="note" title="Why the wave model met resistance">
+        <p>Newton&apos;s authority supported the particle picture.</p>
+        <p>Waves were believed to need a material medium.</p>
+      </Callout>
+
+      <Timeline
+        title="Key dates"
+        color="#2563eb"
+        rtl={false}
+        events={[
+          { date: "1637", label: "Descartes", detail: "Corpuscular model of light." },
+          { date: "1678", label: "Huygens", detail: "Wave model of light." },
+          { date: "1801", label: "Young", detail: "Interference and small wavelengths." },
+          { date: "1850", label: "Foucault", detail: "Measured light speed in water." },
+        ]}
+      />
+
+      <p>Two experiments decided between the models.</p>
+      <div className="my-6 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-lg border border-border border-l-[3px] border-l-[var(--subject-physics)] bg-card px-4 py-4 sm:px-5">
+          <div className="t-micro">1850 · Foucault</div>
+          <p className="mt-2 text-lg font-semibold tracking-tight">Measured speed in water</p>
+          <div className="mt-2">
+            <Formula>{String.raw`v_{\mathrm{water}}<v_{\mathrm{air}}`}</Formula>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            The result matched the wave prediction.
+          </p>
+        </div>
+        <div className="rounded-lg border border-border border-l-[3px] border-l-[var(--subject-physics)] bg-card px-4 py-4 sm:px-5">
+          <div className="t-micro">1801 · Young</div>
+          <p className="mt-2 text-lg font-semibold tracking-tight">Demonstrated interference</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Yellow light has a small wavelength: <Formula>{String.raw`\lambda\approx0.6\,\mu\mathrm{m}=600\,\mathrm{nm}`}</Formula>.
+          </p>
+        </div>
+      </div>
+
+      <TableCard
+        title="What each experiment established"
+        headers={["Experiment", "Established"]}
+        rows={[
+          { cells: ["Foucault, 1850", "Water slows light below its speed in air."] },
+          { cells: ["Young, 1801", "Interference proved the wave nature; yellow light was about 600 nm."] },
+        ]}
+      />
+
+      <h2 id="h-10-2">10.2 Huygens&apos; Principle</h2>
+      <Callout type="note" title="Historical note — ether">
+        <p>Huygens treated light as a mechanical wave.</p>
+        <p>He pictured a material medium, ether, carrying the wave.</p>
+      </Callout>
+
+      <h3 id="h-10-2-1">10.2.1 Wavefront</h3>
+      <Callout type="important" title="Wavefront" subjectColor="var(--subject-physics)">
+        <p>
+          A <strong>wavefront</strong> is the locus of points vibrating in the <strong>same phase</strong>.
+        </p>
       </Callout>
       <ul>
-        <li>The speed with which the wavefront moves outwards from the source is called the <strong>speed of the wave</strong>.</li>
-        <li>The energy of the wave travels in a direction <strong>perpendicular to the wavefront</strong>.</li>
-        <li>A line drawn perpendicular to the wavefront, showing the direction of energy flow, is a <strong>ray</strong>.</li>
+        <li>The wavefront moves outward with the <strong>wave speed</strong>.</li>
+        <li>Energy travels perpendicular to the wavefront.</li>
+        <li>Particle vibration lies in the wavefront; propagation is across it.</li>
       </ul>
-      <FactCard
-        icon="◯"
-        title="Spherical wave"
-        definition="From a point source emitting uniformly in all directions, the locus of points with the same amplitude and the same phase is a sphere — a spherical wave."
-      />
-      <FactCard
-        icon="▭"
-        title="Plane wave"
-        definition="At a large distance from the source a small portion of the sphere can be considered as a plane — a plane wave."
-      />
-      <WavefrontShapes />
-      <Callout type="important" title="Huygens principle">
-        According to Huygens principle, each point of the wavefront is the source of a secondary disturbance and the
-        wavelets emanating from these points spread out in all directions with the speed of the wave. These wavelets are
-        referred to as <strong>secondary wavelets</strong>, and if we draw a common tangent to all these spheres we obtain
-        the new position of the wavefront at a later time.
-      </Callout>
       <p>
-        Huygens principle is essentially a geometrical construction: given the shape of the wavefront at any time, it
-        allows us to determine the shape of the wavefront at a later time.
+        Propagation makes <Formula>{String.raw`\theta=90^\circ`}</Formula> with the wavefront.
       </p>
+      <PhysicsFigure spec={wavefrontPropagation} />
+
+      <h3 id="h-10-2-2">10.2.2 Shapes of wavefronts</h3>
+      <p>The source fixes the shape of the wavefront.</p>
+      <PhysicsFigure spec={wavefrontShapes} />
+
+      <h3 id="h-10-2-3">10.2.3 Huygens principle</h3>
+      <Callout type="important" title="Huygens principle" subjectColor="var(--subject-physics)">
+        <ul>
+          <li>Every point of a wavefront emits a secondary disturbance.</li>
+          <li>The wavelets spread in all directions with the wave speed.</li>
+          <li>Their forward envelope is the new wavefront.</li>
+        </ul>
+      </Callout>
       <Stepper
         steps={[
           {
-            label: "Start from the wavefront at t = 0",
-            description: <>Take the surface F₁F₂ as the wavefront at t = 0, as in Fig. 10.2.</>,
+            label: "Start with a wavefront",
+            description: <>The primary wavefront is the surface reached at one instant.</>,
           },
           {
-            label: "Treat every point of it as a source",
+            label: "Draw secondary wavelets",
             description: (
               <>
-                Each point of F₁F₂ emits a secondary wavelet that travels with the wave speed <Formula>{String.raw`v`}</Formula>.
+                Every point on it sends out wavelets; after <Formula>{String.raw`\Delta t`}</Formula> each has radius{" "}
+                <Formula>{String.raw`d=v\Delta t`}</Formula>.
               </>
             ),
           },
           {
-            label: "Draw spheres of radius vτ",
-            description: (
-              <>
-                After a time τ each wavelet has become a sphere of radius{" "}
-                <Formula>{String.raw`v\tau`}</Formula> around its point of origin.
-              </>
-            ),
-          },
-          {
-            label: "Take the common tangent",
-            description: <>The forward tangent plane or surface — the envelope G₁G₂ — is the new wavefront at t = τ.</>,
-          },
-          {
-            label: "Draw the rays",
-            description: <>Rays are drawn perpendicular to both wavefronts; the wavefront travels along the rays.</>,
+            label: "Take the forward envelope",
+            description: <>The common tangent to the wavelets is the new wavefront.</>,
           },
         ]}
       />
-      <HuygensConstruction />
-      <Callout type="note" title="Where is the backwave?">
-        <p>
-          The construction above also produces a wavefront travelling backwards, shown as D₁D₂ in Fig. 10.2. Huygens
-          argued that the amplitude of the secondary wavelets is maximum in the forward direction and zero in the
-          backward direction.
-        </p>
-        <p className="mt-2">
-          By making this ad hoc assumption, Huygens could explain the absence of the backwave — but the assumption itself
-          is not satisfactory. The absence of the backwave is really justified only by more rigorous wave theory.
-        </p>
-      </Callout>
-      <p>
-        In exactly the same manner the principle gives the shape of the wavefront of a plane wave propagating through a
-        medium: the secondary spheres are drawn from every point of the plane wavefront, and their envelope is again a
-        plane, parallel to the first.
-      </p>
+      <PhysicsFigure spec={huygensThreeSteps} />
+      <PhysicsFigure spec={sphericalPlanePropagation} />
+      <FormulaBlock latex={String.raw`d=v\Delta t`} label="Distance moved by a secondary wavelet in time Δt" />
+      <FormulaBlock latex={String.raw`t_2=t_1+\Delta t`} label="Time of the new wavefront" />
+      <PhysicsFigure spec={timeEvolution} />
+
+      <Comparison
+        columns={[
+          {
+            title: "Merits",
+            children: (
+              <ul>
+                <li>Rectilinear propagation</li>
+                <li>Reflection</li>
+                <li>Refraction</li>
+                <li>Interference</li>
+                <li>Diffraction</li>
+              </ul>
+            ),
+          },
+          {
+            title: "Limitation",
+            children: (
+              <p>
+                Huygens&apos; original theory was longitudinal, so it could not explain polarisation.
+              </p>
+            ),
+          },
+        ]}
+      />
+
+      <h3 id="h-10-2-4">10.2.4 Past-year questions</h3>
+      <Pyq exam="March 2023" number={1} question="What is the shape of the wavefront from a point source?">
+        <p>(a) Spherical.</p>
+      </Pyq>
+      <Pyq exam="March 2023" number={2} question={"State Huygens' principle in three points."}>
+        <ol className="list-decimal space-y-1 pl-5">
+          <li>Every point of a wavefront emits a secondary disturbance.</li>
+          <li>The wavelets spread with the speed of the wave.</li>
+          <li>Their forward envelope gives the new wavefront.</li>
+        </ol>
+      </Pyq>
+      <Pyq exam="Model 2023" number={3} question="Sketch the wavefront from a point source and from a distant source.">
+        <p>Point source: spherical. Distant source: plane.</p>
+      </Pyq>
+      <PhysicsFigure spec={pyqWavefrontSketches} />
+
+      <CollapsibleRevision
+        label="Final Revision Sheet"
+        header={
+          <div className="border-b border-border bg-muted/25 px-4 py-3 pr-12">
+            <h3 id="h-10-2-revision" className="m-0! border-0! p-0! text-base! font-semibold! tracking-tight!">
+              Final Revision Sheet
+            </h3>
+          </div>
+        }
+      >
+        <TableCard
+          headers={["Item", "Meaning", "Expression"]}
+          rows={[
+            { cells: ["Wavefront", "Locus of points vibrating in the same phase", "—"] },
+            { cells: ["Propagation", "Energy path perpendicular to the wavefront", <Formula>{String.raw`\theta=90^\circ`}</Formula>] },
+            { cells: ["Secondary wavelet", "Distance moved in time Δt", <Formula>{String.raw`d=v\Delta t`}</Formula>] },
+            { cells: ["New wavefront", "Time of the forward envelope", <Formula>{String.raw`t_2=t_1+\Delta t`}</Formula>] },
+            { cells: ["Point source", "Spherical wavefront", "—"] },
+            { cells: ["Line source", "Cylindrical wavefront", "—"] },
+            { cells: ["Distant source", "Plane wavefront", "—"] },
+          ]}
+        />
+        <div className="grid gap-4 sm:grid-cols-3 [&>div]:my-0">
+          <FormulaCard label="Perpendicular propagation">
+            <FormulaBlock latex={String.raw`\theta=90^\circ`} />
+          </FormulaCard>
+          <FormulaCard label="Wavelet radius">
+            <FormulaBlock latex={String.raw`d=v\Delta t`} />
+          </FormulaCard>
+          <FormulaCard label="Later wavefront">
+            <FormulaBlock latex={String.raw`t_2=t_1+\Delta t`} />
+          </FormulaCard>
+        </div>
+      </CollapsibleRevision>
       <h2 id="h-10-3">10.3 Refraction and Reflection of Plane Waves Using Huygens Principle</h2>
       <p>
         We now use Huygens principle to derive the laws of refraction and reflection — the same laws that Chapter 9
