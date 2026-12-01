@@ -270,124 +270,93 @@ export default function StammerPage() {
             quick={
               <ul className="space-y-2 text-foreground/90 text-[1.0625rem] leading-[1.75]">
                 <li>
-                  <strong>Poet</strong>: K. Satchidanandan &mdash; Malayalam
-                  poet, Nobel shortlisted 2011.
+                  <strong>Speech, not defect</strong>: Stammering is a legitimate
+                  mode of speech, even a{" "}
+                  <Highlight color="yellow">dialect</Highlight>.
                 </li>
                 <li>
-                  <strong>Central claim</strong>: Stammer is not a handicap but
-                  a{" "}
-                  <Highlight color="yellow">mode of speech</Highlight>.
+                  <strong>The gap</strong>: It is the pause between word and
+                  meaning, like lameness between intention and action.
                 </li>
                 <li>
-                  <strong>Key metaphor</strong>: Stammer = silence between word
-                  and meaning; lameness = silence between word and deed.
-                </li>
-                <li>
-                  <strong>Philosophical question</strong>: Did stammer precede
-                  or succeed language?
-                </li>
-                <li>
-                  <strong>Universal claim</strong>: God stammered when creating
-                  man &mdash; all language carries different meanings.
-                </li>
-                <li>
-                  <strong>Closing</strong>: Everything humans utter &ldquo;stammers,
-                  like poetry.&rdquo;
+                  <strong>Collective silence</strong>: When a people stays quiet
+                  before injustice, stammering becomes its mother tongue.
                 </li>
               </ul>
             }
             standard={
               <ul className="space-y-2 text-foreground/90 text-[1.0625rem] leading-[1.75]">
                 <li>
-                  The poem opens by declaring stammer is not a handicap but a
-                  mode of speech. It is the{" "}
-                  <Highlight color="yellow">silence between word and
-                  meaning</Highlight> &mdash; just as lameness is the silence
-                  between word and deed. Both are natural gaps in human
-                  expression.
+                  <strong>Poet and premise</strong>: K. Satchidanandan, a modern
+                  Malayalam poet, treats stammering as a valid way of speaking,
+                  not a handicap.
                 </li>
                 <li>
-                  The poet poses philosophical questions: did stammer precede or
-                  succeed language? Is it a dialect or a language itself? These
-                  questions are so profound that they make even{" "}
-                  <Highlight color="blue">linguists stammer</Highlight>.
+                  <strong>Gap and analogy</strong>: Stammering is the silence
+                  between word and meaning; the lameness comparison sets it
+                  beside the distance between intention and action.
                 </li>
                 <li>
-                  Each act of stammering is presented as a{" "}
-                  <Highlight color="green">sacrifice to the God of
-                  meanings</Highlight> &mdash; a sacred offering in the pursuit
-                  of expression. The struggle to articulate becomes devotion.
+                  <strong>Unanswered origin</strong>: Whether stammer came before
+                  language or after it, and whether it is a dialect or a
+                  language, leaves linguists stammering.
                 </li>
                 <li>
-                  When a whole people stammer, it becomes their mother tongue.
-                  The poet draws a parallel to his own community &mdash;
-                  &ldquo;just as it is with us now&rdquo; &mdash; suggesting
-                  collective struggle becomes shared identity.
+                  <strong>Hesitation as offering</strong>: Each stumble is a
+                  sacrifice to the{" "}
+                  <Highlight color="yellow">God of meanings</Highlight>.
                 </li>
                 <li>
-                  The final stanza makes a bold theological claim: God must have
-                  stammered when creating man, which is why all human words
-                  carry different meanings. Everything humans utter, from
-                  prayers to commands, stammers &mdash;{" "}
-                  <strong>like poetry</strong>.
+                  <strong>Social satire</strong>: When a whole community holds
+                  its tongue before injustice, that shared silence becomes its
+                  mother tongue.
+                </li>
+                <li>
+                  <strong>Creative openness</strong>: God&rsquo;s stammer at
+                  creation explains why human words carry many meanings and why
+                  prayer and command both sound <strong>like poetry</strong>.
                 </li>
               </ul>
             }
             detailed={
               <ul className="space-y-2 text-foreground/90 text-[1.0625rem] leading-[1.75]">
                 <li>
-                  <strong>Reframing disability</strong>: The poem&rsquo;s opening
-                  move is radical: it declares stammer is no handicap. By
-                  defining stammer as &ldquo;the silence that falls between the
-                  word and its meaning,&rdquo; Satchidanandan{" "}
-                  <Highlight color="yellow">normalizes</Highlight> what society
-                  treats as abnormal. The parallel with lameness extends this
-                  logic &mdash; both are natural pauses, not deficiencies.
+                  <strong>Reframing disability</strong>: Satchidanandan refuses
+                  the label of handicap and recasts a physical imperfection as a
+                  natural pause in expression. The lameness{" "}
+                  <Highlight color="yellow">simile</Highlight> links word and
+                  meaning to intention and action.
                 </li>
                 <li>
-                  <strong>Philosophical depth</strong>: The questions about
-                  whether stammer precedes or succeeds language, and whether it
-                  is a dialect or language itself, are not rhetorical &mdash;
-                  they are genuine{" "}
-                  <Highlight color="blue">philosophical puzzles</Highlight> about
-                  the nature of language. That even linguists stammer at these
-                  questions suggests that stammering is fundamental to human
-                  cognition, not peripheral to it.
+                  <strong>Philosophical depth</strong>: Questions about
+                  stammer&rsquo;s origin &mdash; before or after language, dialect
+                  or language &mdash; baffle linguists. The puzzle points to a
+                  language that is{" "}
+                  <Highlight color="blue">inherently imperfect</Highlight>.
                 </li>
                 <li>
-                  <strong>Sacred struggle</strong>: Each stammer is a
-                  &ldquo;sacrifice to the God of meanings&rdquo; &mdash; a
-                  striking image that transforms speech difficulty into{" "}
-                  <Highlight color="green">spiritual practice</Highlight>. The
-                  act of trying to speak, even imperfectly, is presented as
-                  devotion to the pursuit of meaning.
+                  <strong>Sacred struggle</strong>: Every hesitation becomes a
+                  sacrifice to the God of meanings. Difficulty in speaking is
+                  shown as devotion to meaning itself.
                 </li>
                 <li>
-                  <strong>Collective identity</strong>: When &ldquo;a whole
-                  people stammer,&rdquo; it becomes their mother tongue. The
-                  poet&rsquo;s aside &mdash; &ldquo;just as it is with
-                  us&rdquo; &mdash; grounds this in his own experience as a
-                  Malayalam poet navigating between languages. The gap between
-                  languages is itself a form of collective stammer.
+                  <strong>Collective identity</strong>: The poem turns private
+                  stammer into <Highlight color="green">social satire</Highlight>.
+                  Its irony is sharp: when society stays silent before
+                  injustice, that silence becomes the people&rsquo;s mother
+                  tongue.
                 </li>
                 <li>
-                  <strong>Theological claim</strong>: The poem&rsquo;s most
-                  audacious moment: God &ldquo;must have stammered&rdquo; when
-                  creating man. This is why words carry{" "}
-                  <Highlight color="yellow">multiple meanings</Highlight> &mdash;
-                  the ambiguity of language is divinely ordained, not a flaw.
-                  The stammer is built into creation itself.
+                  <strong>Theological claim</strong>: God &ldquo;must have
+                  stammered&rdquo; when creating man. The stammer symbolizes the
+                  limit built into language, so words carry multiple
+                  interpretations rather than one fixed sense.
                 </li>
                 <li>
-                  <strong>Poetry as stammer</strong>: The closing comparison
-                  &mdash; &ldquo;like poetry&rdquo; &mdash; collapses the
-                  distinction between stammering and artistic expression.
-                  Poetry&rsquo;s ambiguity, layered meanings, and deliberate
-                  pauses are themselves forms of stammer. The poem thus argues
-                  that{" "}
-                  <Highlight color="green">all great expression</Highlight>{" "}
-                  embraces imperfection &mdash; that beauty lives in the gap
-                  between word and meaning.
+                  <strong>Poetry as stammer</strong>: The closing image makes
+                  poetry the clearest form of this imperfection. Because meaning
+                  never settles, every utterance &mdash; prayer or command &mdash;
+                  stays <strong>open to interpretation</strong>.
                 </li>
               </ul>
             }
