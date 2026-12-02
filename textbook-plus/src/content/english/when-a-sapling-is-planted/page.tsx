@@ -450,6 +450,53 @@ const DISCOURSES = [
     ),
   },
   {
+    id: "sustainable-development",
+    title: "Sustainable Development",
+    content: (
+      <>
+        <p>
+          <strong>Sustainable Development</strong> refers to progress that meets
+          current human needs while managing natural resources responsibly so
+          that the quality of life for future generations is not compromised or
+          plundered.
+        </p>
+        <p>
+          As Nobel Laureate Wangari Maathai highlights, it requires a
+          fundamental shift in human consciousness so that humanity stops
+          threatening its own life-support systems and works to heal the Earth.
+        </p>
+        <ul className="list-disc space-y-3 ps-5">
+          <li>
+            <strong>🌲 Environmental Management</strong>: Restoring degraded
+            ecosystems through simple, practical actions like tree planting to
+            ensure clean drinking water, fertile soil, firewood, and food
+            security.
+          </li>
+          <li>
+            <strong>🤝 Equitable Development</strong>: Empowering rural
+            communities&mdash;especially women&mdash;by creating sustainable
+            local livelihoods and ending environmental destruction that leads to
+            poverty.
+          </li>
+          <li>
+            <strong>⚖️ Democratic Space &amp; Peace</strong>: Ensuring
+            transparent governance over natural resources, as environmental
+            destruction often leads to a scramble for scarce resources and
+            social conflict.
+          </li>
+        </ul>
+        <p>
+          When ecosystems are destroyed or mismanaged, resource scarcity triggers
+          poverty and civil unrest.
+        </p>
+        <p>
+          Protecting biodiversity and planting saplings serve as vital steps
+          toward building long-term peace and social stability.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "ngc-award-speech",
     title: "Acceptance Speech: National Green Corps Award",
     content: (

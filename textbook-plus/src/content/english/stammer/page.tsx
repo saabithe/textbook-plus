@@ -15,11 +15,11 @@ const QA_ITEMS = [
     question: "What does the poet think of stammer primarily?",
     answer: (
       <>
-        The poet considers stammer not a{" "}
-        <Highlight color="yellow">handicap</Highlight> but a legitimate{" "}
-        <strong>mode of speech</strong>. It is the silence between a word and
-        its meaning &mdash; a natural part of human expression, not a
-        deficiency.
+        <p>
+          The poet sees stammer not as a handicap, but as a valid mode of speech.
+          He redefines it as a natural way of expressing meaning, showing that
+          hesitation or breaks in speech are part of human communication.
+        </p>
       </>
     ),
   },
@@ -27,12 +27,20 @@ const QA_ITEMS = [
     question: "How does the poet link stammer and lameness to silence?",
     answer: (
       <>
-        Stammer is the silence between the{" "}
-        <Highlight color="blue">word and its meaning</Highlight>. Lameness is
-        the silence between the{" "}
-        <Highlight color="green">word and the deed</Highlight>. Both represent
-        gaps in the space between intention and expression &mdash; natural,
-        human pauses that are part of life.
+        <p>
+          The poet says stammer is the silence between a word and its meaning,
+          just as lameness is the silence between a word and the deed.
+        </p>
+        <p>
+          Both represent a gap, a delay, or an inability to complete an action
+          smoothly.
+        </p>
+        <p className="t-micro mt-3 italic">(Handwritten notes):</p>
+        <ul className="list-disc space-y-1 ps-5 text-[0.95rem]">
+          <li>meaning, → അർത്ഥം</li>
+          <li>word → വാക്ക്</li>
+          <li>action → പ്രവർത്തി</li>
+        </ul>
       </>
     ),
   },
@@ -40,23 +48,27 @@ const QA_ITEMS = [
     question: "What, according to the poet, does a person do when he stammers?",
     answer: (
       <>
-        Each time a person stammers, he is{" "}
-        <Highlight color="yellow">offering a sacrifice</Highlight> to the God
-        of meanings. The struggle to articulate is presented as a sacred act
-        &mdash; a devotion to the pursuit of meaning itself.
+        <p>
+          Each time a person stammers, he is making a sacrifice to the
+          &ldquo;God of meanings.&rdquo; This means that stammering is an effort
+          to reach truth and meaning, even though words may fail.
+        </p>
       </>
     ),
   },
   {
-    question: "Why does the poet refer to linguists here?",
+    question: "Why does the poet refer to the linguist here?",
     answer: (
       <>
-        The poet asks whether stammer preceded or succeeded language, and
-        whether it is a dialect or a language itself. These are{" "}
-        <Highlight color="pink">philosophical questions</Highlight> that even
-        linguists cannot answer definitively &mdash; the questions themselves
-        make the linguists stammer. This cleverly elevates stammering above
-        academic categorization.
+        <p>
+          The poet refers to linguists to show that even experts are confused
+          when trying to explain whether stammer is a dialect, a language, or
+          whether it came before or after language.
+        </p>
+        <p>
+          These questions make linguists themselves &ldquo;stammer,&rdquo;
+          highlighting the complexity of speech and meaning.
+        </p>
       </>
     ),
   },
@@ -64,12 +76,36 @@ const QA_ITEMS = [
     question: "When does stammer become a social phenomenon?",
     answer: (
       <>
-        When a{" "}
-        <Highlight color="yellow">whole people stammer</Highlight>, stammer
-        becomes their mother tongue. The poet draws a parallel to his own
-        community &mdash; &ldquo;just as it is with us now&rdquo; &mdash;
-        suggesting that collective struggle in expression becomes a shared
-        linguistic identity.
+        <p>
+          Stammer becomes a social phenomenon when an entire people stammer.
+        </p>
+        <p>
+          This happens when a whole community or nation is silenced, oppressed,
+          or unable to express itself freely. Then stammer becomes their mother
+          tongue.
+        </p>
+      </>
+    ),
+  },
+  {
+    question:
+      "Pick out the lines you particularly like and discuss them with a partner.",
+    answer: (
+      <>
+        <p>
+          Suggested lines (students can choose any, but here&rsquo;s a model):
+        </p>
+        <blockquote className="my-3 rounded-r-xl border-l-2 border-border bg-muted/20 py-2 pl-4 pr-3 italic">
+          <p>
+            &ldquo;God too must have stammered when He created man. / That is
+            why all the words of man carry different meanings.”
+          </p>
+        </blockquote>
+        <p>
+          Discussion: These lines are powerful because they show that even
+          divine creation is imperfect. They explain why human speech is
+          ambiguous and layered, and they connect stammer to poetry itself.
+        </p>
       </>
     ),
   },
@@ -567,7 +603,7 @@ export default function StammerPage() {
           </div>
 
           <div id="read-and-respond-section" className="mt-14">
-            <ReadRespond items={QA_ITEMS} />
+            <ReadRespond title="Think and Write" items={QA_ITEMS} />
           </div>
         </div>
       )}
