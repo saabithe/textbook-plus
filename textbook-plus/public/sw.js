@@ -1,4 +1,4 @@
-const CACHE_NAME = "textbook++-f7afb53";
+const CACHE_NAME = "textbook++-dcd8026";
 const PRECACHE_URLS = [
   "/",
   "/subjects/physics",

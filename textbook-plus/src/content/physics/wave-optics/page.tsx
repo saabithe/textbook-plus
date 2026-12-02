@@ -12,22 +12,39 @@ import { KeyPoint } from "@/components/content/KeyPoint";
 import { ProblemSolution } from "@/components/content/ProblemSolution";
 import { Stepper } from "@/components/content/Stepper";
 import { PhysicsFigure } from "@/components/content/physics/diagram/PhysicsFigure";
-import { Timeline } from "@/components/content/process/Timeline";
 import { FactCard } from "@/components/content/concept/FactCard";
 import { TableCard } from "@/components/content/data/TableCard";
 import { MistakeCard } from "@/components/content/study/MistakeCard";
 import {
-  corpuscularStream,
-  expandingWavefront,
+  amplitudeIntensityFlow,
+  coherentIncoherentTimelines,
+  constructiveInterferenceWaves,
+  destructiveInterferenceWaves,
+  diffractionIntensityGraph,
+  diffractionScreenWidths,
+  equalPathSources,
   huygensThreeSteps,
+  identicalWaveIntensity,
+  interferenceVsDiffractionGraphs,
+  malusLawAxes,
+  pathDifferenceGeometry,
+  polaroidRotationExperiment,
+  polaroidTransmission,
+  polaroidUses,
   pyqWavefrontSketches,
   reflectionCoplanarity,
   reflectionWavefrontConstruction,
   refractionWavefrontConstruction,
+  singleSlitDiffractionSetup,
   sphericalPlanePropagation,
   timeEvolution,
+  twoPolaroidSystem,
+  unpolarisedVsPolarised,
   wavefrontPropagation,
   wavefrontShapes,
+  ydseFringePositions,
+  ydseIntensityGraph,
+  ydseSetup,
 } from "./figures";
 
 /* ------------------------------------------------------------------ */
@@ -312,122 +329,56 @@ function SingleSlitIntensity() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* 10.7 — polaroids and Malus' law                                     */
-/* ------------------------------------------------------------------ */
-
-const malusCurve = Array.from({ length: 121 }, (_, i) => {
-  const theta = (i * Math.PI) / 120;
-  const x = 336 + (i * 168) / 120;
-  const y = 168 - 92 * Math.pow(Math.cos(theta), 2);
-  return `${x.toFixed(1)},${y.toFixed(1)}`;
-}).join(" ");
-
-function PolaroidTrain() {
-  return (
-    <Figure
-      n="10.18"
-      caption="(a) Unpolarised light through P₁ emerges linearly polarised with half the intensity; a second polaroid P₂ passes only the component E cosθ, so the transmitted intensity falls from I₀ to zero as θ goes from 0° to 90°. (b) Malus' law, I = I₀ cos²θ — two maxima and two minima in a full turn of 2π."
-    >
-      <svg viewBox="0 0 520 205" className="h-auto w-full" role="img" aria-label="Two polaroids and Malus law curve">
-        <Ray d="M 18 78 L 44 78" color={VIOLET} width={1.4} />
-        <Ray d="M 28 92 L 40 106" color={VIOLET} width={1.4} />
-        <Ray d="M 48 96 L 30 104" color={VIOLET} width={1.4} />
-        <Ray d="M 22 66 L 42 88" color={VIOLET} width={1.4} />
-        <Ray d="M 46 66 L 26 90" color={VIOLET} width={1.4} />
-        <Lbl x={10} y={38} anchor="start" size={9}>unpolarised</Lbl>
-
-        <rect x="72" y="48" width="16" height="84" fill={VIOLET} fillOpacity="0.18" stroke={STRUCT} strokeWidth="1.3" />
-        {[54, 62, 70, 78, 86, 94, 102, 110, 118].map((y) => (
-          <line key={y} x1="94" y1={y} x2="114" y2={y} stroke={MUTED} strokeWidth="0.9" strokeOpacity="0.6" />
-        ))}
-        <Ray d="M 94 88 L 114 88" color={AMBER} width={2.2} />
-        <Lbl x={80} y={46} size={9} color={STRUCT}>P₁</Lbl>
-        <Lbl x={104} y={148} size={9}>pass-axis</Lbl>
-
-        {[136, 168, 200].map((x) => (
-          <Ray key={x} d={`M ${x} 62 L ${x} 118`} color={AMBER} width={2} />
-        ))}
-
-        <rect x="222" y="48" width="16" height="84" fill={VIOLET} fillOpacity="0.18" stroke={STRUCT} strokeWidth="1.3" />
-        <Ray d="M 214 114 L 246 66" color={AMBER} width={2.2} />
-        <Lbl x={230} y={46} size={9} color={STRUCT}>P₂</Lbl>
-        <Lbl x={252} y={150} size={9}>axis at θ</Lbl>
-
-        <Ray d="M 268 110 L 296 78" color={SECONDARY} width={2} />
-        <Lbl x={266} y={130} anchor="start" size={9}>E cos θ</Lbl>
-        <Lbl x={266} y={142} anchor="start" size={9}>I = I₀ cos²θ</Lbl>
-
-        <line x1="336" y1="168" x2="504" y2="168" stroke={MUTED} strokeWidth="1.2" />
-        <polyline points={malusCurve} fill="none" stroke={WAVE} strokeWidth="1.9" />
-        <Lbl x={336} y={184} size={9}>0°</Lbl>
-        <Lbl x={420} y={184} size={9}>90°</Lbl>
-        <Lbl x={504} y={184} size={9}>180°</Lbl>
-        <Lbl x={420} y={26} size={9}>I₀ cos²θ</Lbl>
-        <Ray d="M 378 168 L 378 160" color={MUTED} width={1} />
-        <Ray d="M 462 168 L 462 160" color={MUTED} width={1} />
-      </svg>
-    </Figure>
-  );
-}
 export default function WaveOpticsChapter() {
   return (
     <>
       <h2 id="h-10-1">10.1 Introduction</h2>
-      <p>
-        The nature of light was explained through two major models: the <strong>corpuscular model</strong> and the{" "}
-        <strong>wave model</strong>.
-      </p>
-
-      <Comparison
-        columns={[
+      <h3 id="h-10-1-1">Newton&apos;s Corpuscular Theory</h3>
+      <TableCard
+        title="Core assumptions"
+        headers={["Assumption", "Description"]}
+        rows={[
           {
-            title: "Corpuscular model",
-            children: (
+            cells: [
+              "Composition",
               <>
-                <PhysicsFigure spec={corpuscularStream} showCaption={false} labelScale={1.25} />
-                <p className="mt-2 text-sm font-semibold text-foreground">Descartes · 1637</p>
-                <p className="text-sm font-semibold text-foreground">
-                  Newton · <em>Opticks</em>
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-foreground/80">
-                  <li>Light consists of tiny, fast-moving particles called corpuscles.</li>
-                  <li>Light is treated as a stream of particles.</li>
-                </ul>
-              </>
-            ),
+                Light is made of tiny particles called <strong>corpuscles</strong>.
+              </>,
+            ],
           },
+          { cells: ["Propagation", "Travels in a straight line."] },
           {
-            title: "Wave model",
-            children: (
+            cells: [
+              "Speed",
               <>
-                <PhysicsFigure spec={expandingWavefront} showCaption={false} labelScale={1.25} />
-                <p className="mt-2 text-sm font-semibold text-foreground">Christiaan Huygens · 1678</p>
-                <ul className="mt-2 space-y-1 text-sm text-foreground/80">
-                  <li>Light is treated as a wave propagating through space.</li>
-                </ul>
-              </>
-            ),
+                Different speeds in different media (<Formula>{String.raw`\text{Rarer}<\text{Denser}`}</Formula>).
+              </>,
+            ],
           },
         ]}
       />
-
-      <Callout type="note" title="Initial resistance to wave theory">
-        <ul>
-          <li>Newton&apos;s immense scientific authority influenced acceptance of the corpuscular model.</li>
-          <li>There was a misconception that all waves required a material medium to travel through vacuum.</li>
-        </ul>
-      </Callout>
-
-      <Timeline
-        title="Key dates"
-        color="#2563eb"
-        rtl={false}
-        events={[
-          { date: "1637", label: "Descartes", detail: "Corpuscular model of light." },
-          { date: "1678", label: "Huygens", detail: "Wave model of light." },
-          { date: "1801", label: "Young", detail: "Interference and small wavelengths of visible light." },
-          { date: "1850", label: "Foucault", detail: "Measured the speed of light in water." },
+      <Comparison
+        columns={[
+          {
+            title: "Phenomena explained",
+            children: (
+              <ul>
+                <li>Rectilinear motion</li>
+                <li>Reflection of light</li>
+                <li>Refraction of light</li>
+              </ul>
+            ),
+          },
+          {
+            title: "Phenomena not explained",
+            children: (
+              <ul>
+                <li>Interference</li>
+                <li>Diffraction</li>
+                <li>Polarisation</li>
+              </ul>
+            ),
+          },
         ]}
       />
 
@@ -1085,184 +1036,1070 @@ export default function WaveOpticsChapter() {
         ]}
       />
 
-      <h2 id="h-10-4">10.4 Coherent and Incoherent Addition of Waves</h2>
+      <h2 id="h-10-4">10.4 Interference and Coherent Addition of Waves</h2>
+
+      <h3 id="h-10-4-1">1. Superposition of Waves</h3>
+      <h4 id="h-10-4-1-1">Principle of superposition</h4>
       <p>
-        The entire field of interference is based on the <strong>superposition principle</strong>, which you met in
-        Class XI.
+        When two or more waves overlap at a point in a medium, the resultant displacement is the vector sum of the
+        individual displacements.
       </p>
-      <Callout type="important" title="Principle of superposition">
-        At a particular point in the medium, the resultant displacement produced by a number of waves is the{" "}
-        <strong>vector sum</strong> of the displacements produced by each of the waves.
-      </Callout>
-      <p>
-        Consider two needles S₁ and S₂ moving periodically up and down in an identical fashion in a trough of water. They
-        produce two water waves, and at a particular point the phase difference between the displacements produced by each
-        of the waves does not change with time.
-      </p>
-      <Callout type="important" title="Coherent sources">
-        When the phase difference between the displacements produced by two sources does not change with time, the two
-        sources are said to be <strong>coherent</strong>.
-      </Callout>
+      <FormulaBlock latex={String.raw`\vec y_{\text{net}}=\vec y_1+\vec y_2`} important />
+
+      <h4 id="h-10-4-1-2">Constructive and destructive interference</h4>
       <FactCard
-        icon="≈"
-        title="The nodal and antinodal lines"
-        definition="At any instant the crests of the two water waves are circles about S₁ and S₂. Where a crest meets a crest (or a trough meets a trough) the water is violently disturbed — an antinodal line A; where a crest meets a trough the water does not move at all — a nodal line N."
+        icon="∑"
+        title="Interference"
+        definition="Redistribution of energy due to the superposition of two or more waves."
       />
-      <p>
-        Take a point P for which <Formula>{String.raw`S_1P=S_2P`}</Formula>. The waves from S₁ and S₂ take the same time
-        to reach P, so waves that leave the two needles in phase also arrive at P in phase.
-      </p>
-      <Stepper
-        steps={[
-          {
-            label: "Displacement due to S₁",
-            description: (
-              <>
-                <Formula>{String.raw`y_1=a\cos\omega t`}</Formula>
-              </>
-            ),
-          },
-          {
-            label: "Displacement due to S₂ at the same point",
-            description: (
-              <>
-                Equal path, so equal phase: <Formula>{String.raw`y_2=a\cos\omega t`}</Formula>
-              </>
-            ),
-          },
-          {
-            label: "Add them",
-            description: (
-              <>
-                <Formula>{String.raw`y=y_1+y_2=2a\cos\omega t`}</Formula> — the amplitude has doubled.
-              </>
-            ),
-          },
-          {
-            label: "Square the amplitude",
-            description: (
-              <>
-                Intensity is proportional to the square of the amplitude, so{" "}
-                <Formula>{String.raw`I=4I_0`}</Formula>, where <Formula>{String.raw`I_0`}</Formula> is the intensity of
-                one source alone and is proportional to <Formula>{String.raw`a^2`}</Formula>.
-              </>
-            ),
-          },
+
+      <p className="t-micro">A. Constructive interference</p>
+      <p>Occurs when two waves meet in the same phase.</p>
+      <ul>
+        <li>Crest meets crest.</li>
+        <li>Trough meets trough.</li>
+        <li>Amplitudes reinforce each other.</li>
+      </ul>
+      <PhysicsFigure spec={constructiveInterferenceWaves} />
+      <p className="t-micro">Examples</p>
+      <FormulaBlock latex={String.raw`(+4)+(+3)=+7\text{ cm}`} />
+      <FormulaBlock latex={String.raw`(-4)+(-3)=-7\text{ cm}`} />
+      <p className="t-micro">Maximum reinforcement</p>
+
+      <p className="t-micro">B. Destructive interference</p>
+      <p>Occurs when two waves meet in opposite phases.</p>
+      <ul>
+        <li>Crest meets trough.</li>
+        <li>Amplitudes oppose each other.</li>
+        <li>Resultant amplitude decreases or becomes zero.</li>
+      </ul>
+      <PhysicsFigure spec={destructiveInterferenceWaves} />
+      <p className="t-micro">Examples</p>
+      <FormulaBlock latex={String.raw`(+4)+(-3)=+1\text{ cm}`} />
+      <FormulaBlock latex={String.raw`(-4)+(+3)=-1\text{ cm}`} />
+      <p className="t-micro">Complete cancellation</p>
+      <FormulaBlock latex={String.raw`(+4)+(-4)=0`} />
+      <p className="t-micro">Maximum cancellation</p>
+
+      <h3 id="h-10-4-2">2. Coherent and Incoherent Sources</h3>
+      <h4 id="h-10-4-2-1">Coherent sources</h4>
+      <p>Two sources are coherent when the phase difference between their waves remains constant with time.</p>
+      <p className="t-micro">Characteristics</p>
+      <ul>
+        <li>Same frequency.</li>
+        <li>Same wavelength when travelling in the same medium.</li>
+        <li>Constant phase difference.</li>
+      </ul>
+
+      <h4 id="h-10-4-2-2">Incoherent sources</h4>
+      <p>Sources are incoherent when their relative phase difference varies randomly and rapidly with time.</p>
+      <TableCard
+        headers={["Coherent sources", "Incoherent sources"]}
+        rows={[
+          { cells: ["Constant phase difference", "Randomly varying phase difference"] },
+          { cells: ["Same frequency", "No fixed frequency relationship"] },
+          { cells: ["Can produce sustained interference", "Do not produce a stable interference pattern"] },
         ]}
       />
-      <p>
-        At any point on the perpendicular bisector of S₁S₂ the intensity is therefore{" "}
-        <Formula>{String.raw`4I_0`}</Formula>: the two sources interfere <strong>constructively</strong>.
-      </p>
-      <p>
-        Now take a point Q for which <Formula>{String.raw`S_2Q-S_1Q=2\lambda`}</Formula>. The waves from S₁ arrive two
-        full cycles earlier than those from S₂ and are again in phase, because a path difference of{" "}
-        <Formula>{String.raw`2\lambda`}</Formula> corresponds to a phase difference of{" "}
-        <Formula>{String.raw`4\pi`}</Formula>.
-      </p>
-      <FormulaBlock latex={String.raw`y_2=a\cos\left(\omega t-4\pi\right)=a\cos\omega t`} label="Two cycles of path difference change nothing" />
-      <p>
-        The intensity is again <Formula>{String.raw`4I_0`}</Formula> — constructive interference once more. In this
-        analysis the distances S₁Q and S₂Q are much greater than d, the separation of the sources, so that although the
-        two distances are not exactly equal, the amplitudes of the two waves are very nearly the same.
-      </p>
-      <p>
-        Next take a point R for which <Formula>{String.raw`S_2R-S_1R=-2.5\lambda`}</Formula>. Now a path difference of{" "}
-        <Formula>{String.raw`2.5\lambda`}</Formula> corresponds to a phase difference of{" "}
-        <Formula>{String.raw`5\pi`}</Formula>.
-      </p>
-      <FormulaBlock latex={String.raw`y_2=a\cos\left(\omega t+5\pi\right)=-a\cos\omega t`} label="Two and a half cycles of path difference invert the wave" />
-      <p>
-        The two displacements are now out of phase and cancel exactly, giving zero intensity. This is{" "}
-        <strong>destructive interference</strong>.
-      </p>
-      <FormulaBlock
-        latex={String.raw`S_1P\sim S_2P=n\lambda,\qquad n=0,1,2,3,\dots`}
-        label="Constructive interference — resultant intensity 4I₀"
-        tag="Eq. (10.9)"
-        important
-      />
-      <FormulaBlock
-        latex={String.raw`S_1P\sim S_2P=\left(n+\tfrac{1}{2}\right)\lambda,\qquad n=0,1,2,3,\dots`}
-        label="Destructive interference — resultant intensity zero"
-        tag="Eq. (10.10)"
-        important
-      />
-      <p>
-        The sign ~ between <Formula>{String.raw`S_1P`}</Formula> and <Formula>{String.raw`S_2P`}</Formula> represents the
-        difference between the two distances. For any other arbitrary point G, let the phase difference between the two
-        displacements be <Formula>{String.raw`\phi`}</Formula>.
-      </p>
-      <Stepper
-        steps={[
-          {
-            label: "The two displacements",
-            description: (
-              <>
-                <Formula>{String.raw`y_1=a\cos\omega t`}</Formula> and{" "}
-                <Formula>{String.raw`y_2=a\cos\left(\omega t+\phi\right)`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Resultant displacement",
-            description: (
-              <>
-                <Formula>{String.raw`y=a\left[\cos\omega t+\cos\left(\omega t+\phi\right)\right]`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Use the sum-to-product identity",
-            description: (
-              <>
-                <Formula>{String.raw`y=2a\cos\frac{\phi}{2}\cos\left(\omega t+\frac{\phi}{2}\right)`}</Formula>, so the
-                amplitude is <Formula>{String.raw`2a\cos(\phi/2)`}</Formula>.
-              </>
-            ),
-          },
-          {
-            label: "Square it for the intensity",
-            description: (
-              <>
-                <Formula>{String.raw`I=4I_0\cos^2\frac{\phi}{2}`}</Formula>.
-              </>
-            ),
-          },
-        ]}
-      />
-      <FormulaBlock latex={String.raw`I=4I_0\cos^2\left(\frac{\phi}{2}\right)`} label="Intensity at an arbitrary point" tag="Eq. (10.11)" important />
+      <PhysicsFigure spec={coherentIncoherentTimelines} />
+
+      <h3 id="h-10-4-3">3. Superposition of Coherent Waves</h3>
+      <h4 id="h-10-4-3-1">3.1 Equal-path coherent waves</h4>
+      <p>Consider two coherent waves having equal amplitudes and travelling equal distances x.</p>
+      <p className="t-micro">Wave equation</p>
+      <FormulaBlock latex={String.raw`y=A\cos(\omega t+kx)`} important />
+      <p className="t-micro">Where</p>
       <ul>
         <li>
-          If <Formula>{String.raw`\phi=0,\pm2\pi,\pm4\pi,\dots`}</Formula> — the condition of Eq. (10.9) — the intensity is
-          maximum, <Formula>{String.raw`4I_0`}</Formula>.
+          <Formula>{String.raw`A`}</Formula> = Amplitude.
         </li>
         <li>
-          If <Formula>{String.raw`\phi=\pm\pi,\pm3\pi,\pm5\pi,\dots`}</Formula> — the condition of Eq. (10.10) — the
-          intensity is zero.
+          <Formula>{String.raw`\omega`}</Formula> = Angular frequency.
         </li>
         <li>
-          Path difference and phase difference are locked together:{" "}
-          <Formula>{String.raw`\Delta\phi=\frac{2\pi}{\lambda}\,\Delta x`}</Formula>.
+          <Formula>{String.raw`k`}</Formula> = Wave number.
+        </li>
+        <li>
+          <Formula>{String.raw`\nu`}</Formula> = Frequency.
+        </li>
+        <li>
+          <Formula>{String.raw`\lambda`}</Formula> = Wavelength.
         </li>
       </ul>
-      <MistakeCard
-        mistake="Treating a path difference of λ and a phase difference of λ as the same thing, or mixing λ with π in the conditions for maxima and minima."
-        correction="A path difference of one wavelength is a phase difference of 2π — not π. Maxima need Δx = nλ (Δφ = 2nπ); minima need Δx = (n + ½)λ (Δφ = (2n+1)π)."
-        example="Δx = 2λ → Δφ = 4π → bright. Δx = 2.5λ → Δφ = 5π → dark. Δx = λ/3 → Δφ = 2π/3 → neither."
+      <FormulaBlock latex={String.raw`\omega=2\pi\nu`} />
+      <FormulaBlock latex={String.raw`k=\frac{2\pi}{\lambda}`} />
+      <PhysicsFigure spec={equalPathSources} />
+      <Stepper
+        steps={[
+          {
+            label: "For two equal-path waves",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`y_1=A\cos(\omega t+kx)`} />
+                <FormulaBlock latex={String.raw`y_2=A\cos(\omega t+kx)`} />
+              </>
+            ),
+          },
+          {
+            label: "Using superposition",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`y_{\text{net}}=y_1+y_2`} />
+                <FormulaBlock latex={String.raw`=A\cos(\omega t+kx)+A\cos(\omega t+kx)`} />
+                <FormulaBlock latex={String.raw`y_{\text{net}}=2A\cos(\omega t+kx)`} important />
+              </>
+            ),
+          },
+          {
+            label: "Resultant amplitude",
+            description: <FormulaBlock latex={String.raw`A_R=2A`} important />,
+          },
+        ]}
       />
+
+      <h4 id="h-10-4-3-2">3.2 Phase difference and path difference</h4>
+      <p>Consider two waves travelling unequal distances.</p>
+      <ul>
+        <li>
+          First wave travels <Formula>{String.raw`x_1`}</Formula>.
+        </li>
+        <li>
+          Second wave travels <Formula>{String.raw`x_2`}</Formula>.
+        </li>
+      </ul>
+      <p className="t-micro">Individual wave equations</p>
+      <FormulaBlock latex={String.raw`y_1=A_1\cos(\omega t+kx_1)`} />
+      <FormulaBlock latex={String.raw`y_2=A_2\cos(\omega t+kx_2)`} />
+      <p className="t-micro">Their phases</p>
+      <FormulaBlock latex={String.raw`\phi_1=\omega t+kx_1`} />
+      <FormulaBlock latex={String.raw`\phi_2=\omega t+kx_2`} />
+      <Stepper
+        steps={[
+          { label: "Phase difference", description: <FormulaBlock latex={String.raw`\Delta\phi=\phi_2-\phi_1`} /> },
+          {
+            label: "Insert the phases",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`=(\omega t+kx_2)-(\omega t+kx_1)`} />
+                <FormulaBlock latex={String.raw`=kx_2-kx_1`} />
+              </>
+            ),
+          },
+          {
+            label: "Result",
+            description: <FormulaBlock latex={String.raw`\Delta\phi=k(x_2-x_1)`} important />,
+          },
+        ]}
+      />
+      <PhysicsFigure spec={pathDifferenceGeometry} />
+      <FormulaCard label="Phase difference ↔ path difference">
+        <FormulaBlock latex={String.raw`\Delta x=x_2-x_1`} />
+        <FormulaBlock latex={String.raw`k=\frac{2\pi}{\lambda}`} />
+        <FormulaBlock latex={String.raw`\Delta\phi=\frac{2\pi}{\lambda}\Delta x`} important />
+        <FormulaBlock latex={String.raw`\Delta x=\frac{\lambda}{2\pi}\Delta\phi`} important />
+      </FormulaCard>
+
+      <h3 id="h-10-4-4">4. Resultant Amplitude and Intensity</h3>
+      <h4 id="h-10-4-4-1">4.1 Resultant amplitude</h4>
       <p>
-        If the two needles go up and down regularly, the phase difference φ at any point does not change with time and the
-        interference pattern is stable: the positions of maxima and minima stay put. If the two needles do not maintain a
-        constant phase difference, the pattern changes with time; when the phase difference changes very rapidly we see a
-        &ldquo;time-averaged&rdquo; intensity distribution.
+        For two coherent waves with amplitudes <Formula>{String.raw`A_1`}</Formula> and{" "}
+        <Formula>{String.raw`A_2`}</Formula>, and phase difference <Formula>{String.raw`\phi`}</Formula>:
       </p>
-      <FormulaBlock latex={String.raw`I=2I_0`} label="Incoherent sources — intensities simply add" tag="Eq. (10.12)" important />
+      <FormulaBlock latex={String.raw`A_R=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\phi}`} important />
+      <p className="t-micro">Squaring</p>
+      <FormulaBlock latex={String.raw`A_R^2=A_1^2+A_2^2+2A_1A_2\cos\phi`} />
+
+      <h4 id="h-10-4-4-2">4.2 Relation between intensity and amplitude</h4>
+      <p>Intensity is proportional to the square of amplitude.</p>
+      <FormulaBlock latex={String.raw`I\propto A^2`} important />
+      <p className="t-micro">Let</p>
+      <FormulaBlock latex={String.raw`I=kA^2`} />
+      <p className="t-micro">Then</p>
+      <FormulaBlock latex={String.raw`A^2=\frac Ik`} />
+      <FormulaBlock latex={String.raw`A=\sqrt{\frac Ik}`} />
       <p>
-        When the phase difference between the two vibrating sources changes rapidly with time, we say the sources are{" "}
-        <strong>incoherent</strong> — and then the intensities just add up. This is exactly what happens when two separate
-        light sources illuminate a wall.
+        Here <Formula>{String.raw`k`}</Formula> is the proportionality constant.
       </p>
+      <p>
+        The exact numerical coefficient depends on the wave-intensity convention; the essential relation used here is{" "}
+        <Formula>{String.raw`I\propto A^2`}</Formula>.
+      </p>
+
+      <h4 id="h-10-4-4-3">4.3 Derivation of resultant intensity</h4>
+      <PhysicsFigure spec={amplitudeIntensityFlow} />
+      <Stepper
+        steps={[
+          {
+            label: "Start with the squared amplitude",
+            description: <FormulaBlock latex={String.raw`A_R^2=A_1^2+A_2^2+2A_1A_2\cos\phi`} />,
+          },
+          {
+            label: "Use the intensity relation",
+            description: <FormulaBlock latex={String.raw`I=kA^2`} />,
+          },
+          {
+            label: "Replace each squared amplitude",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`A_R^2=\frac{I_R}{k}`} />
+                <FormulaBlock latex={String.raw`A_1^2=\frac{I_1}{k}`} />
+                <FormulaBlock latex={String.raw`A_2^2=\frac{I_2}{k}`} />
+                <FormulaBlock latex={String.raw`A_1A_2=\frac{\sqrt{I_1I_2}}{k}`} />
+              </>
+            ),
+          },
+          {
+            label: "Substitute",
+            description: (
+              <FormulaBlock
+                latex={String.raw`\frac{I_R}{k} = \frac{I_1}{k} +\frac{I_2}{k} +\frac{2\sqrt{I_1I_2}}{k}\cos\phi`}
+              />
+            ),
+          },
+          {
+            label: "Multiply throughout by k",
+            description: (
+              <>
+                <p className="t-micro">General resultant intensity</p>
+                <FormulaBlock latex={String.raw`I_R=I_1+I_2+2\sqrt{I_1I_2}\cos\phi`} important />
+              </>
+            ),
+          },
+        ]}
+      />
+
+      <h3 id="h-10-4-5">5. Constructive vs Destructive Interference</h3>
+      <h4 id="h-10-4-5-1">5.1 Conditions and comparison</h4>
+      <TableCard
+        headers={["Parameter", "Constructive", "Destructive"]}
+        rows={[
+          { cells: ["Phase relationship", "Same phase", "Opposite phase"] },
+          {
+            cells: [
+              "Phase difference",
+              <Formula>{String.raw`\phi=2n\pi`}</Formula>,
+              <Formula>{String.raw`\phi=(2n-1)\pi`}</Formula>,
+            ],
+          },
+          {
+            cells: [
+              "Path difference",
+              <Formula>{String.raw`n\lambda`}</Formula>,
+              <Formula>{String.raw`\dfrac{(2n-1)\lambda}{2}`}</Formula>,
+            ],
+          },
+          {
+            cells: [
+              "Resultant amplitude",
+              <Formula>{String.raw`A_1+A_2`}</Formula>,
+              <Formula>{String.raw`\lvert A_1-A_2\rvert`}</Formula>,
+            ],
+          },
+          { cells: ["Resultant intensity", "Maximum", "Minimum"] },
+          { cells: ["Visual effect", "Bright fringe", "Dark fringe"] },
+        ]}
+        caption={
+          <>
+            Here <Formula>{String.raw`n=0,1,2,3,\ldots`}</Formula> for the general phase and path conditions.
+          </>
+        }
+      />
+
+      <h4 id="h-10-4-5-2">5.2 Maximum and minimum resultant amplitude</h4>
+      <p className="t-micro">General formula</p>
+      <FormulaBlock latex={String.raw`A_R^2=A_1^2+A_2^2+2A_1A_2\cos\phi`} />
+      <Comparison
+        columns={[
+          {
+            title: "A. Constructive interference — maximum amplitude",
+            children: (
+              <Stepper
+                steps={[
+                  {
+                    label: "Occurs when",
+                    description: <Highlight><Formula>{String.raw`\cos\phi=+1`}</Formula></Highlight>,
+                  },
+                  {
+                    label: "Phase difference",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`\phi=0,2\pi,4\pi,\ldots`} />
+                        <FormulaBlock latex={String.raw`\phi=2n\pi`} important />
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Path difference",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`\Delta x=\frac{\lambda}{2\pi}\times2n\pi`} />
+                        <FormulaBlock latex={String.raw`\Delta x=n\lambda`} important />
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Substitute cos φ = 1",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`A_R^2=A_1^2+A_2^2+2A_1A_2`} />
+                        <FormulaBlock latex={String.raw`A_R^2=(A_1+A_2)^2`} />
+                        <FormulaBlock latex={String.raw`A_{R,\max}=A_1+A_2`} important />
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            ),
+          },
+          {
+            title: "B. Destructive interference — minimum amplitude",
+            children: (
+              <Stepper
+                steps={[
+                  {
+                    label: "Occurs when",
+                    description: <Highlight><Formula>{String.raw`\cos\phi=-1`}</Formula></Highlight>,
+                  },
+                  {
+                    label: "Phase difference",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`\phi=\pi,3\pi,5\pi,\ldots`} />
+                        <FormulaBlock latex={String.raw`\phi=(2n-1)\pi`} important />
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Path difference",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`\Delta x=\frac{\lambda}{2\pi}(2n-1)\pi`} />
+                        <FormulaBlock latex={String.raw`\Delta x=\frac{(2n-1)\lambda}{2}`} important />
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Substitute cos φ = −1",
+                    description: (
+                      <>
+                        <FormulaBlock latex={String.raw`A_R^2=A_1^2+A_2^2-2A_1A_2`} />
+                        <FormulaBlock latex={String.raw`A_R^2=(A_1-A_2)^2`} />
+                        <FormulaBlock latex={String.raw`A_{R,\min}=|A_1-A_2|`} important />
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            ),
+          },
+        ]}
+      />
+      <Callout type="important" title="Complete cancellation" subjectColor="var(--subject-physics)">
+        Complete cancellation occurs only when <Formula>{String.raw`A_1=A_2`}</Formula>.
+      </Callout>
+
+      <h4 id="h-10-4-5-3">5.3 Maximum and minimum resultant intensity</h4>
+      <p className="t-micro">General formula</p>
+      <FormulaBlock latex={String.raw`I_R=I_1+I_2+2\sqrt{I_1I_2}\cos\phi`} />
+      <Comparison
+        columns={[
+          {
+            title: "A. Maximum intensity",
+            children: (
+              <>
+                <p>For constructive interference:</p>
+                <FormulaBlock latex={String.raw`\cos\phi=+1`} />
+                <FormulaBlock latex={String.raw`I_{R,\max}=I_1+I_2+2\sqrt{I_1I_2}`} />
+                <FormulaBlock latex={String.raw`I_{R,\max}=(\sqrt{I_1}+\sqrt{I_2})^2`} important />
+              </>
+            ),
+          },
+          {
+            title: "B. Minimum intensity",
+            children: (
+              <>
+                <p>For destructive interference:</p>
+                <FormulaBlock latex={String.raw`\cos\phi=-1`} />
+                <FormulaBlock latex={String.raw`I_{R,\min}=I_1+I_2-2\sqrt{I_1I_2}`} />
+                <FormulaBlock latex={String.raw`I_{R,\min}=(\sqrt{I_1}-\sqrt{I_2})^2`} important />
+              </>
+            ),
+          },
+        ]}
+      />
+      <p className="t-micro">Special case — identical waves</p>
+      <p>
+        For two identical waves: <Formula>{String.raw`I_1=I_2=I`}</Formula>.
+      </p>
+      <Stepper
+        steps={[
+          {
+            label: "Constructive interference",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`I_{\max}=(\sqrt I+\sqrt I)^2`} />
+                <FormulaBlock latex={String.raw`I_{\max}=4I`} important />
+              </>
+            ),
+          },
+          {
+            label: "Destructive interference",
+            description: (
+              <>
+                <FormulaBlock latex={String.raw`I_{\min}=(\sqrt I-\sqrt I)^2`} />
+                <FormulaBlock latex={String.raw`I_{\min}=0`} important />
+              </>
+            ),
+          },
+        ]}
+      />
+      <PhysicsFigure spec={identicalWaveIntensity} />
+
+      <h4 id="h-10-4-5-4">5.4 Quick formula sheet</h4>
+      <TableCard
+        headers={["Quantity", "Constructive interference", "Destructive interference"]}
+        rows={[
+          {
+            cells: [
+              "Phase difference",
+              <Formula>{String.raw`\phi=2n\pi`}</Formula>,
+              <Formula>{String.raw`\phi=(2n+1)\pi`}</Formula>,
+            ],
+          },
+          {
+            cells: [
+              "Path difference",
+              <Formula>{String.raw`\Delta x=n\lambda`}</Formula>,
+              <Formula>{String.raw`\Delta x=\left(n+\frac12\right)\lambda`}</Formula>,
+            ],
+          },
+          {
+            cells: [
+              "Resultant amplitude",
+              <Formula>{String.raw`A_{R,\max}=A_1+A_2`}</Formula>,
+              <Formula>{String.raw`A_{R,\min}=|A_1-A_2|`}</Formula>,
+            ],
+          },
+          {
+            cells: [
+              "Resultant intensity",
+              <Formula>{String.raw`I_{R,\max}=(\sqrt{I_1}+\sqrt{I_2})^2`}</Formula>,
+              <Formula>{String.raw`I_{R,\min}=(\sqrt{I_1}-\sqrt{I_2})^2`}</Formula>,
+            ],
+          },
+        ]}
+      />
+
+      <h3 id="h-10-4-6">6. Practice Questions — Interference</h3>
+      <h4 id="h-10-4-6-q1">Q1. Model 2022</h4>
+      <Pyq
+        exam="Model 2022"
+        number={1}
+        question="The redistribution of energy due to the superposition of two or more light waves is called ______."
+      >
+        Interference
+      </Pyq>
+
+      <h4 id="h-10-4-6-q2">Q2. Find the resultant amplitude</h4>
+      <p>Two similar waves have amplitudes.</p>
+      <FormulaBlock latex={String.raw`A_1=3\text{ cm}`} />
+      <FormulaBlock latex={String.raw`A_2=4\text{ cm}`} />
+      <p className="t-micro">Phase difference</p>
+      <FormulaBlock latex={String.raw`\phi=45^\circ`} />
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`A_1=3\text{ cm}`} />
+                  <FormulaBlock latex={String.raw`A_2=4\text{ cm}`} />
+                  <FormulaBlock latex={String.raw`\phi=45^\circ`} />
+                </>
+              ),
+            },
+            {
+              label: "Formula",
+              description: (
+                <FormulaBlock latex={String.raw`A_R=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\phi}`} />
+              ),
+            },
+            {
+              label: "Substitution",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`A_R^2=3^2+4^2+2(3)(4)\cos45^\circ`} />
+                  <FormulaBlock latex={String.raw`=9+16+24\left(\frac1{\sqrt2}\right)`} />
+                  <FormulaBlock latex={String.raw`A_R^2=25+\frac{24}{\sqrt2}`} />
+                </>
+              ),
+            },
+            {
+              label: "Final answer",
+              description: <FormulaBlock latex={String.raw`A_R=\sqrt{25+\frac{24}{\sqrt2}}\text{ cm}`} important />,
+            },
+          ]}
+        />
+      </Expandable>
+
+      <h4 id="h-10-4-6-q3">Q3. Find resultant intensity</h4>
+      <p>
+        Two identical waves have intensity <Formula>{String.raw`I`}</Formula> each and phase difference.
+      </p>
+      <FormulaBlock latex={String.raw`\phi=\frac\pi3=60^\circ`} />
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`I_1=I_2=I`} />
+                  <FormulaBlock latex={String.raw`\phi=\frac\pi3=60^\circ`} />
+                </>
+              ),
+            },
+            {
+              label: "Formula",
+              description: (
+                <FormulaBlock latex={String.raw`I_R=I_1+I_2+2\sqrt{I_1I_2}\cos\phi`} />
+              ),
+            },
+            {
+              label: "Substitution",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`I_R=I+I+2I\cos60^\circ`} />
+                  <FormulaBlock latex={String.raw`=2I+2I\left(\frac12\right)`} />
+                  <p className="t-micro mt-2">
+                    The 60° substitution is <Highlight><Formula>{String.raw`\cos60^\circ=\frac12`}</Formula></Highlight>.
+                  </p>
+                </>
+              ),
+            },
+            {
+              label: "Final answer",
+              description: (
+                <p>
+                  <Highlight><Formula>{String.raw`I_R=3I`}</Formula></Highlight>
+                </p>
+              ),
+            },
+          ]}
+        />
+        <Callout type="warning" title="Source correction">
+          The handwritten/OCR result resembling <Formula>{String.raw`8I`}</Formula> is incorrect. The correct answer is{" "}
+          <Formula>{String.raw`3I`}</Formula>.
+        </Callout>
+      </Expandable>
+
+      <h3 id="h-10-4-7">7. Young&apos;s Double-Slit Experiment (YDSE)</h3>
+      <p>Experimental demonstration of the wave nature of light.</p>
+
+      <h4 id="h-10-4-7-1">7.1 Experimental setup</h4>
+      <p className="t-micro">Components</p>
+      <ol>
+        <li>Light source — sunlight in the supplied setup.</li>
+        <li>
+          First barrier — single slit <Formula>{String.raw`S`}</Formula>.
+        </li>
+        <li>
+          Second barrier — two slits <Formula>{String.raw`S_1,S_2`}</Formula>, separated by distance{" "}
+          <Formula>{String.raw`d`}</Formula>.
+        </li>
+        <li>
+          Observation screen — placed at distance <Formula>{String.raw`D`}</Formula> from the double-slit barrier.
+        </li>
+      </ol>
+      <p>The two slits act as coherent sources, producing overlapping waves.</p>
+      <p className="t-micro">Formation of fringes</p>
+      <ul>
+        <li>
+          Waves from <Formula>{String.raw`S_1`}</Formula> and <Formula>{String.raw`S_2`}</Formula> reach the observation
+          screen.
+        </li>
+        <li>Their superposition produces alternating bright and dark fringes.</li>
+        <li>Bright fringes are maxima.</li>
+        <li>Dark fringes are minima.</li>
+      </ul>
+      <PhysicsFigure spec={ydseSetup} />
+
+      <h4 id="h-10-4-7-2">7.2 Mathematical conditions</h4>
+      <p className="t-micro">A. Central maximum</p>
+      <p>At the centre of the screen:</p>
+      <FormulaBlock latex={String.raw`\Delta x=0`} />
+      <FormulaBlock latex={String.raw`\phi=0`} />
+      <p>The waves arrive in the same phase, producing a bright central fringe.</p>
+
+      <PhysicsFigure spec={ydseFringePositions} />
+      <Comparison
+        columns={[
+          {
+            title: "B. Bright fringes — maxima",
+            children: (
+              <>
+                <p className="t-micro">Condition</p>
+                <FormulaBlock latex={String.raw`\Delta x=n\lambda`} />
+                <p className="t-micro">
+                  Position of the <Formula>{String.raw`n^\text{th}`}</Formula> bright fringe
+                </p>
+                <FormulaBlock latex={String.raw`x_n=\frac{n\lambda D}{d}`} important />
+                <ul>
+                  <li>
+                    <Formula>{String.raw`n=0,1,2,3,\ldots`}</Formula>
+                  </li>
+                  <li>
+                    <Formula>{String.raw`\lambda`}</Formula> = Wavelength.
+                  </li>
+                  <li>
+                    <Formula>{String.raw`D`}</Formula> = Distance between double-slit plane and screen.
+                  </li>
+                  <li>
+                    <Formula>{String.raw`d`}</Formula> = Separation between the two slits.
+                  </li>
+                </ul>
+                <TableCard
+                  headers={["Fringe", "Position"]}
+                  rows={[
+                    { cells: ["Central bright", <Formula>{String.raw`0`}</Formula>] },
+                    { cells: ["First bright", <Formula>{String.raw`\dfrac{\lambda D}{d}`}</Formula>] },
+                    { cells: ["Second bright", <Formula>{String.raw`\dfrac{2\lambda D}{d}`}</Formula>] },
+                    { cells: ["Third bright", <Formula>{String.raw`\dfrac{3\lambda D}{d}`}</Formula>] },
+                  ]}
+                />
+              </>
+            ),
+          },
+          {
+            title: "C. Dark fringes — minima",
+            children: (
+              <>
+                <p className="t-micro">Condition</p>
+                <FormulaBlock latex={String.raw`\Delta x=\frac{(2n-1)\lambda}{2}`} />
+                <p className="t-micro">
+                  Position of the <Formula>{String.raw`n^\text{th}`}</Formula> dark fringe
+                </p>
+                <FormulaBlock latex={String.raw`x_n=\frac{(2n-1)\lambda D}{2d}`} important />
+                <p>
+                  Where <Formula>{String.raw`n=1,2,3,\ldots`}</Formula>
+                </p>
+              </>
+            ),
+          },
+        ]}
+      />
+
+      <p className="t-micro">D. Fringe width</p>
+      <p>
+        Fringe width is the distance between two consecutive bright fringes or two consecutive dark fringes.
+      </p>
+      <FormulaBlock latex={String.raw`\beta=\frac{\lambda D}{d}`} important />
+
+      <h4 id="h-10-4-7-3">7.3 Intensity distribution graph</h4>
+      <ul>
+        <li>Vertical axis → Intensity.</li>
+        <li>Horizontal axis → Screen position.</li>
+        <li>Bright fringes → Intensity maxima.</li>
+        <li>Dark fringes → Intensity minima.</li>
+        <li>Fringes are equally spaced.</li>
+      </ul>
+      <PhysicsFigure spec={ydseIntensityGraph} />
+
+      <h4 id="h-10-4-7-4">7.4 YDSE — practice problems</h4>
+      <p className="t-micro">Problem 1 — Calculate fringe width</p>
+      <p>
+        The distance between slits <Formula>{String.raw`P_1`}</Formula> and <Formula>{String.raw`P_2`}</Formula> is{" "}
+        <Formula>{String.raw`1\text{ mm}`}</Formula>.
+      </p>
+      <p>The screen is <Formula>{String.raw`1\text{ m}`}</Formula> away.</p>
+      <p>
+        Find the fringe width for light of wavelength <Formula>{String.raw`5\times10^{-7}\text{ m}`}</Formula>.
+      </p>
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`d=1\text{ mm}=10^{-3}\text{ m}`} />
+                  <FormulaBlock latex={String.raw`D=1\text{ m}`} />
+                  <FormulaBlock latex={String.raw`\lambda=5\times10^{-7}\text{ m}`} />
+                </>
+              ),
+            },
+            { label: "Formula", description: <FormulaBlock latex={String.raw`\beta=\frac{\lambda D}{d}`} /> },
+            {
+              label: "Substitution",
+              description: <FormulaBlock latex={String.raw`\beta=\frac{5\times10^{-7}\times1}{10^{-3}}`} />,
+            },
+            {
+              label: "Final answer",
+              description: <FormulaBlock latex={String.raw`\beta=5\times10^{-4}\text{ m}`} important />,
+            },
+          ]}
+        />
+      </Expandable>
+
+      <p className="t-micro">Problem 2 — Calculate wavelength</p>
+      <p>
+        In a double-slit experiment, slit separation is <Formula>{String.raw`0.03\text{ cm}`}</Formula>.
+      </p>
+      <p>
+        The screen distance is <Formula>{String.raw`1.5\text{ m}`}</Formula>.
+      </p>
+      <p>
+        The distance between the central fringe and fourth bright fringe is <Formula>{String.raw`1\text{ cm}`}</Formula>.
+      </p>
+      <p>Find the wavelength.</p>
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <p>
+                    <Highlight>
+                      <Formula>{String.raw`0.03\text{ cm}=3\times10^{-4}\text{ m}`}</Formula>
+                    </Highlight>
+                  </p>
+                  <FormulaBlock latex={String.raw`d=0.03\times10^{-2}\text{ m}=3\times10^{-4}\text{ m}`} />
+                  <FormulaBlock latex={String.raw`D=1.5\text{ m}`} />
+                  <FormulaBlock latex={String.raw`x_4=1\times10^{-2}\text{ m}`} />
+                </>
+              ),
+            },
+            {
+              label: "For the fourth bright fringe",
+              description: <FormulaBlock latex={String.raw`x_4=\frac{4\lambda D}{d}`} />,
+            },
+            {
+              label: "Rearranging",
+              description: <FormulaBlock latex={String.raw`\lambda=\frac{x_4d}{4D}`} />,
+            },
+            {
+              label: "Substitution",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`\lambda=\frac{(10^{-2})(3\times10^{-4})}{4(1.5)}`} />
+                  <FormulaBlock latex={String.raw`=\frac{3\times10^{-6}}6`} />
+                </>
+              ),
+            },
+            {
+              label: "Final answer",
+              description: (
+                <FormulaBlock latex={String.raw`\lambda=5\times10^{-7}\text{ m}=500\text{ nm}`} important />
+              ),
+            },
+          ]}
+        />
+      </Expandable>
+
+      <h3 id="h-10-4-8">8. Diffraction</h3>
+      <h4 id="h-10-4-8-1">8.1 Definition</h4>
+      <KeyPoint title="Diffraction">
+        The bending and spreading of light waves when they pass through a narrow opening or around an obstacle.
+      </KeyPoint>
+
+      <h4 id="h-10-4-8-2">8.2 Single-slit diffraction setup</h4>
+      <p className="t-micro">Main components</p>
+      <ol>
+        <li>Parallel incident light rays.</li>
+        <li>
+          Narrow single slit of width <Formula>{String.raw`a`}</Formula>.
+        </li>
+        <li>
+          Observation screen at distance <Formula>{String.raw`D`}</Formula>.
+        </li>
+        <li>Diffraction pattern on the screen.</li>
+      </ol>
+      <p className="t-micro">Formation of diffraction pattern</p>
+      <ul>
+        <li>Light passes through the narrow slit.</li>
+        <li>The waves spread out after passing through it.</li>
+        <li>A broad central bright band is formed.</li>
+        <li>Alternating dark and secondary bright bands appear on either side.</li>
+        <li>Secondary bright bands have lower intensity than the central maximum.</li>
+      </ul>
+      <PhysicsFigure spec={singleSlitDiffractionSetup} />
+
+      <h4 id="h-10-4-8-3">8.3 Fringe conditions and formulas</h4>
+      <p className="t-micro">A. Dark fringes — minima</p>
+      <p className="t-micro">Condition</p>
+      <FormulaBlock latex={String.raw`a\sin\theta=n\lambda`} />
+      <p className="t-micro">For small angles</p>
+      <FormulaBlock latex={String.raw`\sin\theta\approx\tan\theta\approx\frac yD`} />
+      <p className="t-micro">Therefore</p>
+      <FormulaBlock latex={String.raw`y_n=\frac{n\lambda D}{a}`} important />
+      <ul>
+        <li>
+          <Formula>{String.raw`a`}</Formula> = Slit width.
+        </li>
+        <li>
+          <Formula>{String.raw`D`}</Formula> = Distance between slit and screen.
+        </li>
+        <li>
+          <Formula>{String.raw`n=1,2,3,\ldots`}</Formula>
+        </li>
+      </ul>
+      <p className="t-micro">First minimum</p>
+      <FormulaBlock latex={String.raw`y_1=\frac{\lambda D}{a}`} important />
+
+      <p className="t-micro">B. Bright fringes — secondary maxima</p>
+      <p className="t-micro">Approximate position</p>
+      <FormulaBlock latex={String.raw`y_n\approx\frac{(2n+1)\lambda D}{2a}`} important />
+      <p>
+        Where <Formula>{String.raw`n=1,2,3,\ldots`}</Formula>
+      </p>
+      <p>These are approximate secondary-maximum positions, not exact solutions.</p>
+
+      <p className="t-micro">Central maximum width</p>
+      <p>The first minima occur on either side of the central maximum.</p>
+      <FormulaBlock latex={String.raw`y_1=\frac{\lambda D}{a}`} />
+      <p className="t-micro">Hence, central maximum width</p>
+      <FormulaBlock latex={String.raw`W=\frac{2\lambda D}{a}`} important />
+      <PhysicsFigure spec={diffractionScreenWidths} />
+
+      <h4 id="h-10-4-8-4">8.4 Intensity distribution</h4>
+      <ul>
+        <li>Central maximum → Tallest and widest.</li>
+        <li>Secondary maxima → Lower intensity.</li>
+        <li>Minima → Zero intensity.</li>
+        <li>Pattern → Symmetrical about the centre.</li>
+      </ul>
+      <PhysicsFigure spec={diffractionIntensityGraph} />
+
+      <h4 id="h-10-4-8-5">8.5 Interference vs Diffraction</h4>
+      <TableCard
+        headers={["Interference", "Diffraction"]}
+        rows={[
+          {
+            cells: [
+              "Produced by superposition of waves from coherent sources",
+              "Produced by superposition of wavelets from different parts of the same wavefront",
+            ],
+          },
+          {
+            cells: [
+              "Fringes have equal width in the ideal YDSE pattern",
+              "Fringes have unequal widths",
+            ],
+          },
+          {
+            cells: [
+              "Bright fringes are equally spaced",
+              "Central maximum is wider than secondary maxima",
+            ],
+          },
+          {
+            cells: [
+              "Bright fringes can have equal intensity for equal-amplitude sources",
+              "Secondary maxima have decreasing intensity",
+            ],
+          },
+        ]}
+      />
+      <PhysicsFigure spec={interferenceVsDiffractionGraphs} />
+
+      <h4 id="h-10-4-8-6">8.6 Diffraction — practice questions</h4>
+      <div className="t-micro">
+        Q1. A plane wavefront is incident on a single slit. Discuss the diffraction pattern formed by the slit.
+        Represent the variation of intensity graphically.
+      </div>
+      <Expandable title="Show worked answer" variant="example" subjectColor="var(--subject-physics)">
+        <p className="t-micro">Answer points</p>
+        <ol>
+          <li>Light passes through the narrow slit.</li>
+          <li>Waves spread out after passing through it.</li>
+          <li>A broad central bright maximum is formed.</li>
+          <li>Weaker secondary bright maxima and dark minima appear on both sides.</li>
+          <li>The intensity graph has a tall central peak and smaller secondary peaks.</li>
+        </ol>
+        <PhysicsFigure spec={singleSlitDiffractionSetup} />
+        <PhysicsFigure spec={diffractionIntensityGraph} />
+      </Expandable>
+
+      <p className="t-micro">Q2. Find the width of a slit</p>
+      <p>
+        A parallel beam of wavelength <Formula>{String.raw`500\text{ nm}`}</Formula> falls on a narrow slit.
+      </p>
+      <p>
+        The diffraction pattern is observed on a screen <Formula>{String.raw`1\text{ cm}`}</Formula> away.
+      </p>
+      <p>
+        The first minimum is <Formula>{String.raw`2.5\text{ mm}`}</Formula> from the centre.
+      </p>
+      <p>Find the slit width.</p>
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`\lambda=500\text{ nm}=5\times10^{-7}\text{ m}`} />
+                  <FormulaBlock latex={String.raw`D=1\text{ cm}=10^{-2}\text{ m}`} />
+                  <FormulaBlock latex={String.raw`y_1=2.5\text{ mm}=2.5\times10^{-3}\text{ m}`} />
+                </>
+              ),
+            },
+            {
+              label: "For the first minimum",
+              description: <FormulaBlock latex={String.raw`y_1=\frac{\lambda D}{a}`} />,
+            },
+            {
+              label: "Rearranging",
+              description: <FormulaBlock latex={String.raw`a=\frac{\lambda D}{y_1}`} />,
+            },
+            {
+              label: "Substitution",
+              description: <FormulaBlock latex={String.raw`a=\frac{5\times10^{-7}\times10^{-2}}{2.5\times10^{-3}}`} />,
+            },
+            {
+              label: "Final answer",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`a=2\times10^{-6}\text{ m}`} important />
+                  <p>
+                    Slit width = <Formula>{String.raw`2\,\mu\text{m}`}</Formula>.
+                  </p>
+                </>
+              ),
+            },
+          ]}
+        />
+      </Expandable>
+
+      <p className="t-micro">Q3. Calculate the wavelength</p>
+      <p>
+        In a single-slit diffraction experiment, the first minimum for wavelength{" "}
+        <Formula>{String.raw`\lambda_1=660\text{ nm}`}</Formula> coincides with the first secondary maximum for
+        wavelength <Formula>{String.raw`\lambda_2`}</Formula>. Find <Formula>{String.raw`\lambda_2`}</Formula>.
+      </p>
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Using the supplied approximate secondary-maximum formula",
+              description: <p className="t-micro">First minimum and first secondary maximum coincide.</p>,
+            },
+            {
+              label: "First minimum",
+              description: <FormulaBlock latex={String.raw`y_1=\frac{\lambda_1D}{a}`} />,
+            },
+            {
+              label: "First secondary maximum",
+              description: <FormulaBlock latex={String.raw`y_2\approx\frac{3\lambda_2D}{2a}`} />,
+            },
+            {
+              label: "Since they coincide",
+              description: <FormulaBlock latex={String.raw`\frac{\lambda_1D}{a}=\frac{3\lambda_2D}{2a}`} />,
+            },
+            {
+              label: "Cancelling common terms",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`\lambda_1=\frac{3\lambda_2}{2}`} />
+                  <FormulaBlock latex={String.raw`\lambda_2=\frac{2\lambda_1}{3}`} />
+                </>
+              ),
+            },
+            {
+              label: "Final answer",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`=\frac{2\times660}{3}`} />
+                  <FormulaBlock latex={String.raw`\lambda_2=440\text{ nm}`} important />
+                </>
+              ),
+            },
+          ]}
+        />
+      </Expandable>
+
+      <CollapsibleRevision
+        header={<h3 id="h-10-4-final-revision-sheet">Final Revision Sheet</h3>}
+        label="final revision sheet"
+      >
+        <TableCard
+          title="1. Important definitions"
+          headers={["Concept", "Key meaning"]}
+          rows={[
+            { cells: ["Superposition", "Resultant displacement = vector sum of individual displacements"] },
+            { cells: ["Interference", "Redistribution of energy due to superposition"] },
+            { cells: ["Coherent sources", "Sources with constant phase difference"] },
+            { cells: ["Incoherent sources", "Sources with randomly varying phase difference"] },
+            { cells: ["Constructive interference", "Waves reinforce each other"] },
+            { cells: ["Destructive interference", "Waves oppose each other"] },
+            {
+              cells: ["Diffraction", "Bending and spreading of light through openings or around obstacles"],
+            },
+          ]}
+        />
+        <TableCard
+          title="2. Interference formulas"
+          headers={["Quantity", "Formula"]}
+          rows={[
+            {
+              cells: [
+                "Phase difference",
+                <Formula>{String.raw`\Delta\phi=\dfrac{2\pi}{\lambda}\Delta x`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Path difference",
+                <Formula>{String.raw`\Delta x=\dfrac{\lambda}{2\pi}\Delta\phi`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Resultant amplitude",
+                <Formula>{String.raw`A_R=\sqrt{A_1^2+A_2^2+2A_1A_2\cos\phi}`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Resultant intensity",
+                <Formula>{String.raw`I_R=I_1+I_2+2\sqrt{I_1I_2}\cos\phi`}</Formula>,
+              ],
+            },
+            { cells: ["Maximum amplitude", <Formula>{String.raw`A_1+A_2`}</Formula>] },
+            { cells: ["Minimum amplitude", <Formula>{String.raw`|A_1-A_2|`}</Formula>] },
+          ]}
+        />
+        <TableCard
+          title="3. Young's double-slit experiment"
+          headers={["Quantity", "Formula"]}
+          rows={[
+            { cells: ["Bright fringe", <Formula>{String.raw`x_n=\dfrac{n\lambda D}{d}`}</Formula>] },
+            {
+              cells: ["Dark fringe", <Formula>{String.raw`x_n=\dfrac{(2n-1)\lambda D}{2d}`}</Formula>],
+            },
+            { cells: ["Fringe width", <Formula>{String.raw`\beta=\dfrac{\lambda D}{d}`}</Formula>] },
+          ]}
+        />
+        <TableCard
+          title="4. Single-slit diffraction"
+          headers={["Quantity", "Formula"]}
+          rows={[
+            { cells: ["Dark fringe", <Formula>{String.raw`y_n=\dfrac{n\lambda D}{a}`}</Formula>] },
+            { cells: ["First minimum", <Formula>{String.raw`y_1=\dfrac{\lambda D}{a}`}</Formula>] },
+            {
+              cells: [
+                "Approx. secondary maximum",
+                <Formula>{String.raw`y_n\approx\dfrac{(2n+1)\lambda D}{2a}`}</Formula>,
+              ],
+            },
+            {
+              cells: ["Central maximum width", <Formula>{String.raw`W=\dfrac{2\lambda D}{a}`}</Formula>],
+            },
+          ]}
+        />
+      </CollapsibleRevision>
 
       <h2 id="h-10-5">10.5 Interference of Light Waves and Young&apos;s Experiment</h2>
       <p>
@@ -1272,8 +2109,10 @@ export default function WaveOpticsChapter() {
         relationship and are incoherent — the intensities on the screen simply add.
       </p>
       <p>
-        Thomas Young used an ingenious technique to &ldquo;lock&rdquo; the phases of the waves emanating from S₁ and S₂. He
-        made two pinholes S₁ and S₂, very close to each other, on an opaque screen. These were illuminated by another
+        Thomas Young used an ingenious technique to &ldquo;lock&rdquo; the phases of the waves emanating from S₁ and S₂.
+      </p>
+      <p>
+        He made two pinholes S₁ and S₂, very close to each other, on an opaque screen. These were illuminated by another
         pinhole that was in turn lit by a bright source.
       </p>
       <Callout type="important" title="Why S₁ and S₂ are coherent">
@@ -1583,121 +2422,218 @@ export default function WaveOpticsChapter() {
       </Callout>
 
       <h2 id="h-10-7">10.7 Polarisation</h2>
-      <p>
-        Hold a long string horizontally with the other end fixed. Move the free end up and down in a periodic manner and a
-        wave travels along the string in the +x direction, described by
-      </p>
-      <FormulaBlock latex={String.raw`y\left(x,t\right)=a\sin\left(kx-\omega t\right)`} tag="Eq. (10.15)" />
+
+      <h3 id="h-10-7-1">1. Polarisation of Light</h3>
+      <h4 id="h-10-7-1-1">Plane-polarised light</h4>
+      <FactCard
+        icon="∥"
+        title="Plane-polarised light"
+        definition="Light whose vibrations are restricted to a single plane perpendicular to the direction of propagation."
+      />
+
+      <h4 id="h-10-7-1-2">Nature of light</h4>
       <ul>
-        <li>
-          <Formula>{String.raw`a`}</Formula> and <Formula>{String.raw`\omega=2\pi\nu`}</Formula> are the amplitude and the
-          angular frequency of the wave.
-        </li>
-        <li>
-          The wave number is <Formula>{String.raw`k=\frac{2\pi}{\lambda}`}</Formula>.
-        </li>
-        <li>The displacement is along y, at right angles to the direction of propagation, so the wave is <strong>transverse</strong>.</li>
-        <li>Since the displacement is along y, the wave is referred to as a <strong>y-polarised</strong> wave.</li>
-        <li>Each point on the string moves on a straight line, so the wave is also called <strong>linearly polarised</strong>.</li>
-        <li>The string stays confined to the x-y plane, so the wave is also called <strong>plane polarised</strong>.</li>
+        <li>Electromagnetic waves are <strong>transverse waves</strong>.</li>
+        <li>Light is a transverse wave.</li>
+        <li>Transverse waves exhibit <strong>polarisation</strong>.</li>
       </ul>
-      <FormulaBlock latex={String.raw`k=\frac{2\pi}{\lambda}`} label="Wave number" tag="Eq. (10.16)" />
-      <p>Vibrating the string in the x-z plane instead generates a z-polarised wave, with the same frequency and speed.</p>
-      <FormulaBlock latex={String.raw`z\left(x,t\right)=a\sin\left(kx-\omega t\right)`} tag="Eq. (10.17)" />
-      <p>
-        If the plane of vibration of the string is changed randomly in very short intervals of time, the wave is{" "}
-        <strong>unpolarised</strong>: its displacement changes randomly with time, though it is always perpendicular to the
-        direction of propagation.
-      </p>
-      <Callout type="important" title="Light is transverse">
-        Light waves are transverse in nature; that is, the electric field associated with a propagating light wave is
-        always at right angles to the direction of propagation of the wave. This can be easily demonstrated using a simple
-        polaroid.
+      <Callout type="important" title="Key concept" subjectColor="var(--subject-physics)">
+        <ul>
+          <li><strong>Transverse wave</strong> → Can be polarised.</li>
+          <li>Polarisation demonstrates the transverse nature of light.</li>
+        </ul>
       </Callout>
-      <p>
-        A <strong>polaroid</strong> consists of long chain molecules aligned in a particular direction. The electric
-        vectors associated with the propagating light wave which lie along the direction of the aligned molecules get
-        absorbed.
-      </p>
-      <Highlight color="yellow">
-        If an unpolarised light wave is incident on a polaroid, the transmitted wave is linearly polarised with the
-        electric vector oscillating perpendicular to the aligned molecules — that direction is the pass-axis of the
-        polaroid.
-      </Highlight>
+      <PhysicsFigure spec={unpolarisedVsPolarised} />
 
-      <h3 id="h-10-7-1">10.7.1 Polaroids and Malus&apos; Law</h3>
-      <p>Light from an ordinary source, such as a sodium lamp, is passed through a polaroid sheet P₁:</p>
+      <h3 id="h-10-7-2">2. Polaroids</h3>
+      <p><strong>Polaroids</strong> are devices used as polarisers.</p>
       <ul>
-        <li>Its intensity is reduced by half.</li>
-        <li>Rotating P₁ has no effect on the transmitted beam — the transmitted intensity remains constant.</li>
+        <li>They allow vibrations in a particular direction to pass.</li>
+        <li>They absorb unwanted planes of vibration.</li>
+        <li>The emerging light becomes plane-polarised.</li>
       </ul>
-      <p>Now place an identical polaroid P₂ before P₁:</p>
-      <ul>
-        <li>The light is reduced in intensity on passing through P₂ alone.</li>
-        <li>Rotating P₁ now has a dramatic effect on the light coming through P₂.</li>
-        <li>In one position the intensity transmitted by P₂ followed by P₁ is nearly zero.</li>
-        <li>Turned by 90° from that position, P₁ transmits nearly the full intensity emerging from P₂.</li>
-      </ul>
-      <PolaroidTrain />
+      <PhysicsFigure spec={polaroidTransmission} />
+
+      <h4 id="h-10-7-2-1">Uses of Polaroids</h4>
+      <PhysicsFigure spec={polaroidUses} />
       <p>
-        The experiment is understood by assuming that light passing through P₂ gets polarised along the pass-axis of P₂.
-        If the pass-axis of P₂ makes an angle θ with the pass-axis of P₁, then when the polarised beam passes through P₂,
-        the component <Formula>{String.raw`E\cos\theta`}</Formula> along the pass-axis of P₂ passes through, while the
-        perpendicular component is absorbed.
+        Polaroids control intensity in sunglasses and windowpanes, cut glare in photographic cameras, and give each eye
+        a differently polarised image in 3D cinema.
       </p>
-      <FormulaBlock latex={String.raw`I=I_0\cos^2\theta`} label="Malus' law" tag="Eq. (10.18)" important />
+
+      <h3 id="h-10-7-3">3. Intensity of Light After Passing Through Polaroids</h3>
+      <PhysicsFigure spec={polaroidRotationExperiment} />
+      <h4 id="h-10-7-3-1">3.1 Unpolarised light through the first polaroid</h4>
+      <p>
+        When unpolarised light of intensity <Formula>{String.raw`I_0`}</Formula> passes through an ideal first polaroid:
+      </p>
+      <FormulaBlock latex={String.raw`I_1=\frac{I_0}{2}`} important />
+      <p>The emerging light is plane-polarised.</p>
+
+      <h4 id="h-10-7-3-2">3.2 Malus' Law</h4>
+      <Callout type="important" title="Statement" subjectColor="var(--subject-physics)">
+        The intensity of plane-polarised light transmitted through an analyser is proportional to the square of the cosine
+        of the angle between the transmission axes of the polariser and analyser.
+      </Callout>
+      <FormulaCard label="MALUS' LAW" subjectColor="var(--subject-physics)">
+        <FormulaBlock latex={String.raw`I=I_0\cos^2\theta`} important />
+      </FormulaCard>
+      <p className="t-micro">Where</p>
       <ul>
-        <li>
-          <Formula>{String.raw`I_0`}</Formula> is the intensity of the polarised light after passing through P₁.
-        </li>
-        <li>The intensity coming out of a single polaroid is half the incident intensity.</li>
-        <li>With a second polaroid the intensity can be controlled from 50% down to zero by adjusting the angle between the two pass-axes.</li>
-        <li>At θ = 90° the polaroids are <strong>crossed</strong> and no light is transmitted.</li>
+        <li><Formula>{String.raw`I_0`}</Formula> = Intensity of light incident on the analyser.</li>
+        <li><Formula>{String.raw`I`}</Formula> = Transmitted intensity.</li>
+        <li><Formula>{String.raw`\theta`}</Formula> = Angle between the transmission axes.</li>
       </ul>
 
-      <Expandable title="Example 10.2 — A polaroid rotated between two crossed polaroids" variant="example">
-        <ProblemSolution.Problem>
-          <p>Discuss the intensity of transmitted light when a polaroid sheet is rotated between two crossed polaroids.</p>
-        </ProblemSolution.Problem>
-        <ProblemSolution.Solution>
-          <p>
-            Let <Formula>{String.raw`I_0`}</Formula> be the intensity of polarised light after passing through the first
-            polariser P₁. Then the intensity of light after passing through the second polariser P₂ will be{" "}
-            <Formula>{String.raw`I=I_0\cos^2\theta`}</Formula>, where θ is the angle between the pass-axes of P₁ and P₂.
-          </p>
-          <p className="mt-2">
-            Since P₁ and P₃ are crossed, the angle between the pass-axes of P₂ and P₃ will be{" "}
-            <Formula>{String.raw`\left(\pi/2-\theta\right)`}</Formula>. Hence the intensity of light emerging from P₃ will
-            be
-          </p>
-          <FormulaBlock
-            latex={String.raw`I=I_0\cos^2\theta\,\cos^2\!\left(\frac{\pi}{2}-\theta\right)=I_0\cos^2\theta\,\sin^2\theta=\frac{I_0}{4}\sin^2 2\theta`}
-          />
-          <p>
-            Therefore the transmitted intensity will be maximum when{" "}
-            <Formula>{String.raw`\theta=\pi/4`}</Formula> — that is, when the middle polaroid sits at 45° to the other two.
-          </p>
-        </ProblemSolution.Solution>
+      <p className="t-micro">Special cases</p>
+      <PhysicsFigure spec={malusLawAxes} />
+      <Comparison
+        columns={[
+          {
+            title: "Case 1 — Parallel axes",
+            children: (
+              <>
+                <FormulaBlock latex={String.raw`\theta=0^\circ`} />
+                <FormulaBlock latex={String.raw`I=I_0\cos^2 0^\circ`} />
+                <FormulaBlock latex={String.raw`I=I_0`} important />
+                <p>Maximum transmission.</p>
+              </>
+            ),
+          },
+          {
+            title: "Case 2 — Crossed axes",
+            children: (
+              <>
+                <FormulaBlock latex={String.raw`\theta=90^\circ`} />
+                <FormulaBlock latex={String.raw`I=I_0\cos^2 90^\circ`} />
+                <FormulaBlock latex={String.raw`I=0`} important />
+                <p>No light is transmitted through an ideal analyser.</p>
+              </>
+            ),
+          },
+          {
+            title: "Case 3 — Axes at 60°",
+            children: (
+              <>
+                <FormulaBlock latex={String.raw`\theta=60^\circ`} />
+                <FormulaBlock latex={String.raw`I=I_0\cos^2 60^\circ`} />
+                <FormulaBlock latex={String.raw`=I_0\left(\frac12\right)^2`} />
+                <FormulaBlock latex={String.raw`I=\frac{I_0}{4}`} important />
+              </>
+            ),
+          },
+        ]}
+      />
+
+      <h3 id="h-10-7-4">4. Practice Problem — Two Successive Polaroids</h3>
+      <p>
+        <strong>Question:</strong> Unpolarised light of intensity <Formula>{String.raw`I_0`}</Formula> passes through two
+        successive polaroids <Formula>{String.raw`P_1`}</Formula> and <Formula>{String.raw`P_2`}</Formula>.
+      </p>
+      <p>
+        The angle between their transmission axes is <Formula>{String.raw`30^\circ`}</Formula>.
+      </p>
+      <p>
+        Find the ratio of incident intensity to the intensity emerging from <Formula>{String.raw`P_2`}</Formula>.
+      </p>
+      <PhysicsFigure spec={twoPolaroidSystem} />
+      <Expandable title="Show worked solution" variant="example" subjectColor="var(--subject-physics)">
+        <Stepper
+          steps={[
+            {
+              label: "Given",
+              description: (
+                <>
+                  <FormulaBlock latex={String.raw`\theta=30^\circ`} />
+                  <FormulaBlock latex={String.raw`I_{\text{incident}}=I_0`} />
+                </>
+              ),
+            },
+            {
+              label: "Step 1 — Intensity after first polaroid",
+              description: (
+                <>
+                  <p>For unpolarised light:</p>
+                  <FormulaBlock latex={String.raw`I_1=\frac{I_0}{2}`} important />
+                </>
+              ),
+            },
+            {
+              label: "Step 2 — Intensity after second polaroid",
+              description: (
+                <>
+                  <p>Using Malus' law:</p>
+                  <FormulaBlock latex={String.raw`I_2=I_1\cos^2 30^\circ`} />
+                  <p className="t-micro mt-2">Substitute:</p>
+                  <FormulaBlock latex={String.raw`I_2=\frac{I_0}{2}\times\frac34`} />
+                  <FormulaBlock latex={String.raw`I_2=\frac{3I_0}{8}`} important />
+                </>
+              ),
+            },
+            {
+              label: "Step 3 — Required ratio",
+              description: (
+                <>
+                  <FormulaBlock
+                    latex={String.raw`\frac{I_{\text{incident}}}{I_2} = \frac{I_0}{\frac{3I_0}{8}}`}
+                  />
+                  <FormulaBlock latex={String.raw`=\frac{8I_0}{3I_0}`} />
+                  <p className="t-micro mt-2">Final answer</p>
+                  <p>
+                    <Highlight>
+                      <Formula>{String.raw`I_{\text{incident}}:I_2=8:3`}</Formula>
+                    </Highlight>
+                  </p>
+                </>
+              ),
+            },
+          ]}
+        />
       </Expandable>
 
-      <h3 id="h-10-7-2">10.7.2 Uses of Polaroids</h3>
-      <ul>
-        <li>Polaroids can be used to control the intensity — in sunglasses and windowpanes.</li>
-        <li>They are used in photographic cameras, to cut glare reflected from surfaces.</li>
-        <li>They are used in 3D movie cameras, where the two eyes are shown differently polarised images.</li>
-      </ul>
-      <Callout type="note" title="Exam supplement — polarisation by reflection (Brewster's law)">
-        <p>
-          This short addition is beyond the section printed above, but is a standard board-exam companion to Malus&apos;
-          law. When unpolarised light is reflected from a transparent surface, the reflected light is completely plane
-          polarised at one particular angle of incidence:
-        </p>
-        <FormulaBlock latex={String.raw`\tan\theta_B=\frac{n_2}{n_1}`} label="Brewster's law — n₂ = 1 for air above a medium of index n₂" />
-        <p>
-          At this angle the reflected and refracted rays are mutually perpendicular, and the reflected beam carries only
-          the component of the electric field perpendicular to the plane of incidence.
-        </p>
-      </Callout>
+      <CollapsibleRevision
+        header={<h3 id="h-10-7-final-revision-sheet">Final Revision Sheet</h3>}
+        label="final revision sheet"
+      >
+        <TableCard
+          headers={["Concept", "Important point / formula"]}
+          rows={[
+            { cells: ["Nature of light", "Transverse electromagnetic wave"] },
+            { cells: ["Polarisation", "Restriction of vibrations to one plane"] },
+            { cells: ["Polaroid", "Allows a particular vibration direction"] },
+            {
+              cells: [
+                "After first polaroid",
+                <Formula>{String.raw`I_1=I_0/2`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Malus' law",
+                <Formula>{String.raw`I=I_0\cos^2\theta`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Parallel axes",
+                <Formula>{String.raw`I=I_0`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                "Perpendicular axes",
+                <Formula>{String.raw`I=0`}</Formula>,
+              ],
+            },
+            {
+              cells: [
+                <>At <Formula>{String.raw`60^\circ`}</Formula></>,
+                <Formula>{String.raw`I=I_0/4`}</Formula>,
+              ],
+            },
+          ]}
+        />
+      </CollapsibleRevision>
 
       <CollapsibleRevision
         className="my-6 rounded-xl border border-border bg-card"
@@ -1741,8 +2677,8 @@ export default function WaveOpticsChapter() {
           <FormulaBlock latex={String.raw`a\sin\theta=n\lambda\ \text{(minima)},\qquad w=\frac{2\lambda D}{a}`} important />
         </FormulaCard>
         <FormulaCard>
-          <p className="text-[0.75rem] font-medium text-muted-foreground">Polarisation</p>
-          <FormulaBlock latex={String.raw`I=I_0\cos^2\theta,\qquad \tan\theta_B=\frac{n_2}{n_1}`} important />
+          <p className="text-[0.75rem] font-medium text-muted-foreground">Polarisation (Malus&apos; law)</p>
+          <FormulaBlock latex={String.raw`I=I_0\cos^2\theta`} important />
         </FormulaCard>
         </div>
       </CollapsibleRevision>
