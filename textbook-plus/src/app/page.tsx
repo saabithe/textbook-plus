@@ -18,7 +18,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="shrink-0 text-end">
-              <p className="t-micro text-muted-foreground">Powered by</p>
+              <p className="t-micro text-warning">Powered by</p>
               <p className="mt-1 whitespace-nowrap font-sans text-sm font-extrabold uppercase tracking-[0.06em] text-foreground sm:text-base">
                 Sabith Thirunilath
               </p>
