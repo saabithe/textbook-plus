@@ -1,5 +1,6 @@
 import { getChaptersBySubject, subjectUnits } from "@/data/chapters";
 import { ChapterRow } from "@/components/app/ChapterRow";
+import { ChapterStatusPill } from "@/components/subject/ChapterStatusPill";
 
 interface ChapterListProps {
   subjectSlug: string;
@@ -22,6 +23,11 @@ export function ChapterList({ subjectSlug, subjectColor }: ChapterListProps) {
             title={chapter.title}
             meta={chapter.titleArabic ? chapter.title : undefined}
             color={subjectColor}
+            badge={
+              chapter.workStatus ? (
+                <ChapterStatusPill status={chapter.workStatus} />
+              ) : undefined
+            }
           />
         ))}
       </div>
@@ -70,6 +76,11 @@ export function ChapterList({ subjectSlug, subjectColor }: ChapterListProps) {
                   }
                   titleDir={chapter.titleArabic ? "rtl" : "ltr"}
                   color={subjectColor}
+                  badge={
+                    chapter.workStatus ? (
+                      <ChapterStatusPill status={chapter.workStatus} />
+                    ) : undefined
+                  }
                 />
               ))}
             </div>

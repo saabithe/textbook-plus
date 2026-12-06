@@ -352,40 +352,41 @@ import * as m349 from "@/components/practice/DifficultyFilter";
 import * as m350 from "@/components/practice/PracticeSession";
 import * as m351 from "@/components/practice/QuestionCard";
 import * as m352 from "@/components/subject/ChapterList";
-import * as m353 from "@/components/subject/SubjectCard";
-import * as m354 from "@/components/ui/accordion";
-import * as m355 from "@/components/ui/alert";
-import * as m356 from "@/components/ui/badge";
-import * as m357 from "@/components/ui/breadcrumb";
-import * as m358 from "@/components/ui/button-group";
-import * as m359 from "@/components/ui/button";
-import * as m360 from "@/components/ui/card";
-import * as m361 from "@/components/ui/carousel";
-import * as m362 from "@/components/ui/chart";
-import * as m363 from "@/components/ui/checkbox";
-import * as m364 from "@/components/ui/code-block";
-import * as m365 from "@/components/ui/collapsible";
-import * as m366 from "@/components/ui/command";
-import * as m367 from "@/components/ui/context-menu";
-import * as m368 from "@/components/ui/dialog";
-import * as m369 from "@/components/ui/dropdown-menu";
-import * as m370 from "@/components/ui/empty";
-import * as m371 from "@/components/ui/input-group";
-import * as m372 from "@/components/ui/input";
-import * as m373 from "@/components/ui/kbd";
-import * as m374 from "@/components/ui/label";
-import * as m375 from "@/components/ui/menubar";
-import * as m376 from "@/components/ui/navigation-menu";
-import * as m377 from "@/components/ui/progress";
-import * as m378 from "@/components/ui/separator";
-import * as m379 from "@/components/ui/sidebar";
-import * as m380 from "@/components/ui/skeleton";
-import * as m381 from "@/components/ui/sonner";
-import * as m382 from "@/components/ui/table";
-import * as m383 from "@/components/ui/tabs";
-import * as m384 from "@/components/ui/textarea";
-import * as m385 from "@/components/ui/toggle-group";
-import * as m386 from "@/components/ui/toggle";
+import * as m353 from "@/components/subject/ChapterStatusPill";
+import * as m354 from "@/components/subject/SubjectCard";
+import * as m355 from "@/components/ui/accordion";
+import * as m356 from "@/components/ui/alert";
+import * as m357 from "@/components/ui/badge";
+import * as m358 from "@/components/ui/breadcrumb";
+import * as m359 from "@/components/ui/button-group";
+import * as m360 from "@/components/ui/button";
+import * as m361 from "@/components/ui/card";
+import * as m362 from "@/components/ui/carousel";
+import * as m363 from "@/components/ui/chart";
+import * as m364 from "@/components/ui/checkbox";
+import * as m365 from "@/components/ui/code-block";
+import * as m366 from "@/components/ui/collapsible";
+import * as m367 from "@/components/ui/command";
+import * as m368 from "@/components/ui/context-menu";
+import * as m369 from "@/components/ui/dialog";
+import * as m370 from "@/components/ui/dropdown-menu";
+import * as m371 from "@/components/ui/empty";
+import * as m372 from "@/components/ui/input-group";
+import * as m373 from "@/components/ui/input";
+import * as m374 from "@/components/ui/kbd";
+import * as m375 from "@/components/ui/label";
+import * as m376 from "@/components/ui/menubar";
+import * as m377 from "@/components/ui/navigation-menu";
+import * as m378 from "@/components/ui/progress";
+import * as m379 from "@/components/ui/separator";
+import * as m380 from "@/components/ui/sidebar";
+import * as m381 from "@/components/ui/skeleton";
+import * as m382 from "@/components/ui/sonner";
+import * as m383 from "@/components/ui/table";
+import * as m384 from "@/components/ui/tabs";
+import * as m385 from "@/components/ui/textarea";
+import * as m386 from "@/components/ui/toggle-group";
+import * as m387 from "@/components/ui/toggle";
 
 export const MODULES: Record<string, Record<string, unknown>> = {
   "app/ChapterRow.tsx": m0 as unknown as Record<string, unknown>,
@@ -741,38 +742,39 @@ export const MODULES: Record<string, Record<string, unknown>> = {
   "practice/PracticeSession.tsx": m350 as unknown as Record<string, unknown>,
   "practice/QuestionCard.tsx": m351 as unknown as Record<string, unknown>,
   "subject/ChapterList.tsx": m352 as unknown as Record<string, unknown>,
-  "subject/SubjectCard.tsx": m353 as unknown as Record<string, unknown>,
-  "ui/accordion.tsx": m354 as unknown as Record<string, unknown>,
-  "ui/alert.tsx": m355 as unknown as Record<string, unknown>,
-  "ui/badge.tsx": m356 as unknown as Record<string, unknown>,
-  "ui/breadcrumb.tsx": m357 as unknown as Record<string, unknown>,
-  "ui/button-group.tsx": m358 as unknown as Record<string, unknown>,
-  "ui/button.tsx": m359 as unknown as Record<string, unknown>,
-  "ui/card.tsx": m360 as unknown as Record<string, unknown>,
-  "ui/carousel.tsx": m361 as unknown as Record<string, unknown>,
-  "ui/chart.tsx": m362 as unknown as Record<string, unknown>,
-  "ui/checkbox.tsx": m363 as unknown as Record<string, unknown>,
-  "ui/code-block.tsx": m364 as unknown as Record<string, unknown>,
-  "ui/collapsible.tsx": m365 as unknown as Record<string, unknown>,
-  "ui/command.tsx": m366 as unknown as Record<string, unknown>,
-  "ui/context-menu.tsx": m367 as unknown as Record<string, unknown>,
-  "ui/dialog.tsx": m368 as unknown as Record<string, unknown>,
-  "ui/dropdown-menu.tsx": m369 as unknown as Record<string, unknown>,
-  "ui/empty.tsx": m370 as unknown as Record<string, unknown>,
-  "ui/input-group.tsx": m371 as unknown as Record<string, unknown>,
-  "ui/input.tsx": m372 as unknown as Record<string, unknown>,
-  "ui/kbd.tsx": m373 as unknown as Record<string, unknown>,
-  "ui/label.tsx": m374 as unknown as Record<string, unknown>,
-  "ui/menubar.tsx": m375 as unknown as Record<string, unknown>,
-  "ui/navigation-menu.tsx": m376 as unknown as Record<string, unknown>,
-  "ui/progress.tsx": m377 as unknown as Record<string, unknown>,
-  "ui/separator.tsx": m378 as unknown as Record<string, unknown>,
-  "ui/sidebar.tsx": m379 as unknown as Record<string, unknown>,
-  "ui/skeleton.tsx": m380 as unknown as Record<string, unknown>,
-  "ui/sonner.tsx": m381 as unknown as Record<string, unknown>,
-  "ui/table.tsx": m382 as unknown as Record<string, unknown>,
-  "ui/tabs.tsx": m383 as unknown as Record<string, unknown>,
-  "ui/textarea.tsx": m384 as unknown as Record<string, unknown>,
-  "ui/toggle-group.tsx": m385 as unknown as Record<string, unknown>,
-  "ui/toggle.tsx": m386 as unknown as Record<string, unknown>,
+  "subject/ChapterStatusPill.tsx": m353 as unknown as Record<string, unknown>,
+  "subject/SubjectCard.tsx": m354 as unknown as Record<string, unknown>,
+  "ui/accordion.tsx": m355 as unknown as Record<string, unknown>,
+  "ui/alert.tsx": m356 as unknown as Record<string, unknown>,
+  "ui/badge.tsx": m357 as unknown as Record<string, unknown>,
+  "ui/breadcrumb.tsx": m358 as unknown as Record<string, unknown>,
+  "ui/button-group.tsx": m359 as unknown as Record<string, unknown>,
+  "ui/button.tsx": m360 as unknown as Record<string, unknown>,
+  "ui/card.tsx": m361 as unknown as Record<string, unknown>,
+  "ui/carousel.tsx": m362 as unknown as Record<string, unknown>,
+  "ui/chart.tsx": m363 as unknown as Record<string, unknown>,
+  "ui/checkbox.tsx": m364 as unknown as Record<string, unknown>,
+  "ui/code-block.tsx": m365 as unknown as Record<string, unknown>,
+  "ui/collapsible.tsx": m366 as unknown as Record<string, unknown>,
+  "ui/command.tsx": m367 as unknown as Record<string, unknown>,
+  "ui/context-menu.tsx": m368 as unknown as Record<string, unknown>,
+  "ui/dialog.tsx": m369 as unknown as Record<string, unknown>,
+  "ui/dropdown-menu.tsx": m370 as unknown as Record<string, unknown>,
+  "ui/empty.tsx": m371 as unknown as Record<string, unknown>,
+  "ui/input-group.tsx": m372 as unknown as Record<string, unknown>,
+  "ui/input.tsx": m373 as unknown as Record<string, unknown>,
+  "ui/kbd.tsx": m374 as unknown as Record<string, unknown>,
+  "ui/label.tsx": m375 as unknown as Record<string, unknown>,
+  "ui/menubar.tsx": m376 as unknown as Record<string, unknown>,
+  "ui/navigation-menu.tsx": m377 as unknown as Record<string, unknown>,
+  "ui/progress.tsx": m378 as unknown as Record<string, unknown>,
+  "ui/separator.tsx": m379 as unknown as Record<string, unknown>,
+  "ui/sidebar.tsx": m380 as unknown as Record<string, unknown>,
+  "ui/skeleton.tsx": m381 as unknown as Record<string, unknown>,
+  "ui/sonner.tsx": m382 as unknown as Record<string, unknown>,
+  "ui/table.tsx": m383 as unknown as Record<string, unknown>,
+  "ui/tabs.tsx": m384 as unknown as Record<string, unknown>,
+  "ui/textarea.tsx": m385 as unknown as Record<string, unknown>,
+  "ui/toggle-group.tsx": m386 as unknown as Record<string, unknown>,
+  "ui/toggle.tsx": m387 as unknown as Record<string, unknown>,
 };

@@ -1,3 +1,9 @@
+export type ChapterWorkStatus =
+  | "not-touched"
+  | "in-progress"
+  | "needs-improvement"
+  | "completed";
+
 export interface Chapter {
   id: string;
   subjectSlug: string;
@@ -19,6 +25,8 @@ export interface Chapter {
   genreArabic?: string;
   /** Extra facts about the author — shown inside the collapsed card dropdown. */
   authorDetails?: AuthorDetail[];
+  /** Editorial/work status shown as a pill on chapter lists. */
+  workStatus?: ChapterWorkStatus;
 }
 
 export interface AuthorDetail {

@@ -7228,6 +7228,15 @@ export const CATALOG: CatalogEntry[] = [
     "renderable": true
   },
   {
+    "id": "subject/ChapterStatusPill.tsx#ChapterStatusPill",
+    "name": "ChapterStatusPill",
+    "path": "subject/ChapterStatusPill.tsx",
+    "category": "shell",
+    "props": "status: ChapterWorkStatus; className?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
     "id": "subject/SubjectCard.tsx#SubjectCard",
     "name": "SubjectCard",
     "path": "subject/SubjectCard.tsx",
