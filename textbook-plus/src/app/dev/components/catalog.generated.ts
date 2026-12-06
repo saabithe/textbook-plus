@@ -3979,6 +3979,87 @@ export const CATALOG: CatalogEntry[] = [
     "renderable": true
   },
   {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#DIPOLE",
+    "name": "DIPOLE",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#FieldLinePicture",
+    "name": "FieldLinePicture",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#FieldLinePlate",
+    "name": "FieldLinePlate",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#POINT_NEGATIVE",
+    "name": "POINT_NEGATIVE",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#POINT_POSITIVE",
+    "name": "POINT_POSITIVE",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#TWO_NEGATIVE",
+    "name": "TWO_NEGATIVE",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineDiagram.tsx#TWO_POSITIVE",
+    "name": "TWO_POSITIVE",
+    "path": "content/physics/fieldlines/FieldLineDiagram.tsx",
+    "category": "physics",
+    "props": "charges: FieldCharge[]; width?: number; height?: number; seeds?: number; seedRadius?: number; arrowEvery?: number; overlay?: ReactNode; label?: string;",
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineProperties.tsx#FieldLineProperties",
+    "name": "FieldLineProperties",
+    "path": "content/physics/fieldlines/FieldLineProperties.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
+    "id": "content/physics/fieldlines/FieldLineProperties.tsx#FieldLineRepresentations",
+    "name": "FieldLineRepresentations",
+    "path": "content/physics/fieldlines/FieldLineProperties.tsx",
+    "category": "physics",
+    "props": null,
+    "shell": false,
+    "renderable": true
+  },
+  {
     "id": "content/physics/FieldRatio.tsx#FieldRatio",
     "name": "FieldRatio",
     "path": "content/physics/FieldRatio.tsx",

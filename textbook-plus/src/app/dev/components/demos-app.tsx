@@ -174,7 +174,7 @@ export const APP_DEMOS: Record<string, ReactNode> = {
 
   "app/ChapterRow.tsx#ChapterRow": (
     <div className="max-w-xl space-y-2">
-      <ChapterRow href="/chapter/electric-charges-and-fields" number={1} title="Electric Charges and Fields" meta="14 sections" color={COLOR} />
+      <ChapterRow href="/chapter/electric-charges-and-fields" number={1} title="Electric Charges and Fields" meta="12 sections" color={COLOR} />
       <ChapterRow href="/chapter/electrostatic-potential" number={2} title="Electrostatic Potential and Capacitance" meta="12 sections" color={COLOR} />
     </div>
   ),

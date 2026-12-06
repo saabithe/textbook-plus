@@ -276,8 +276,8 @@ export default function MagnetismAndMatterChapter() {
       />
       <Callout type="note">
         <strong>Connecting back to Chapter 1.</strong> This analogy is built from the electric dipole results you met in{" "}
-        <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-10">Section 1.10 (Electric Dipole)</Link></Highlight> and{" "}
-        <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-11">Section 1.11 (Dipole in a Uniform External Field)</Link></Highlight>.
+        <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-8">Section 1.8 (Electric Dipole)</Link></Highlight> and{" "}
+        <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-9">Section 1.9 (Dipole in a Uniform External Field)</Link></Highlight>.
       </Callout>
       <KeyPoint title="Key Exam Point">
         Both dipole fields fall off as <strong>1/r³</strong> — not 1/r² like a single charge/pole. That is why
@@ -331,7 +331,7 @@ export default function MagnetismAndMatterChapter() {
         <p>Then Gauss&apos;s law of magnetism would read ∮ B·dS = µ₀q_m, where q_m is the enclosed monopole (magnetic charge) — exactly analogous to electrostatics.</p>
       </Expandable>
       <Callout type="note">
-        <strong>Connecting back to Chapter 1.</strong> The electrostatics statement was <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-13">Gauss&apos;s law (Section 1.13)</Link></Highlight>,
+        <strong>Connecting back to Chapter 1.</strong> The electrostatics statement was <Highlight color="yellow"><Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-11">Gauss&apos;s law (Section 1.11)</Link></Highlight>,
         <Formula>{String.raw`\phi = \oint \vec{E}\cdot d\vec{s} = q/\varepsilon_0`}</Formula>,
         where the flux is set by the enclosed charge. The magnetic statement sets the flux to <em>zero</em> for every closed surface —
         the single conceptual contrast that organises the whole chapter.
@@ -388,7 +388,7 @@ export default function MagnetismAndMatterChapter() {
       <p>
         Here <strong>µ_r = 1 + χ</strong> is the <Highlight color="yellow">relative magnetic permeability</Highlight> — the ratio of the
         permeability of the medium to that of free space, <strong>µ_r = µ/µ₀</strong>, and the analog of the{" "}
-        <Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-5-2">dielectric constant in electrostatics</Link>.
+        <Link className="underline underline-offset-2" href="/chapter/electric-charges-and-fields#h-1-3-2">dielectric constant in electrostatics</Link>.
         The magnetic permeability µ has the same dimensions as µ₀:
       </p>
       <FormulaBlock latex={String.raw`\mu = \mu_0 \mu_r = \mu_0 (1 + \chi)`} important />

@@ -4,56 +4,30 @@ import { Example } from "@/components/content/Example";
 import { KeyPoint } from "@/components/content/KeyPoint";
 import { Comparison } from "@/components/content/Comparison";
 import { Expandable } from "@/components/content/Expandable";
-import { FormulaBlock } from "@/components/content/Formula";
+import { Formula, FormulaBlock } from "@/components/content/Formula";
 import { ProblemSolution } from "@/components/content/ProblemSolution";
-import { Stepper } from "@/components/content/Stepper";
 import { FormulaCard } from "@/components/content/FormulaCard";
+import { TableCard } from "@/components/content/data/TableCard";
+import { FieldLineProperties, FieldLineRepresentations } from "@/components/content/physics/fieldlines/FieldLineProperties";
 
 export default function ElectricChargesChapter() {
   return (
     <>
       <h2 id="h-1-1">1.1 Introduction</h2>
-      <Callout type="important">
-        Electrostatics deals with the study of forces, fields and potentials arising from static charges.
-      </Callout>
-      <Stepper
-        steps={[
-          { label: "Rub insulating surfaces together" },
-          { label: "Electrons transfer from one surface to the other", description: "One surface loses electrons (+ve), the other gains (−ve)." },
-          { label: "Both surfaces become charged" },
-          { label: "Charges accumulate until a discharge path exists" },
-          { label: "Discharge produces spark, shock, or light" },
-        ]}
-      />
-
-      <h2 id="h-1-2">1.2 Electric Charge</h2>
-      <Comparison
-        columns={[
-          {
-            title: "Repel",
-            children: (
-              <ul>
-                <li>Glass rod + silk/wool (both rubbed)</li>
-                <li>Plastic rod + fur (both rubbed)</li>
-              </ul>
-            ),
-          },
-          {
-            title: "Attract",
-            children: (
-              <ul>
-                <li>Glass rod + wool/silk (unrubbed)</li>
-                <li>Plastic rod + glass rod</li>
-              </ul>
-            ),
-          },
+      <h3 id="h-1-1-1">1.1.1 Electric Charge</h3>
+      <TableCard
+        headers={["Pair rubbed", "Electrons move", "Charges produced"]}
+        rows={[
+          { cells: ["Glass rod + silk", "Glass → silk", "Glass positive, silk negative"] },
+          { cells: ["Glass rod + wool", "Glass → wool", "Glass positive, wool negative"] },
+          { cells: ["Plastic rod + fur", "Fur → plastic", "Plastic negative, fur positive"] },
         ]}
       />
       <Callout type="important">
         There are only two kinds of electric charge. Like charges repel and unlike charges attract each other. The property which differentiates the two kinds is called the polarity of charge.
       </Callout>
 
-      <h2 id="h-1-3">1.3 Conductors and Insulators</h2>
+      <h3 id="h-1-1-2">1.1.2 Conductors and Insulators</h3>
       <Comparison
         columns={[
           {
@@ -84,10 +58,10 @@ export default function ElectricChargesChapter() {
         <strong>🔄 Semiconductors:</strong> Third category → properties intermediate between conductors and insulators. Conductivity can be controlled (basis of modern electronics).
       </Callout>
 
-      <h2 id="h-1-4">1.4 Basic Properties of Electric Charges</h2>
+      <h2 id="h-1-2">1.2 Basic Properties of Electric Charges</h2>
       <p>Electric charge has three fundamental properties that govern all electrostatic behaviour.</p>
 
-      <Expandable id="h-1-4-1" title="1.4.1 Additivity of Charges">
+      <Expandable id="h-1-2-1" title="1.2.1 Additivity of Charges">
         <p>Total charge of a system is the algebraic sum of individual charges.</p>
         <ul>
           <li>Charges are scalars — they add like real numbers, not vectors.</li>
@@ -100,18 +74,15 @@ export default function ElectricChargesChapter() {
         </Example>
       </Expandable>
 
-      <Expandable id="h-1-4-2" title="1.4.2 Conservation of Charge">
+      <Expandable id="h-1-2-2" title="1.2.2 Conservation of Charge">
         <p>Net charge of an isolated system remains constant, regardless of internal redistribution.</p>
         <ul>
           <li>Charging by rubbing transfers electrons — no charge is created or destroyed.</li>
           <li>Conservation of charge has been established experimentally.</li>
         </ul>
-        <Callout type="important">
-          Conservation of charge: A neutron turns into a proton and an electron. Total charge is zero before and after — equal and opposite charges created simultaneously.
-        </Callout>
       </Expandable>
 
-      <Expandable id="h-1-4-3" title="1.4.3 Quantisation of Charge">
+      <Expandable id="h-1-2-3" title="1.2.3 Quantisation of Charge">
         <p>All observable charges are integral multiples of a fundamental unit charge e.</p>
         <FormulaBlock latex={String.raw`q = ne \quad \text{where } n \in \mathbb{Z}`} important />
         <FormulaBlock latex={String.raw`e = 1.602 \times 10^{-19} \text{ C}`} important />
@@ -155,14 +126,14 @@ export default function ElectricChargesChapter() {
         ]}
       />
 
-      <h2 id="h-1-5">1.5 Coulomb&apos;s Law</h2>
+      <h2 id="h-1-3">1.3 Coulomb&apos;s Law</h2>
       <Callout type="important">
         Coulomb&apos;s Law: The electrostatic force between two point charges is directly proportional
         to the product of the magnitudes of the two charges and inversely proportional to the
         square of the distance between them. The force acts along the line joining the two charges.
       </Callout>
 
-      <h3 id="h-1-5-1">1.5.1 Scalar Form</h3>
+      <h3 id="h-1-3-1">1.3.1 Scalar Form</h3>
       <p>
         If two point charges q₁ and q₂ are separated by a distance r in vacuum, the magnitude of
         the force between them is:
@@ -174,20 +145,33 @@ export default function ElectricChargesChapter() {
       </FormulaCard>
       <ul>
         <li>Valid for both like charges (repulsion) and unlike charges (attraction).</li>
-        <li>Valid down to subatomic level (r ~ 10⁻¹⁰ m).</li>
       </ul>
 
       <Expandable title="Vector form of Coulomb&apos;s Law">
-        <p>Let the position vectors of charges q₁ and q₂ be r⃗₁ and r⃗₂. The vector from 1 to 2 is r⃗₂₁ = r⃗₂ − r⃗₁. The unit vector is r̂₂₁ = r⃗₂₁/r₂₁.</p>
+        <p>
+          Let the position vectors of charges <Formula>{String.raw`q_1`}</Formula> and{" "}
+          <Formula>{String.raw`q_2`}</Formula> be <Formula>{String.raw`\vec{r}_1`}</Formula> and{" "}
+          <Formula>{String.raw`\vec{r}_2`}</Formula>. The vector from 1 to 2 is{" "}
+          <Formula>{String.raw`\vec{r}_{21}=\vec{r}_2-\vec{r}_1`}</Formula>. The unit vector is{" "}
+          <Formula>{String.raw`\hat{r}_{21}=\vec{r}_{21}/r_{21}`}</Formula>.
+        </p>
         <FormulaBlock latex={String.raw`\vec{F}_{21} = \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_2}{r_{21}^2} \hat{r}_{21}`} />
         <ul>
-          <li>If q₁ and q₂ have same sign: F⃗₂₁ is along r̂₂₁ (repulsion).</li>
-          <li>If q₁ and q₂ have opposite signs: F⃗₂₁ is along −r̂₂₁ (attraction).</li>
-          <li>By Newton&apos;s third law: F⃗₁₂ = −F⃗₂₁.</li>
+          <li>
+            Same sign: <Formula>{String.raw`\vec{F}_{21}`}</Formula> is along{" "}
+            <Formula>{String.raw`\hat{r}_{21}`}</Formula> — repulsion.
+          </li>
+          <li>
+            Opposite signs: <Formula>{String.raw`\vec{F}_{21}`}</Formula> is along{" "}
+            <Formula>{String.raw`-\hat{r}_{21}`}</Formula> — attraction.
+          </li>
+          <li>
+            By Newton&apos;s third law: <Formula>{String.raw`\vec{F}_{12}=-\vec{F}_{21}`}</Formula>.
+          </li>
         </ul>
       </Expandable>
 
-      <h3 id="h-1-5-2">1.5.2 Force in a Medium</h3>
+      <h3 id="h-1-3-2">1.3.2 Force in a Medium</h3>
       <p>
         When charges are placed in a medium instead of vacuum, the force between them decreases.
         The reduction depends on the relative permittivity (dielectric constant) K of the medium.
@@ -229,7 +213,15 @@ export default function ElectricChargesChapter() {
         <p>The force in a medium is the vacuum force divided by the relative permittivity.</p>
       </Expandable>
 
-      <h2 id="h-1-6">1.6 Forces between Multiple Charges</h2>
+      <Callout type="note" title="Definition of One Coulomb">
+        <p>
+          One coulomb is the charge that, when placed at a distance of 1 m from another charge of
+          the same magnitude in vacuum, experiences an electrical force of repulsion of magnitude{" "}
+          <Formula>{String.raw`9\times10^{9}\ \text{N}`}</Formula>.
+        </p>
+      </Callout>
+
+      <h2 id="h-1-4">1.4 Forces between Multiple Charges</h2>
       <Callout type="important">
         Principle of Superposition: The force on any charge due to a number of other charges is
         the vector sum of all the forces on that charge due to the other charges, taken one at a
@@ -237,7 +229,7 @@ export default function ElectricChargesChapter() {
       </Callout>
       <FormulaBlock latex={String.raw`\vec{F}_1 = \sum_{i=2}^{n} \frac{1}{4\pi\varepsilon_0} \frac{q_1 q_i}{r_{1i}^2} \hat{r}_{1i}`} important />
 
-      <ProblemSolution problemNumber="1.6.1">
+      <ProblemSolution problemNumber="1.4.1">
         <ProblemSolution.Problem>
           <p>
             Three equal charges +q are placed at the vertices of an equilateral triangle of side a.
@@ -269,53 +261,43 @@ export default function ElectricChargesChapter() {
         </ProblemSolution.Solution>
       </ProblemSolution>
 
-      <h2 id="h-1-7">1.7 Electric Field</h2>
+      <h2 id="h-1-5">1.5 Electric Field</h2>
       <p>
-        Consider a point charge Q in vacuum. The charge Q produces an electric field everywhere in
-        the surrounding. When another charge q is brought at point P, the field acts on it and
-        produces a force.
+        <strong>Electric field</strong> is the space around an electric charge in which its
+        influence is felt.
       </p>
-      <FormulaBlock latex={String.raw`\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0} \frac{Q}{r^2} \hat{r}`} important />
-      <p>The force on a charge q in an electric field:</p>
-      <FormulaBlock latex={String.raw`\vec{F}(\vec{r}) = q\vec{E}(\vec{r})`} important />
+      <p>
+        <strong>Electric field intensity</strong> at a point is the force experienced per unit test
+        charge placed near the source charge.
+      </p>
+      <FormulaBlock latex={String.raw`\vec{E} = \frac{\vec{F}}{q_0}`} important />
+      <p>For a source charge Q, the field intensity at a distance r is</p>
+      <FormulaBlock latex={String.raw`E = \frac{1}{4\pi\varepsilon_0} \frac{Q}{r^2}`} important />
       <KeyPoint>
-        The electric field due to a charge Q is independent of the test charge q. It is a
+        The electric field due to a charge Q is independent of the test charge q₀. It is a
         characteristic of the system of charges. For positive charge, field is radially outwards;
         for negative, radially inwards.
       </KeyPoint>
 
-      <h3 id="h-1-7-1">1.7.1 Electric Field due to a System of Charges</h3>
+      <h3 id="h-1-5-1">1.5.1 Electric Field due to a System of Charges</h3>
       <FormulaBlock latex={String.raw`\vec{E}(\vec{r}) = \sum_{i=1}^{n} \frac{1}{4\pi\varepsilon_0} \frac{q_i}{r_{iP}^2} \hat{r}_{iP}`} />
 
-      <h3 id="h-1-7-2">1.7.2 Physical Significance of Electric Field</h3>
+      <h2 id="h-1-6">1.6 Electric Field Lines</h2>
       <p>
-        The true significance of the electric field emerges beyond electrostatics. The greatest
-        speed with which a signal can go from one point to another is c, the speed of light. The
-        effect of any motion of q₁ on q₂ cannot arise instantaneously.
+        Electric field lines are imaginary lines used to represent the electric field — hence the
+        name.
       </p>
       <p>
-        The accelerated motion of charge q₁ produces electromagnetic waves, which propagate with
-        speed c, reach q₂ and cause a force. The notion of field elegantly accounts for the time
-        delay. The concept was first introduced by Faraday.
+        <strong>Discovered by</strong> Michael Faraday.
       </p>
 
-      <h2 id="h-1-8">1.8 Electric Field Lines</h2>
-      <p>
-        An electric field line is a curve drawn so that the tangent at each point is in the
-        direction of the net field at that point. The magnitude of the field is represented by the
-        density of field lines — strong near the charge, weak far from it.
-      </p>
-      <Callout type="important">
-        Properties of electric field lines: (i) Start from positive charges and end at negative
-        charges. (ii) Continuous curves without breaks in charge-free regions. (iii) Two field
-        lines can never cross. (iv) Electrostatic field lines do not form closed loops.
-      </Callout>
-      <p>
-        The picture of field lines was invented by Faraday. Faraday called them lines of force. The
-        more appropriate term is field lines.
-      </p>
+      <h3 id="h-1-6-1">1.6.1 Properties of Electric Field Lines</h3>
+      <FieldLineProperties />
 
-      <h2 id="h-1-9">1.9 Electric Flux</h2>
+      <h3 id="h-1-6-2">1.6.2 Field Line Representations</h3>
+      <FieldLineRepresentations />
+
+      <h2 id="h-1-7">1.7 Electric Flux</h2>
       <p>
         Consider flow of a liquid with velocity v⃗ through a small flat surface dS normal to the
         flow. The rate of flow v dS represents the flux. For electric field, we define an analogous
@@ -333,7 +315,7 @@ export default function ElectricChargesChapter() {
         field lines are parallel to the area and do not cross it.
       </p>
 
-      <h2 id="h-1-10">1.10 Electric Dipole</h2>
+      <h2 id="h-1-8">1.8 Electric Dipole</h2>
       <Callout type="note">
         <strong>See also — Magnetism (Ch. 5):</strong> The magnetic dipole obeying the same 1/r³ field law and torque/energy
         behaviour is introduced in{" "}
@@ -345,7 +327,7 @@ export default function ElectricChargesChapter() {
         distance 2a. The direction from −q to q is the dipole direction. The total charge is zero,
         but the fields do not exactly cancel.
       </p>
-      <h3 id="h-1-10-1">1.10.1 The Field of an Electric Dipole</h3>
+      <h3 id="h-1-8-1">1.8.1 The Field of an Electric Dipole</h3>
       <Expandable title="Dipole field derivation (axial and equatorial)">
         <p>For points on the axis (r ≫ a):</p>
         <FormulaBlock latex={String.raw`\vec{E} = \frac{1}{4\pi\varepsilon_0} \frac{2\vec{p}}{r^3}`} />
@@ -358,7 +340,7 @@ export default function ElectricChargesChapter() {
         The dipole moment vector p⃗ has magnitude q × 2a and direction from −q to q. The field
         depends on the product qa, not q and a separately.
       </p>
-      <h3 id="h-1-10-2">1.10.2 Physical Significance of Dipoles</h3>
+      <h3 id="h-1-8-2">1.8.2 Physical Significance of Dipoles</h3>
       <p>
         In most molecules, centres of positive and negative charges coincide (dipole moment = 0).
         CO₂ and CH₄ are of this type. They develop a dipole moment when an electric field is
@@ -370,7 +352,7 @@ export default function ElectricChargesChapter() {
         common example.
       </Callout>
 
-      <h2 id="h-1-11">1.11 Dipole in a Uniform External Field</h2>
+      <h2 id="h-1-9">1.9 Dipole in a Uniform External Field</h2>
       <p>
         Consider a permanent dipole p⃗ in uniform external field E⃗. Forces qE⃗ and −qE⃗ act at
         different points, resulting in a torque. Net force is zero since E⃗ is uniform.
@@ -386,7 +368,7 @@ export default function ElectricChargesChapter() {
         dipole experience a net force.
       </p>
 
-      <h2 id="h-1-12">1.12 Continuous Charge Distribution</h2>
+      <h2 id="h-1-10">1.10 Continuous Charge Distribution</h2>
       <p>
         For many purposes, it is impractical to work with discrete charges. We define charge
         densities for continuous distributions:
@@ -397,7 +379,7 @@ export default function ElectricChargesChapter() {
       <p>The field due to a continuous charge distribution:</p>
       <FormulaBlock latex={String.raw`\vec{E} \cong \sum \frac{1}{4\pi\varepsilon_0} \frac{\rho \Delta V}{r'^2} \hat{r}'`} />
 
-      <h2 id="h-1-13">1.13 Gauss&apos;s Law</h2>
+      <h2 id="h-1-11">1.11 Gauss&apos;s Law</h2>
       <Callout type="note">
         <strong>See also — Magnetism (Ch. 5):</strong> Gauss&apos;s law for magnetism sets the magnetic flux through any closed
         surface to <strong>zero</strong> (no monopoles). See{" "}
@@ -428,15 +410,15 @@ export default function ElectricChargesChapter() {
         charge inside S.
       </KeyPoint>
 
-      <h2 id="h-1-14">1.14 Applications of Gauss&apos;s Law</h2>
-      <h3 id="h-1-14-1">1.14.1 Infinitely Long Straight Uniformly Charged Wire</h3>
+      <h2 id="h-1-12">1.12 Applications of Gauss&apos;s Law</h2>
+      <h3 id="h-1-12-1">1.12.1 Infinitely Long Straight Uniformly Charged Wire</h3>
       <p>
         Consider an infinitely long thin wire with uniform linear charge density λ. The electric
         field is everywhere radial and depends only on the distance r:
       </p>
       <FormulaBlock latex={String.raw`E = \frac{\lambda}{2\pi\varepsilon_0 r}`} important />
 
-      <h3 id="h-1-14-2">1.14.2 Uniformly Charged Infinite Plane Sheet</h3>
+      <h3 id="h-1-12-2">1.12.2 Uniformly Charged Infinite Plane Sheet</h3>
       <p>
         Let σ be the uniform surface charge density. By symmetry, the field is uniform and parallel
         to the normal:
@@ -447,7 +429,7 @@ export default function ElectricChargesChapter() {
         is independent of distance from the sheet.
       </p>
 
-      <h3 id="h-1-14-3">1.14.3 Uniformly Charged Thin Spherical Shell</h3>
+      <h3 id="h-1-12-3">1.12.3 Uniformly Charged Thin Spherical Shell</h3>
       <Expandable title="Spherical shell field — outside and inside derivation">
         <p>Let σ be uniform surface charge density of shell radius R.</p>
         <p><strong>Outside (r &gt; R):</strong></p>
