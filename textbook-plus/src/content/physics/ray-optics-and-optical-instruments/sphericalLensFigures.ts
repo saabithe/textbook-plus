@@ -184,7 +184,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
         "Two small panels: a ray refracts at a convex spherical air-to-glass surface at its pole, and parallel rays through a convex lens converge at the far focal point.",
       caption: "Spherical surface / Convex lens",
       frame: { width: 170, height: 72 },
-      labelSize: 2.7,
+      labelSize: 3.2,
       elements: [
         line(vec(4, AXIS_Y), vec(80, AXIS_Y), AXIS),
         body(arcPoints(surfaceCenter, surfaceRadius, 90, 270, 5)),
@@ -229,88 +229,57 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
 
   /* ── 2. Spherical-surface derivation geometry ───────────────────────── */
   (() => {
-    const AXIS_Y = 52;
+    const AXIS_Y = 50;
     const n1 = 1;
     const n2 = 1.5;
     const R = 20;
-    const C = vec(130, AXIS_Y);
-    const P = vec(110, AXIS_Y);
-    const O = vec(10, AXIS_Y);
-    const I = vec(210, AXIS_Y);
-    const M = polar(C, 175, R);
+    const P = vec(96, AXIS_Y);
+    const C = vec(P.x + R, AXIS_Y);
+    const O = vec(18, AXIS_Y);
+    // Only the ray path is drawn: the angles the derivation names live in the
+    // text, so the picture is free to exaggerate them and stay legible.
+    const M = polar(C, 150, R);
+    const downstream = sub(C, M);
     const incoming = sub(M, O);
-    const outgoing = refract(incoming, sub(M, C), n1, n2);
-    const crossing = intersectLines(M, outgoing.dir!, I, vec(0, 1))!;
-    const crossingEnd = extendBeyond(M, crossing, 10);
+    const solved = refract(incoming, downstream, n1, n2);
+    const I = intersectLines(M, solved.dir!, vec(0, AXIS_Y), vec(1, 0))!;
     const N = vec(M.x, AXIS_Y);
-    const alpha = angleBetween(incoming, HORIZONTAL);
-    const beta = angleBetween(sub(M, C), dir(180));
-    const theta = angleBetween(outgoing.dir!, HORIZONTAL);
-    const toO = ((angleOf(M, O) + 360) % 360);
-    const sphericalLHS = n2 / (I.x - P.x) - n1 / (O.x - P.x);
-    const sphericalRHS = (n2 - n1) / R;
+    const iDrawn = angleBetween(incoming, downstream);
+    const rDrawn = angleBetween(sub(I, M), downstream);
 
     return {
       id: "sl-spherical-surface-geometry",
-      title: "Refraction at a spherical surface — labelled derivation",
+      title: "Refraction at a spherical surface — ray path",
       alt:
-        "A ray from an axial object crosses a convex spherical surface at M and bends towards the normal to meet the axis at I. The incident angle, refracted angle, surface angles and perpendicular from M to the axis are all marked.",
+        "A ray from an axial object O in air strikes a convex glass surface at M, bends towards the normal through the centre C and meets the axis at I inside the glass. P marks the pole and the perpendicular from M to the axis is drawn.",
       caption:
-        "At a spherical surface n₂/v − n₁/u = (n₂ − n₁)/R; Snell's law at M fixes the refracted ray, which crosses the axis close to I.",
-      frame: { width: 230, height: 110 },
-      labelSize: 2.8,
+        "The ray from O bends at M and crosses the axis at I. Angles are drawn exaggerated so the bend is visible; the derivation below takes them small.",
+      frame: { width: 200, height: 84 },
+      labelSize: 4,
       elements: [
-        line(vec(6, AXIS_Y), vec(222, AXIS_Y), AXIS),
-        body(arcPoints(C, R, 90, 270, 4)),
-        line(polar(C, 175, R + 12), polar(C, 355, R + 12), s("warn", 0.5, "dash")),
-        label(vec(166, 46), "normal", { size: 2.5, anchor: "end", color: "muted" }),
+        line(vec(4, AXIS_Y), vec(196, AXIS_Y), AXIS),
+        rayPoly(arcPoints(C, R, 90, 270), s("ink", 0.9)),
+        line(C, along(M, dir(150), 11), s("warn", 0.5, "dash")),
         arrow(O, M, INCIDENT),
-        arrow(M, crossing, EMERGENT),
-        arrow(crossing, crossingEnd, EMERGENT),
+        arrow(M, I, EMERGENT),
         line(M, N, GUIDE),
-        rightAngle(N, 90, 180, 3),
+        rightAngle(N, 90, 0, 2.6),
         point(O, 1.1),
         point(P, 1.1),
         point(C, 1.1),
         point(I, 1.1, "ok"),
         point(M, 1.1, "ray"),
-        ...angleMark(O, 0, angleOf(O, M), { r: 13, labelR: 16, label: "α" }),
-        ...angleMark(C, angleOf(C, M), angleOf(C, P), { r: 12, labelR: 15.5, label: "β" }),
-        ...angleMark(M, angleOf(C, M), toO, { r: 9, labelR: 13, label: "i", color: "hot" }),
-        ...angleMark(M, angleOf(M, C), angleOf(M, crossing), {
-          r: 9,
-          labelR: 12,
-          label: "r",
-          color: "ok",
-        }),
-        ...angleMark(M, angleOf(M, crossing), 0, { r: 16, labelR: 20, label: "θ" }),
-        label(vec(O.x + 2, AXIS_Y + 5), "O", { size: 2.9, anchor: "start", math: true }),
-        label(vec(P.x - 4, AXIS_Y - 7), "P", { size: 2.9, anchor: "end", math: true }),
-        label(vec(N.x + 3, AXIS_Y - 7), "N", { size: 2.9, anchor: "start", math: true }),
-        label(vec(C.x, AXIS_Y - 7), "C", { size: 2.9, anchor: "middle", math: true }),
-        label(vec(I.x + 2, AXIS_Y + 5), "I", { size: 2.9, anchor: "start", math: true, color: "ok" }),
-        label(vec(M.x - 5, M.y + 6), "M", { size: 2.9, anchor: "end", math: true }),
-        label(vec(10, 100), "air  n₁ = 1", { size: 2.7, anchor: "start", color: "muted" }),
-        label(vec(222, 100), "glass  n₂ = 1.5", { size: 2.7, anchor: "end", color: "muted" }),
+        label(vec(O.x, 42.5), "O", { size: 4, anchor: "middle", math: true }),
+        label(vec(P.x - 3.5, 45.5), "P", { size: 4, anchor: "end", math: true }),
+        label(vec(C.x, 42.5), "C", { size: 4, anchor: "middle", math: true }),
+        label(vec(I.x, 42.5), "I", { size: 4, anchor: "middle", math: true, color: "ok" }),
+        label(vec(M.x + 1.8, M.y + 8), "M", { size: 4, anchor: "middle", math: true }),
+        label(vec(6, 77), "air  n₁ = 1", { size: 3.4, anchor: "start", color: "muted" }),
+        label(vec(194, 77), "glass  n₂ = 1.5", { size: 3.4, anchor: "end", color: "muted" }),
       ],
       checks: [
-        { kind: "snell", i: outgoing.angleOfIncidence, r: outgoing.angleOfRefraction, n1, n2 },
-        {
-          kind: "value",
-          label: "spherical formula n₂/v − n₁/u",
-          actual: sphericalLHS,
-          expected: sphericalRHS,
-          tol: 1e-9,
-        },
-        {
-          kind: "value",
-          label: "refracted ray crosses axis near I",
-          actual: dist(crossing, I),
-          expected: 0,
-          tol: 1,
-        },
-        { kind: "value", label: "i = α + β", actual: Math.abs(outgoing.angleOfIncidence - (alpha + beta)), expected: 0, tol: 0.02 },
-        { kind: "value", label: "β = r + θ", actual: Math.abs(beta - (outgoing.angleOfRefraction + theta)), expected: 0, tol: 0.02 },
+        { kind: "snell", i: iDrawn, r: rDrawn, n1, n2 },
+        { kind: "value", label: "M lies on the sphere about C", actual: dist(C, M), expected: R, tol: 1e-9 },
       ],
     };
   })(),
@@ -350,7 +319,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "The first surface predicts I′; the second surface refines it into the final image I. The dashed continuations meet at I′ while the solid rays meet at I.",
       frame: { width: 230, height: 110 },
-      labelSize: 2.6,
+      labelSize: 3.1,
       elements: [
         line(vec(4, AXIS_Y), vec(222, AXIS_Y), AXIS),
         body(lensOutline(center, 14, 2)),
@@ -377,10 +346,10 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
         label(vec(B.x - 3, B.y + 4), "B", { size: 2.4, anchor: "end", math: true }),
         label(vec(C.x - 2, C.y - 3), "C", { size: 2.4, anchor: "end", math: true }),
         label(vec(D.x + 3, D.y + 4), "D", { size: 2.4, anchor: "start", math: true }),
-        label(vec(center.x - 10, AXIS_Y - 5), "F", { size: 2.6, anchor: "middle", math: true }),
+        label(vec(center.x - 10, AXIS_Y - 3.5), "F", { size: 2.6, anchor: "middle", math: true }),
         label(vec(center.x + 10, AXIS_Y - 5), "F′", { size: 2.6, anchor: "middle", math: true }),
         label(vec(84, 59), "R₁ = +10", { size: 2.5, anchor: "middle", color: "ok" }),
-        label(vec(56, 41), "R₂ = −10", { size: 2.5, anchor: "middle", color: "hot" }),
+        label(vec(54, 39.5), "R₂ = −10", { size: 2.5, anchor: "middle", color: "hot" }),
         label(vec(intermediate.x + 3, intermediate.y - 5), "I′", { size: 2.8, anchor: "start", math: true, color: "warn" }),
         label(vec(thin.image.x + 3, thin.image.y + 3), "I", { size: 2.8, anchor: "start", math: true, color: "ok" }),
       ],
@@ -429,7 +398,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "Converging (convex) rays meet at F′; diverging (concave) rays only appear to start at F, shown by the dashed back-extensions.",
       frame: { width: 210, height: 100 },
-      labelSize: 2.7,
+      labelSize: 3.1,
       elements: [
         line(vec(4, AXIS_Y), vec(84, AXIS_Y), AXIS),
         line(vec(104, AXIS_Y), vec(204, AXIS_Y), AXIS),
@@ -505,7 +474,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "A radius is positive when its centre lies to the right of the surface. Convex: R₁ > 0, R₂ < 0, f > 0. Concave: R₁ < 0, R₂ > 0, f < 0.",
       frame: { width: 220, height: 100 },
-      labelSize: 2.5,
+      labelSize: 3.0,
       elements: [
         line(vec(4, AXIS_Y), vec(216, AXIS_Y), AXIS),
         line(vec(110, 6), vec(110, 94), GUIDE),
@@ -593,7 +562,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "1 parallel → F′; 2 through O undeviated; 3 through F → parallel. The three rays meet at the same image point predicted by the lens equation.",
       frame: { width: 190, height: 110 },
-      labelSize: 2.7,
+      labelSize: 3.1,
       elements: [
         line(vec(6, AXIS_Y), vec(184, AXIS_Y), AXIS),
         body(lensOutline(center, 18, 4)),
@@ -682,7 +651,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "The emergent parallel ray extends back through F; the central ray is undeviated. Their back-extensions meet at the virtual image given by the thin-lens equation.",
       frame: { width: 190, height: 105 },
-      labelSize: 2.6,
+      labelSize: 3.0,
       elements: [
         line(vec(6, AXIS_Y), vec(184, AXIS_Y), AXIS),
         body(lensOutline(center, 18, -4)),
@@ -769,7 +738,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       caption:
         "u = 2f ⟹ v = 2f and m = −1: the image at C′ is real, inverted and the same size as the object at C.",
       frame: { width: 190, height: 105 },
-      labelSize: 2.7,
+      labelSize: 3.1,
       elements: [
         line(vec(6, AXIS_Y), vec(184, AXIS_Y), AXIS),
         body(lensOutline(center, 18, 4)),
@@ -787,9 +756,9 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
         label(vec(objectBase.x, AXIS_Y - 6), "C", { size: 2.7, anchor: "middle", math: true }),
         label(vec(center.x + 2, AXIS_Y + 4), "O", { size: 2.7, anchor: "start", math: true }),
         label(vec(Fprime.x, AXIS_Y - 6), "F′", { size: 2.7, anchor: "middle", math: true }),
-        label(vec(center.x + 2 * f, AXIS_Y - 6), "C′", { size: 2.7, anchor: "middle", math: true }),
+        label(vec(center.x + 2 * f, AXIS_Y - 8.5), "C′", { size: 2.7, anchor: "middle", math: true }),
         label(vec(objectTip.x - 4, objectTip.y + 5), "object", { size: 2.5, anchor: "end", color: "hot" }),
-        label(vec(rayIntersection.x + 3, rayIntersection.y + 4), "image", { size: 2.5, anchor: "start", color: "ok" }),
+        label(vec(rayIntersection.x + 4.5, rayIntersection.y + 1.5), "image", { size: 2.5, anchor: "start", color: "ok" }),
         label(add(lerpVec(objectTip, parallelLensPoint, 0.55), vec(0, 4)), "1", { size: 2.7, anchor: "middle", color: "hot" }),
         label(add(lerpVec(objectTip, center, 0.45), vec(0, -4)), "2", { size: 2.7, anchor: "middle" }),
       ],
@@ -843,7 +812,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
         "Two compact panels place equal parallel rays through a convex and a concave lens. The convex rays converge at F prime; the concave rays spread apart and extend back to F.",
       caption: "High positive power converges rays; negative power makes them diverge as if from F.",
       frame: { width: 170, height: 66 },
-      labelSize: 2.4,
+      labelSize: 2.9,
       elements: [
         line(vec(4, AXIS_Y), vec(80, AXIS_Y), AXIS),
         line(vec(90, AXIS_Y), vec(166, AXIS_Y), AXIS),
@@ -895,7 +864,7 @@ export const SPHERICAL_LENS_FIGURES: readonly FigureSpec[] = [
       alt: "A tiny convex-lens panel with two parallel rays bending towards one focal point F prime on the far side.",
       caption: "Positive power: two parallel rays converge at F′.",
       frame: { width: 72, height: 52 },
-      labelSize: 2.4,
+      labelSize: 3.0,
       elements: [
         line(vec(2, AXIS_Y), vec(70, AXIS_Y), AXIS),
         body(lensOutline(center, 10, 2.5)),

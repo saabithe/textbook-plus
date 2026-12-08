@@ -54,7 +54,7 @@ export function InstrumentOverview({
                 {card.title}
               </h3>
               <div className="mb-4 mt-3 flex min-h-[8rem] items-center justify-center rounded-xl border border-border/40 bg-muted/20 px-2 py-3">
-                <div className="w-full max-w-[15rem] min-w-0">{card.figure}</div>
+                <div className="w-full max-w-[19rem] min-w-0">{card.figure}</div>
               </div>
               <div className="mt-auto border-t border-border/40 pt-3">
                 <div className="t-micro">Purpose</div>
@@ -147,7 +147,7 @@ export function StagePair({
             <h3 className="text-sm font-extrabold leading-snug tracking-tight text-foreground">{stage.title}</h3>
           </div>
           <div className="flex flex-1 items-center justify-center px-3 py-4">
-            <div className="w-full max-w-[18rem] min-w-0">{stage.figure}</div>
+            <div className="w-full max-w-[20rem] min-w-0">{stage.figure}</div>
           </div>
           {stage.children && (
             <div className="border-t border-border/40 px-4 py-3 text-[0.82rem] leading-relaxed text-foreground/75 [&>div]:my-0">

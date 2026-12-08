@@ -176,7 +176,7 @@ export const opticalOverviewRefractingTelescope: FigureSpec = {
     "A compact card showing a long tube with a large convex objective at the left end and a much smaller convex eyepiece at the right end, with an eye beyond it. No rays are drawn.",
   caption:
     "Refracting telescope: a large objective collects light from a distant object; a small eyepiece sits at the other end of a long tube.",
-  frame: { width: 120, height: 52 },
+  frame: { width: 120, height: 56 },
   labelSize: 2.6,
   elements: [
     line(vec(6, 28), vec(114, 28), AXIS),

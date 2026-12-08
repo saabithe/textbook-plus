@@ -53,7 +53,6 @@ import {
   GraphConditions,
   PrismHero,
   PrismRevisionGrid,
-  SpectrumSequence,
 } from "@/components/content/physics/PrismPanels";
 import {
   ApproximationBlock,
@@ -63,6 +62,7 @@ import {
   SphericalLensHero,
   SignCard,
 } from "@/components/content/physics/SphericalLensPanels";
+import { MirrorImageCaseList, MirrorRuleGrid } from "@/components/content/physics/MirrorPanels";
 import {
   AdvantagePanel,
   CautionNote,
@@ -74,20 +74,26 @@ import {
   WorkedFlow,
 } from "@/components/content/physics/OpticalInstrumentsPanels";
 import {
+  concaveImageAtC,
+  concaveImageAtF,
+  concaveImageBeyondC,
+  concaveImageBetweenCF,
+  concaveImageBetweenFP,
+  concaveImageInfinity,
   concaveLensRays,
-  concaveMirrorTerms,
-  concaveRealImage,
+  concaveMirrorType,
+  convexImageAny,
   convexLensRays,
-  convexMirrorTerms,
+  convexMirrorType,
   equilateralPrism,
   mirrorEquationGeometry,
+  planeMirrorType,
   planeReflection,
   prismDerivationGeometry,
   prismDeviationGraph,
   prismDispersion,
   prismHeader,
   prismRayPath,
-  rayAndBeam,
   refractionApparentConcept,
   refractionApparentDepth,
   refractionDenserToRarer,
@@ -98,11 +104,16 @@ import {
   refractionSlabFourAngles,
   refractionSnellDiagram,
   ruleCentre,
+  ruleCentreConvex,
   ruleFocus,
+  ruleFocusConvex,
   ruleParallel,
+  ruleParallelConvex,
   rulePole,
+  rulePoleConvex,
   signConventionConcave,
   signConventionConvex,
+  sphericalMirrorTerms,
   tirCaseAbove,
   tirCaseBelow,
   tirCaseCritical,
@@ -201,85 +212,34 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
     <>
       <h2 id="h-9-1">9.1 Introduction</h2>
 
-      <h3 id="h-9-1-light">Light, and the sense of vision</h3>
-      <p>
-        Nature has endowed the human eye — the retina — with the sensitivity to detect electromagnetic waves within a
-        small range of the electromagnetic spectrum.
-      </p>
       <Callout type="note" title="Light — definition">
         <p>
           <strong>Light</strong> is electromagnetic radiation with a wavelength of about{" "}
           <Highlight>400 nm to 750 nm</Highlight> — the band the retina can detect.
         </p>
       </Callout>
-      <p>It is mainly through light and the sense of vision that we know and interpret the world around us.</p>
 
-      <h3 id="h-9-1-facts">Two facts common experience gives</h3>
-      <p>Two things about light can be stated from common experience alone.</p>
+      <h3 id="h-9-1-facts">Common facts about light</h3>
       <ul className="my-6 list-none space-y-2 pl-0">
         <li>
-          <strong>It travels with enormous speed.</strong> That speed is finite and measurable, but it took people
-          some time to realise it.
+          <strong>High speed.</strong> Light travels at a finite, measurable speed.
         </li>
         <li>
-          <strong>It travels in a straight line.</strong>
+          <strong>Rectilinear propagation.</strong> Light travels in straight lines.
         </li>
       </ul>
 
-      <h3 id="h-9-1-speed">The speed of light</h3>
-      <p>Its presently accepted value in vacuum is</p>
+      <h3 id="h-9-1-speed">Speed of light in vacuum</h3>
       <FormulaBlock
         important
         label="Speed of light in vacuum"
-        latex={String.raw`c = 2.99792458 \times 10^{8}\ \text{m s}^{-1}`}
+        latex={String.raw`c = 3 \times 10^{8}\ \text{m s}^{-1}`}
       />
-      <p>
-        For many purposes it suffices to take{" "}
-        <Formula>{String.raw`c \approx 3 \times 10^{8}\ \text{m s}^{-1}`}</Formula>.
-      </p>
-      <KeyPoint title="Highest speed attainable in nature">
-        <p>Light in vacuum has no faster traveller to compete with: this is the highest speed attainable in nature.</p>
+      <p>Exact value:</p>
+      <FormulaBlock latex={String.raw`c = 2.99792458 \times 10^{8}\ \text{m s}^{-1}`} />
+      <KeyPoint title="Key fact">
+        <p>Light is the highest speed attainable in nature.</p>
       </KeyPoint>
-
-      <h3 id="h-9-1-ray">Why the straight line is still the right picture</h3>
-      <p>
-        Chapter 8 called light an electromagnetic wave. On its own, that description seems to contradict a
-        straight-line path.
-      </p>
-      <p>
-        The resolution is one of scale. The wavelength of light is very small compared with the ordinary objects we
-        meet — generally a few centimetres or larger.
-      </p>
-      <p>
-        At that scale a light wave can be treated as travelling from one point to another along the straight line
-        joining them.
-      </p>
-      <PhysicsFigure spec={rayAndBeam} />
-      <div className="my-6 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm font-semibold tracking-tight text-foreground">Ray</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground/75">
-            The straight-line path the wave is treated as taking.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm font-semibold tracking-tight text-foreground">Beam</p>
-          <p className="mt-1 text-sm leading-relaxed text-foreground/75">A bundle of such rays.</p>
-        </div>
-      </div>
-
-      <h3 id="h-9-1-ahead">The chapter ahead</h3>
-      <ul className="my-6 list-none space-y-2 pl-0">
-        <li>
-          <strong>Mirrors.</strong> Image formation by spherical mirrors, and the mirror equation.
-        </li>
-        <li>
-          <strong>Refraction.</strong> At plane and spherical surfaces, through lenses and through a prism.
-        </li>
-        <li>
-          <strong>Instruments.</strong> The microscope and the telescope built from these surfaces.
-        </li>
-      </ul>
 
       <h2 id="h-9-2">9.2 Reflection of Light by Spherical Mirrors</h2>
 
@@ -302,12 +262,6 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           </li>
         </ol>
       </KeyPoint>
-      <Callout type="important" title="The normal on a curved mirror">
-        <p>
-          At a curved surface the normal is drawn perpendicular to the <em>tangent</em> at the point of incidence. On
-          a spherical mirror that is simply <strong>the radius line joining the centre of curvature to the point</strong>.
-        </p>
-      </Callout>
 
       <h3 id="h-9-2-deviation">Angle of deviation</h3>
       <p>
@@ -332,27 +286,29 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <p>Every mirror is named by the shape of its reflecting surface.</p>
       <div className="my-6 grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm font-semibold tracking-tight text-foreground">Plane mirror</p>
+          <PhysicsFigure spec={planeMirrorType} showCaption={false} className="my-0" />
+          <p className="mt-2 text-sm font-semibold tracking-tight text-foreground">Plane mirror</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground/75">A flat reflecting surface.</p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm font-semibold tracking-tight text-foreground">Concave mirror</p>
+          <PhysicsFigure spec={concaveMirrorType} showCaption={false} className="my-0" />
+          <p className="mt-2 text-sm font-semibold tracking-tight text-foreground">Concave mirror</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground/75">
             The surface curves inward, so its hollow side faces the light.
           </p>
         </div>
         <div className="rounded-lg border border-border bg-card p-4">
-          <p className="text-sm font-semibold tracking-tight text-foreground">Convex mirror</p>
+          <PhysicsFigure spec={convexMirrorType} showCaption={false} className="my-0" />
+          <p className="mt-2 text-sm font-semibold tracking-tight text-foreground">Convex mirror</p>
           <p className="mt-1 text-sm leading-relaxed text-foreground/75">
             The surface bulges outward, toward the light.
           </p>
         </div>
       </div>
-      <p>A spherical mirror is a cut-out of a sphere. The two figures below mark the points that describe it.</p>
-      <PhysicsFigure spec={concaveMirrorTerms} />
-      <PhysicsFigure spec={convexMirrorTerms} />
 
       <h3 id="h-9-2-terms">Terms related to spherical mirrors</h3>
+      <p>A spherical mirror is a cut-out of a sphere. The figure below marks the points and distances that describe it.</p>
+      <PhysicsFigure spec={sphericalMirrorTerms} />
       <TableCard
         title="The points and distances that describe a spherical mirror"
         headers={["Term", "Meaning"]}
@@ -478,44 +434,44 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <h3 id="h-9-2-rules">Rules for image formation</h3>
       <p>
         Any two of these four rays are enough to locate an image. Each one leaves the mirror along a path fixed by the
-        laws of reflection.
+        laws of reflection, and the same rule gives a different path on each mirror shape.
       </p>
-      <div className="my-6 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="t-micro">Rule 1</p>
-          <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">Parallel to the axis</p>
-          <PhysicsFigure spec={ruleParallel} showCaption={false} labelScale={1.5} />
-          <p className="text-sm leading-relaxed text-foreground/75">
-            After reflection the ray passes through the focus of a concave mirror, or appears to come from it on a
-            convex mirror.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="t-micro">Rule 2</p>
-          <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">Through the focus</p>
-          <PhysicsFigure spec={ruleFocus} showCaption={false} labelScale={1.5} />
-          <p className="text-sm leading-relaxed text-foreground/75">
-            A ray passing through F — or directed towards it — leaves parallel to the principal axis.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="t-micro">Rule 3</p>
-          <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">Through the centre of curvature</p>
-          <PhysicsFigure spec={ruleCentre} showCaption={false} labelScale={1.5} />
-          <p className="text-sm leading-relaxed text-foreground/75">
-            A ray through C, or directed towards it, meets the surface normally and reflects back along the same path.
-          </p>
-        </div>
-        <div className="rounded-lg border border-border bg-card p-4">
-          <p className="t-micro">Rule 4</p>
-          <p className="mt-1 text-sm font-semibold tracking-tight text-foreground">At the pole</p>
-          <PhysicsFigure spec={rulePole} showCaption={false} labelScale={1.5} />
-          <p className="text-sm leading-relaxed text-foreground/75">
-            A ray striking P obliquely reflects symmetrically, at equal angles to the axis, because the axis is the
-            normal there.
-          </p>
-        </div>
-      </div>
+      <MirrorRuleGrid
+        rules={[
+          {
+            number: 1,
+            title: "A ray parallel to the principal axis",
+            concave: <PhysicsFigure spec={ruleParallel} showCaption={false} labelScale={1.64} className="my-0" />,
+            concaveNote: "After reflection it passes through the focus F.",
+            convex: <PhysicsFigure spec={ruleParallelConvex} showCaption={false} labelScale={1.64} className="my-0" />,
+            convexNote: "After reflection it diverges; carried backward, it appears to come from F behind the mirror.",
+          },
+          {
+            number: 2,
+            title: "A ray through the focus F",
+            concave: <PhysicsFigure spec={ruleFocus} showCaption={false} labelScale={1.64} className="my-0" />,
+            concaveNote: "After reflection it leaves parallel to the principal axis.",
+            convex: <PhysicsFigure spec={ruleFocusConvex} showCaption={false} labelScale={1.64} className="my-0" />,
+            convexNote: "A ray directed towards F behind the mirror leaves parallel to the principal axis.",
+          },
+          {
+            number: 3,
+            title: "A ray through the centre of curvature C",
+            concave: <PhysicsFigure spec={ruleCentre} showCaption={false} labelScale={1.64} className="my-0" />,
+            concaveNote: "It meets the surface normally and reflects back along the same path.",
+            convex: <PhysicsFigure spec={ruleCentreConvex} showCaption={false} labelScale={1.64} className="my-0" />,
+            convexNote: "Directed towards C behind the mirror, it strikes the surface normally and retraces its path.",
+          },
+          {
+            number: 4,
+            title: "A ray striking the pole P obliquely",
+            concave: <PhysicsFigure spec={rulePole} showCaption={false} labelScale={1.64} className="my-0" />,
+            concaveNote: "It reflects to the other side of the axis at the same angle, since the axis is the normal at P.",
+            convex: <PhysicsFigure spec={rulePoleConvex} showCaption={false} labelScale={1.64} className="my-0" />,
+            convexNote: "It reflects to the other side of the axis at the same angle and stays in front of the surface.",
+          },
+        ]}
+      />
 
       <h3 id="h-9-2-convention">Sign convention</h3>
       <PhysicsFigure spec={signConventionConcave} />
@@ -574,42 +530,83 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         Read these rows for the signs alone — a real convex mirror always gives a diminished image.
       </p>
 
-      <h3 id="h-9-2-real-image">The image of a real object</h3>
-      <p>An object standing between F and C of a concave mirror sends back rays that meet beyond C.</p>
-      <PhysicsFigure spec={concaveRealImage} />
+      <h3 id="h-9-2-real-image">Where the image falls</h3>
+      <p>Six placements exist in front of a concave mirror; a convex mirror adds one more.</p>
       <p>
-        That image is real, inverted and magnified: twice the size here, where the object sits one and a half focal
-        lengths from the pole.
+        Two construction rays fix each image. The card for every case then names its position, nature and size.
       </p>
-      <TableCard
-        title="What each mirror can produce"
-        headers={["Mirror", "Object placed", "Image", "Forms"]}
-        rows={[
+      <MirrorImageCaseList
+        cases={[
           {
-            cells: ["Concave", "anywhere but between P and F", "real, inverted", "same side as the object"],
+            id: "at-infinity",
+            placement: "Object at infinity",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageInfinity} showCaption={false} labelScale={1.86} className="my-0" />,
+            position: "At F",
+            nature: "Real, inverted",
+            size: "Highly diminished — a point",
           },
-          { cells: ["Concave", "between P and F", "virtual, erect", "behind the mirror"] },
-          { cells: ["Convex", "anywhere", "virtual, erect", "behind the mirror"] },
+          {
+            id: "beyond-c",
+            placement: "Object beyond C",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageBeyondC} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "Between C and F",
+            nature: "Real, inverted",
+            size: "Diminished",
+          },
+          {
+            id: "at-c",
+            placement: "Object at C",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageAtC} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "At C",
+            nature: "Real, inverted",
+            size: "Same size as the object",
+          },
+          {
+            id: "between-c-f",
+            placement: "Object between C and F",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageBetweenCF} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "Beyond C",
+            nature: "Real, inverted",
+            size: "Enlarged",
+          },
+          {
+            id: "at-f",
+            placement: "Object at F",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageAtF} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "At infinity",
+            nature: "Real, inverted",
+            size: "Highly enlarged",
+          },
+          {
+            id: "between-f-p",
+            placement: "Object between P and F",
+            mirror: "Concave",
+            figure: <PhysicsFigure spec={concaveImageBetweenFP} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "Behind the mirror",
+            nature: "Virtual, erect",
+            size: "Enlarged",
+          },
+          {
+            id: "convex",
+            placement: "Object anywhere in front",
+            mirror: "Convex",
+            figure: <PhysicsFigure spec={convexImageAny} showCaption={false} labelScale={1.67} className="my-0" />,
+            position: "Between P and F, behind the mirror",
+            nature: "Virtual, erect",
+            size: "Diminished",
+          },
         ]}
       />
+      <p>Only one placement breaks the pattern: an object between P and F.</p>
       <p>
-        In five of the six placements the image is real and inverted; only an object between P and F makes it virtual
-        and erect.
+        The reflected rays then diverge, so they are carried backward to meet behind the mirror. A convex mirror has no
+        other case: every object gives the same virtual, erect, diminished image.
       </p>
-      <p>
-        With the object exactly at F the reflected rays leave parallel, so no image forms at a finite distance.
-      </p>
-      <KeyPoint title="Two shortcuts">
-        <ul className="mt-1 list-disc space-y-2 pl-5">
-          <li>
-            <strong>Real and inverted</strong> — the image lies on the object&apos;s side, so u, v and h_i take the
-            same sign.
-          </li>
-          <li>
-            <strong>Virtual and erect</strong> — the image lies on the far side, so v and h_i are positive.
-          </li>
-        </ul>
-      </KeyPoint>
 
       <h3 id="h-9-2-at-a-glance">Signs at a glance</h3>
       <TableCard
@@ -621,6 +618,17 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         ]}
       />
       <p>The object is real in every problem here, which is why u stays negative.</p>
+      <KeyPoint title="Two shortcuts">
+        <ul className="mt-1 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Real and inverted</strong> — the image lies on the object&apos;s side, so u, v and h_i take the
+            same sign.
+          </li>
+          <li>
+            <strong>Virtual and erect</strong> — the image lies on the far side, so v and h_i are positive.
+          </li>
+        </ul>
+      </KeyPoint>
 
       <h3 id="h-9-2-magnification">Linear magnification</h3>
       <p>The size of the image compared with the size of the object is the linear magnification.</p>
@@ -838,11 +846,20 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           <PhysicsFigure
             spec={refractionHeaderCrossing}
             showCaption={false}
-            labelScale={1.1}
+            labelScale={1.79}
             className="my-0"
           />
         }
       />
+
+      <Callout type="note" title="Refraction — definition">
+        <p>
+          <Highlight>
+            <strong>Refraction</strong>
+          </Highlight>{" "}
+          is the bending or deviation of the path of light when it travels obliquely from one medium to another.
+        </p>
+      </Callout>
 
       <h3 id="h-9-3-speed">Speed of light in different media</h3>
       <p>
@@ -1004,14 +1021,6 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       </div>
 
       <h3 id="h-9-3-boundary">Refraction at a plane boundary</h3>
-      <Callout type="note" title="Refraction — definition">
-        <p>
-          <Highlight>
-            <strong>Refraction</strong>
-          </Highlight>{" "}
-          is the bending or deviation of the path of light when it travels obliquely from one medium to another.
-        </p>
-      </Callout>
       <PhysicsFigure spec={refractionPlaneBoundary} />
       <TableCard
         title="Important terminology"
@@ -1045,7 +1054,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <div className="my-6 grid gap-5 lg:grid-cols-2">
         <div className="min-w-0">
           <h4>Rarer medium → denser medium</h4>
-          <PhysicsFigure spec={refractionRarerToDenser} showCaption={false} labelScale={1.15} className="my-3" />
+          <PhysicsFigure spec={refractionRarerToDenser} showCaption={false} labelScale={1.65} className="my-3" />
           <ConditionStrip
             items={[
               <Formula key="n">{String.raw`n_1<n_2`}</Formula>,
@@ -1060,7 +1069,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         </div>
         <div className="min-w-0">
           <h4>Denser medium → rarer medium</h4>
-          <PhysicsFigure spec={refractionDenserToRarer} showCaption={false} labelScale={1.15} className="my-3" />
+          <PhysicsFigure spec={refractionDenserToRarer} showCaption={false} labelScale={1.65} className="my-3" />
           <ConditionStrip
             items={[
               <Formula key="n">{String.raw`n_1>n_2`}</Formula>,
@@ -1415,7 +1424,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={refractionSlabFourAngles}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.25}
               className="my-0"
             />
           }
@@ -1427,7 +1436,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={refractionApparentConcept}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={1.97}
               className="my-0"
             />
           }
@@ -1466,7 +1475,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           <PhysicsFigure
             spec={refractionParallelEmergence}
             showCaption={false}
-            labelScale={1.2}
+            labelScale={1.5}
             className="my-0"
           />
         }
@@ -1645,7 +1654,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           <PhysicsFigure
             spec={tirHeaderBounces}
             showCaption={false}
-            labelScale={1.2}
+            labelScale={2.09}
             className="my-0"
           />
         }
@@ -1662,7 +1671,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirPureReflection}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.38}
               className="my-0"
             />
           ),
@@ -1679,7 +1688,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirPureRefraction}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.2}
               className="my-0"
             />
           ),
@@ -1701,7 +1710,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           <PhysicsFigure
             spec={tirPartialSplit}
             showCaption={false}
-            labelScale={1.2}
+            labelScale={2.1}
             className="my-0"
           />
         }
@@ -1789,7 +1798,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirCaseBelow}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.48}
               className="my-0"
             />
           }
@@ -1809,7 +1818,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirCaseCritical}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.48}
               className="my-0"
             />
           }
@@ -1826,7 +1835,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirCaseAbove}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={2.48}
               className="my-0"
             />
           }
@@ -1926,7 +1935,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         <PhysicsFigure
           spec={tirFibreCrossSection}
           showCaption={false}
-          labelScale={1.2}
+          labelScale={1.68}
           className="my-0"
         />
         <TableCard
@@ -1956,7 +1965,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       </FormulaStrip>
 
       <h5>Working of optical fibre</h5>
-      <PhysicsFigure spec={tirFibreLongitudinal} />
+      <PhysicsFigure spec={tirFibreLongitudinal} labelScale={1.02} />
       <p>
         <strong>Ray path:</strong>
       </p>
@@ -1990,7 +1999,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirTelecomSignal}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={1.7}
               className="my-0"
             />
           }
@@ -2002,7 +2011,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             <PhysicsFigure
               spec={tirEndoscope}
               showCaption={false}
-              labelScale={1.2}
+              labelScale={1.7}
               className="my-0"
             />
           }
@@ -2187,7 +2196,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           "Image Formation by Lenses",
           "Lens Magnification & Power",
         ]}
-        figure={<PhysicsFigure spec={sphericalSurfaceLensHeader} showCaption={false} labelScale={1.15} />}
+        figure={<PhysicsFigure spec={sphericalSurfaceLensHeader} showCaption={false} labelScale={2.52} />}
       />
 
       <h3 id="h-9-5-part-1">Part 1 — Refraction at Spherical Surfaces</h3>
@@ -2219,7 +2228,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <h4 id="h-9-5-surface-derivation">2. Refraction at a Spherical Surface — Derivation</h4>
       <p className="t-micro">Important derivation</p>
       <FigureBesideStages
-        figure={<PhysicsFigure spec={sphericalSurfaceRefractionGeometry} showCaption={false} labelScale={0.95} />}
+        figure={<PhysicsFigure spec={sphericalSurfaceRefractionGeometry} showCaption={false} labelScale={2.03} />}
         stages={[
           {
             title: "Step 1 — Small-Angle Geometrical Relations",
@@ -2358,7 +2367,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <h4 id="h-9-5-lens-geometry">4. Basic Geometry of Lenses</h4>
       <p className="t-micro">4.1 Types of Lenses</p>
       <p>Lenses are represented by two spherical surfaces.</p>
-      <PhysicsFigure spec={lensTypesPair} />
+      <PhysicsFigure spec={lensTypesPair} labelScale={1.35} />
       <ComparisonPair
         first={{
           title: "Convex Lens",
@@ -2410,7 +2419,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         <li>Distance measured opposite to incident light → Negative.</li>
       </ul>
       <p className="t-micro">5.2 Radii of Curvature and Focal Length</p>
-      <PhysicsFigure spec={lensSignConventionPair} />
+      <PhysicsFigure spec={lensSignConventionPair} labelScale={1.44} />
       <p className="t-micro">5.3 Sign Convention — Quick Comparison</p>
       <TableCard
         headers={[
@@ -2507,7 +2516,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           Surrounding medium → <Formula>{String.raw`n_1`}</Formula>.
         </li>
       </ul>
-      <PhysicsFigure spec={thinLensTwoSurfaceSetup} />
+      <PhysicsFigure spec={thinLensTwoSurfaceSetup} labelScale={1.51} />
       <p className="t-micro">6.2 Step-by-Step Derivation</p>
       <div className="my-6 space-y-3">
         <section className="overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm">
@@ -2769,7 +2778,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <p className="t-micro">9.1 Convex Lens — Three Principal Rays</p>
       <div className="my-6 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
         <div className="min-w-0 rounded-2xl border border-border/60 bg-card p-2 shadow-sm">
-          <PhysicsFigure spec={convexLensThreePrincipalRays} showCaption={false} labelScale={0.95} />
+          <PhysicsFigure spec={convexLensThreePrincipalRays} showCaption={false} labelScale={2.45} />
           <LensRayLegend
             items={[
               { label: "1 — Parallel to axis", color: NEGATIVE },
@@ -2831,7 +2840,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       </div>
 
       <p className="t-micro">9.2 Concave Lens — Principal Rays</p>
-      <PhysicsFigure spec={concaveLensPrincipalRays} />
+      <PhysicsFigure spec={concaveLensPrincipalRays} labelScale={1.35} />
       <LensRayLegend
         items={[
           { label: "1 — Incident parallel ray", color: NEGATIVE },
@@ -2877,7 +2886,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       </p>
       <div className="my-6 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start">
         <div className="min-w-0 rounded-2xl border border-border/60 bg-card p-2 shadow-sm">
-          <PhysicsFigure spec={convexLensObjectAtCentre} showCaption={false} labelScale={0.95} />
+          <PhysicsFigure spec={convexLensObjectAtCentre} showCaption={false} labelScale={2.46} />
         </div>
         <div>
           <p className="t-micro">Diagram requirements</p>
@@ -3062,7 +3071,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           children: (
             <>
               <div className="mx-auto w-full max-w-[16rem] [&>figure]:my-0">
-                <PhysicsFigure spec={convexPowerRay} showCaption={false} />
+                <PhysicsFigure spec={convexPowerRay} showCaption={false} labelScale={1.3} />
               </div>
               <p className="mt-3">Converges parallel rays</p>
               <div className="mt-2 grid gap-2 text-sm font-extrabold">
@@ -3077,7 +3086,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           children: (
             <>
               <div className="mx-auto w-full max-w-[16rem] [&>figure]:my-0">
-                <PhysicsFigure spec={concavePowerRay} showCaption={false} />
+                <PhysicsFigure spec={concavePowerRay} showCaption={false} labelScale={1.3} />
               </div>
               <p className="mt-3">Diverges parallel rays</p>
               <div className="mt-2 grid gap-2 text-sm font-extrabold">
@@ -3233,7 +3242,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
             tag: "B",
             title: "Equilateral Prism",
             body: <p>A prism with all three angles equal to 60°.</p>,
-            figure: <PhysicsFigure spec={equilateralPrism} />,
+            figure: <PhysicsFigure spec={equilateralPrism} labelScale={1.47} />,
             formula: <FormulaBlock important latex={String.raw`A=60^\circ`} />,
           },
           {
@@ -3453,7 +3462,6 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
 
       <h4 id="h-9-6-dispersion-prism">5.2 Dispersion Through a Prism</h4>
       <PhysicsFigure spec={prismDispersion} />
-      <SpectrumSequence />
 
       <h4 id="h-9-6-dispersion-properties">5.3 Key Properties of Dispersion</h4>
       <p className="t-micro">A. Deviation</p>
@@ -3569,25 +3577,25 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           {
             title: "Simple microscope",
             kind: "microscope",
-            figure: <PhysicsFigure spec={opticalOverviewSimpleMicroscope} showCaption={false} labelScale={1.15} />,
+            figure: <PhysicsFigure spec={opticalOverviewSimpleMicroscope} showCaption={false} labelScale={1.95} />,
             purpose: <p>One short-focal-length convex lens magnifies a nearby object.</p>,
           },
           {
             title: "Compound microscope",
             kind: "microscope",
-            figure: <PhysicsFigure spec={opticalOverviewCompoundMicroscope} showCaption={false} labelScale={1.15} />,
+            figure: <PhysicsFigure spec={opticalOverviewCompoundMicroscope} showCaption={false} labelScale={1.95} />,
             purpose: <p>Objective and eyepiece compound their magnifying effects.</p>,
           },
           {
             title: "Refracting telescope",
             kind: "telescope",
-            figure: <PhysicsFigure spec={opticalOverviewRefractingTelescope} showCaption={false} labelScale={1.15} />,
+            figure: <PhysicsFigure spec={opticalOverviewRefractingTelescope} showCaption={false} labelScale={1.95} />,
             purpose: <p>Two convex lenses give angular magnification of a distant object.</p>,
           },
           {
             title: "Reflecting telescope",
             kind: "telescope",
-            figure: <PhysicsFigure spec={opticalOverviewReflectingTelescope} showCaption={false} labelScale={1.15} />,
+            figure: <PhysicsFigure spec={opticalOverviewReflectingTelescope} showCaption={false} labelScale={1.94} />,
             purpose: <p>A mirror objective folds a long focal path into a short tube.</p>,
           },
         ]}
@@ -3602,7 +3610,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         The lens forms a <strong>virtual, erect and magnified image</strong> at a distance where the eye can view it
         comfortably.
       </p>
-      <PhysicsFigure spec={simpleMicroscopeNearPoint} />
+      <PhysicsFigure spec={simpleMicroscopeNearPoint} labelScale={1.35} />
       <LensRayLegend
         items={[
           { label: "Actual rays", color: "var(--subject-physics)" },
@@ -3646,7 +3654,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       <StagePair
         first={{
           title: "Stage 1 — objective forms the intermediate image",
-          figure: <PhysicsFigure spec={compoundMicroscopeObjectiveStage} showCaption={false} labelScale={1.1} />,
+          figure: <PhysicsFigure spec={compoundMicroscopeObjectiveStage} showCaption={false} labelScale={1.97} />,
           children: (
             <ul className="my-3 list-none space-y-2 pl-0">
               <li>
@@ -3660,7 +3668,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         }}
         second={{
           title: "Stage 2 — eyepiece magnifies again",
-          figure: <PhysicsFigure spec={compoundMicroscopeEyepieceStage} showCaption={false} labelScale={1.1} />,
+          figure: <PhysicsFigure spec={compoundMicroscopeEyepieceStage} showCaption={false} labelScale={1.95} />,
           children: (
             <ul className="my-3 list-none space-y-2 pl-0">
               <li>
@@ -3721,7 +3729,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
         A refracting telescope gives <strong>angular magnification of distant objects</strong>. In normal adjustment the
         final image is at infinity.
       </p>
-      <PhysicsFigure spec={refractingTelescopeNormalAdjustment} />
+      <PhysicsFigure spec={refractingTelescopeNormalAdjustment} labelScale={1.5} />
       <div className="my-6 grid gap-3 md:grid-cols-2">
         <section className="rounded-2xl border border-border/60 bg-card p-4 shadow-sm sm:p-5">
           <p className="t-micro">Construction</p>
@@ -3758,7 +3766,7 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
       />
       <ProminentFormula
         label="Angular magnification — normal adjustment"
-        latex={String.raw`m = \frac{f_o}{f_e}`}
+        latex={String.raw`m = \frac{\beta}{\alpha} = \frac{f_o}{f_e}`}
         note={
           <p>
             Angle <Formula>{String.raw`\beta`}</Formula> at the eye is compared with angle{" "}
@@ -3766,20 +3774,23 @@ export default function RayOpticsAndOpticalInstrumentsChapter() {
           </p>
         }
       />
-      <CautionNote title="Source annotation">
-        <p>
-          Size → <em>source annotation is uncertain; exact disadvantage not specified</em>.
-        </p>
-      </CautionNote>
+      <div className="my-6">
+        <p className="t-micro">Disadvantages of refracting telescopes</p>
+        <ol className="my-3 list-decimal space-y-2 pl-5">
+          <li>In refracting telescopes, large aperture is needed. Big lenses are very heavy and therefore, difficult to support by their edges.</li>
+          <li>It is difficult and expensive to make such large sized lenses.</li>
+          <li>Chromatic aberration is a main defect in a lens.</li>
+        </ol>
+      </div>
 
       <h4 id="h-9-7-reflecting-telescope">Reflecting telescope</h4>
       <p>
         A reflecting telescope uses a <strong>concave mirror</strong> instead of a lens as the objective. The Cassegrain
         arrangement sends the reflected beam through a hole in the primary to a rear eyepiece.
       </p>
-      <PhysicsFigure spec={cassegrainCrossSection} />
+      <PhysicsFigure spec={cassegrainCrossSection} labelScale={1.35} />
       <AdvantagePanel
-        figure={<PhysicsFigure spec={lensVsMirrorAberration} showCaption={false} labelScale={1.1} />}
+        figure={<PhysicsFigure spec={lensVsMirrorAberration} showCaption={false} labelScale={2.4} />}
         items={[
           <p key="no-chromatic">
             <strong>No chromatic aberration</strong> — a mirror has none.

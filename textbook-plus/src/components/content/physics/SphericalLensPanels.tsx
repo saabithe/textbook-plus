@@ -34,7 +34,7 @@ export function SphericalLensHero({ figure, parts }: { figure: ReactNode; parts:
           </div>
         </div>
         <div className="flex items-center justify-center bg-muted/20 px-4 py-4 sm:px-6">
-          <div className="w-full max-w-[24rem] min-w-0">{figure}</div>
+          <div className="w-full max-w-[34rem] min-w-0">{figure}</div>
         </div>
       </div>
     </section>
@@ -155,7 +155,7 @@ export function RayRuleList({
           </div>
           <div className="grid gap-3 px-3 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] sm:items-center sm:px-4">
             <div className="flex min-h-[7rem] items-center justify-center rounded-xl border border-border/40 bg-muted/20 px-2 py-3">
-              <div className="w-full max-w-[15rem] min-w-0">{rule.figure}</div>
+              <div className="w-full max-w-[20rem] min-w-0">{rule.figure}</div>
             </div>
             <div className="text-[0.85rem] leading-relaxed text-foreground/80 sm:border-l sm:border-border/40 sm:pl-4">
               {rule.children}

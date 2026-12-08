@@ -87,6 +87,12 @@ function bounce(at: Vec, C: Vec, inbound: Vec): { out: Vec; iDeg: number; rDeg: 
 /** Crossing of a reflected ray with the principal axis. */
 const axisCrossX = (at: Vec, d: Vec, axisY: number): number => at.x + ((axisY - at.y) / d.y) * d.x;
 
+/** Perpendicular distance from `p` to the line through `a` along `d`. */
+const distToLine = (p: Vec, a: Vec, d: Vec): number => {
+  const u = unit(d);
+  return Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
+};
+
 /** Mirror surface: the arc plus its hatched back. `hatch` +1 = outside the circle. */
 function mirrorArc(C: Vec, R: number, fromDeg: number, toDeg: number, hatch: 1 | -1 = 1): Element[] {
   const out: Element[] = [{ kind: "poly", points: arcPoints(C, R, fromDeg, toDeg), stroke: s("ink", 1.5) }];
@@ -148,25 +154,14 @@ export const planeReflection: FigureSpec = {
 };
 
 /* ────────────────────────────────────────────────────────────────────────
- * 2. A spherical mirror with C, P, F, R and f marked (one figure per type)
+ * 2. A concave mirror with the terms of §9.2 marked
  * ──────────────────────────────────────────────────────────────────────── */
 
-const Y = 58;
-
-type TermsInput = {
-  id: string;
-  title: string;
-  heading: string;
-  alt: string;
-  caption: string;
-  kind: "concave" | "convex";
-  C: Vec;
-  R: number;
-  P: Vec;
-  F: Vec;
-  /** x where the incident rays begin. */
-  rayStart: number;
-};
+const TM_Y = 80;
+const TM_C: Vec = { x: 71, y: TM_Y };
+const TM_R = 44;
+const TM_P: Vec = { x: 115, y: TM_Y };
+const TM_F: Vec = { x: 93, y: TM_Y };
 
 /** Dimension line with a head at each end and its label underneath. */
 function dimension(x1: number, x2: number, y: number, text: string, labelY: number): Element[] {
@@ -178,85 +173,156 @@ function dimension(x1: number, x2: number, y: number, text: string, labelY: numb
   ];
 }
 
-function termsFigure({ id, title, heading, alt, caption, kind, C, R, P, F, rayStart }: TermsInput): FigureSpec {
-  const concave = kind === "concave";
-  const hitTop = hitCircle({ x: rayStart, y: Y + 10 }, { x: 1, y: 0 }, C, R, concave ? "far" : "near");
-  const hitBottom = hitCircle({ x: rayStart, y: Y - 10 }, { x: 1, y: 0 }, C, R, concave ? "far" : "near");
-  const topB = bounce(hitTop, C, { x: 1, y: 0 });
-  const bottomB = bounce(hitBottom, C, { x: 1, y: 0 });
-  const rayLen = 30;
-
-  return {
-    id,
-    title,
-    alt,
-    caption,
-    frame: { width: 140, height: 90 },
-    source: "Fig. 9.3",
-    elements: [
-      line({ x: 6, y: Y }, { x: 132, y: Y }, AXIS),
-      ...mirrorArc(C, R, concave ? -40 : 140, concave ? 40 : 220, concave ? 1 : -1),
-      arrow({ x: rayStart, y: Y + 10 }, hitTop, INCIDENT),
-      arrow({ x: rayStart, y: Y - 10 }, hitBottom, INCIDENT),
-      arrow(hitTop, add(hitTop, mul(topB.out, rayLen)), RAY),
-      arrow(hitBottom, add(hitBottom, mul(bottomB.out, rayLen)), RAY),
-      ...(concave
-        ? []
-        : [
-            line(hitTop, add(hitTop, mul(mul(topB.out, -1), 28)), GUIDE),
-            line(hitBottom, add(hitBottom, mul(mul(bottomB.out, -1), 28)), GUIDE),
-          ]),
-      point(C),
-      point(F),
-      point(P),
-      label({ x: C.x, y: 52.5 }, "C", { math: true, size: 3.2 }),
-      label({ x: F.x, y: 52.5 }, "F", { math: true, size: 3.2 }),
-      label({ x: P.x + (concave ? 4 : -4), y: 52.5 }, "P", { math: true, size: 3.2, anchor: concave ? "start" : "end" }),
-      ...dimension(C.x, P.x, 24, "R", 18.5),
-      ...dimension(F.x, P.x, 12, "f", 6.5),
-      label({ x: concave ? 8 : 132, y: 84 }, heading, { anchor: concave ? "start" : "end", size: 3.6 }),
-    ],
-    checks: [
-      {
-        kind: "value",
-        label: concave ? "reflected rays cross at F" : "reflected rays appear to come from F",
-        actual: Math.abs(axisCrossX(hitTop, topB.out, Y) - F.x),
-        expected: 0,
-        tol: 1.2,
-      },
-    ],
-  };
-}
-
-export const concaveMirrorTerms = termsFigure({
-  id: "concave-mirror-terms",
-  title: "Concave mirror: C, P, F, R and f",
-  heading: "Concave mirror",
-  alt: "A concave mirror seen from its hollow side. Parallel rays from the left reflect and cross at the focus F, which lies between the centre of curvature C and the pole P. R is the distance CP, f the distance FP.",
+export const sphericalMirrorTerms: FigureSpec = {
+  id: "spherical-mirror-terms",
+  title: "A spherical mirror: principal axis, centre of curvature, focus and pole",
+  alt: "A concave mirror arc with its hatched back on the right. A dash-dot principal axis runs through the centre of curvature C, the focus F and the pole P. R is dimensioned from C to P, f from F to P, both tied to the axis by thin extension lines.",
   caption:
-    "A concave mirror has a real focus: parallel paraxial rays actually meet at F after reflection. C lies R from the pole and F lies f = R/2 from it.",
-  kind: "concave",
-  C: { x: 34, y: Y },
-  R: 44,
-  P: { x: 78, y: Y },
-  F: { x: 56, y: Y },
-  rayStart: 8,
-});
+    "A concave mirror: C, F and P on the principal axis, with R = CP and f = FP = R/2.",
+  frame: { width: 140, height: 128 },
+  source: "Fig. 9.3",
+  elements: [
+    line({ x: 20, y: TM_Y }, TM_P, AXIS),
+    ...mirrorArc(TM_C, TM_R, -32, 32, 1),
+    line(TM_C, { x: TM_C.x, y: 36 }, GUIDE),
+    line(TM_F, { x: TM_F.x, y: 50 }, GUIDE),
+    line(TM_P, { x: TM_P.x, y: 36 }, GUIDE),
+    ...dimension(TM_C.x, TM_P.x, 36, "R", 30.5),
+    ...dimension(TM_F.x, TM_P.x, 50, "f", 44.5),
+    point(TM_C),
+    point(TM_F),
+    point(TM_P),
+    label({ x: 20, y: 87 }, "principal axis", { anchor: "start", size: 3, color: "muted" }),
+    label({ x: TM_C.x, y: 87 }, "C", { math: true, size: 3.4 }),
+    label({ x: TM_F.x, y: 87 }, "F", { math: true, size: 3.4 }),
+    label({ x: TM_P.x + 5.5, y: TM_Y - 1 }, "P", { math: true, size: 3.4, anchor: "start" }),
+  ],
+  checks: [
+    {
+      kind: "value",
+      label: "F is the midpoint of CP, so f = R/2",
+      actual: dist(TM_F, TM_P),
+      expected: dist(TM_C, TM_P) / 2,
+      tol: 1e-9,
+    },
+    {
+      kind: "value",
+      label: "the pole lies on the mirror surface, R from C",
+      actual: dist(TM_C, TM_P),
+      expected: TM_R,
+      tol: 1e-9,
+    },
+  ],
+};
 
-export const convexMirrorTerms = termsFigure({
-  id: "convex-mirror-terms",
-  title: "Convex mirror: C, P, F, R and f",
-  heading: "Convex mirror",
-  alt: "A convex mirror seen from its bulging side. Parallel rays from the left reflect outwards, and their backward extensions meet at the virtual focus F behind the mirror; the centre of curvature C is also behind it.",
-  caption:
-    "A convex mirror has a virtual focus: the reflected rays never meet, but they appear to diverge from F behind the mirror. R and f are measured behind the surface, from the pole.",
-  kind: "convex",
-  C: { x: 102, y: Y },
-  R: 44,
-  P: { x: 58, y: Y },
-  F: { x: 80, y: Y },
-  rayStart: 6,
-});
+/* ────────────────────────────────────────────────────────────────────────
+ * 2b. The three mirror shapes (9.2: types of mirrors)
+ * ──────────────────────────────────────────────────────────────────────── */
+
+const TYPE_FRAME = { width: 100, height: 64 };
+const TYPE_Y = 32;
+const TYPE_H = 5;
+
+/* Plane: vertical surface, one ray reflected across it. */
+const PL_X = 74;
+const PL_IN: Vec = { x: 10, y: 52 };
+const PL_HIT: Vec = { x: PL_X, y: 34 };
+const PL_N: Vec = { x: -1, y: 0 };
+const PL_OUT = reflect(unit(sub(PL_HIT, PL_IN)), PL_N);
+const PL_END = add(PL_HIT, mul(PL_OUT, 58));
+
+export const planeMirrorType: FigureSpec = {
+  id: "mirror-type-plane",
+  title: "Plane mirror: a flat reflecting surface",
+  alt: "A flat vertical mirror, hatched on its back, with a ray arriving from the upper left and reflecting symmetrically to the lower left.",
+  caption: "A plane mirror is flat: the reflected ray leaves at the same angle it arrived with.",
+  frame: TYPE_FRAME,
+  elements: [
+    line({ x: PL_X, y: 6 }, { x: PL_X, y: 58 }, s("ink", 1.5)),
+    ...Array.from({ length: 11 }, (_, i) => 10 + i * 4.2).map((y) =>
+      line({ x: PL_X, y }, { x: PL_X + 2.6, y: y - 2.4 }, s("ink", 0.35)),
+    ),
+    arrow(PL_IN, PL_HIT, INCIDENT),
+    arrow(PL_HIT, PL_END, RAY),
+  ],
+  checks: [
+    {
+      kind: "value",
+      label: "i = r at the plane mirror",
+      actual: angleBetween(mul(unit(sub(PL_HIT, PL_IN)), -1), PL_N),
+      expected: angleBetween(PL_OUT, PL_N),
+      tol: 1e-6,
+    },
+  ],
+};
+
+/* Concave: hollow side faces the light; the arc opens left. */
+const CM_C: Vec = { x: 40, y: TYPE_Y };
+const CM_R = 40;
+const CM_F: Vec = { x: 60, y: TYPE_Y };
+const cmHitTop = hitCircle({ x: 6, y: TYPE_Y + TYPE_H }, { x: 1, y: 0 }, CM_C, CM_R, "far");
+const cmHitBottom = hitCircle({ x: 6, y: TYPE_Y - TYPE_H }, { x: 1, y: 0 }, CM_C, CM_R, "far");
+const cmTop = bounce(cmHitTop, CM_C, { x: 1, y: 0 });
+const cmBottom = bounce(cmHitBottom, CM_C, { x: 1, y: 0 });
+
+export const concaveMirrorType: FigureSpec = {
+  id: "mirror-type-concave",
+  title: "Concave mirror: the hollow side faces the light",
+  alt: "A concave mirror arc opening to the left, hatched on its back. Two parallel rays from the left reflect and cross at a point on the axis.",
+  caption: "A concave mirror curves inward: parallel rays from the light side converge after reflection.",
+  frame: TYPE_FRAME,
+  elements: [
+    ...mirrorArc(CM_C, CM_R, -34, 34, 1),
+    arrow({ x: 6, y: TYPE_Y + TYPE_H }, cmHitTop, INCIDENT),
+    arrow({ x: 6, y: TYPE_Y - TYPE_H }, cmHitBottom, INCIDENT),
+    arrow(cmHitTop, add(cmHitTop, mul(cmTop.out, 30)), RAY),
+    arrow(cmHitBottom, add(cmHitBottom, mul(cmBottom.out, 30)), RAY),
+  ],
+  checks: [
+    {
+      kind: "value",
+      label: "reflected rays cross at the focus",
+      actual: Math.abs(axisCrossX(cmHitTop, cmTop.out, TYPE_Y) - CM_F.x),
+      expected: 0,
+      tol: 1.2,
+    },
+  ],
+};
+
+/* Convex: bulges toward the light; the arc opens right. */
+const CV_C: Vec = { x: 84, y: TYPE_Y };
+const CV_R = 40;
+const CV_TYPE_F: Vec = { x: 64, y: TYPE_Y };
+const cvHitTop = hitCircle({ x: 6, y: TYPE_Y + TYPE_H }, { x: 1, y: 0 }, CV_C, CV_R, "near");
+const cvHitBottom = hitCircle({ x: 6, y: TYPE_Y - TYPE_H }, { x: 1, y: 0 }, CV_C, CV_R, "near");
+const cvTop = bounce(cvHitTop, CV_C, { x: 1, y: 0 });
+const cvBottom = bounce(cvHitBottom, CV_C, { x: 1, y: 0 });
+
+export const convexMirrorType: FigureSpec = {
+  id: "mirror-type-convex",
+  title: "Convex mirror: the surface bulges toward the light",
+  alt: "A convex mirror arc bulging to the left, hatched on its back. Two parallel rays from the left reflect outward, and their backward extensions meet behind the mirror.",
+  caption: "A convex mirror bulges outward: parallel rays from the light side diverge after reflection.",
+  frame: TYPE_FRAME,
+  elements: [
+    ...mirrorArc(CV_C, CV_R, 146, 214, -1),
+    arrow({ x: 6, y: TYPE_Y + TYPE_H }, cvHitTop, INCIDENT),
+    arrow({ x: 6, y: TYPE_Y - TYPE_H }, cvHitBottom, INCIDENT),
+    arrow(cvHitTop, add(cvHitTop, mul(cvTop.out, 24)), RAY),
+    arrow(cvHitBottom, add(cvHitBottom, mul(cvBottom.out, 24)), RAY),
+    line(cvHitTop, CV_TYPE_F, GUIDE),
+    line(cvHitBottom, CV_TYPE_F, GUIDE),
+  ],
+  checks: [
+    {
+      kind: "value",
+      label: "the reflected rays appear to come from the focus",
+      actual: Math.abs(axisCrossX(cvHitTop, cvTop.out, TYPE_Y) - CV_TYPE_F.x),
+      expected: 0,
+      tol: 1.2,
+    },
+  ],
+};
 
 /* ────────────────────────────────────────────────────────────────────────
  * 3–6. The four construction rays, all on one concave mirror
@@ -422,6 +488,486 @@ export const rulePole: FigureSpec = {
 };
 
 /* ────────────────────────────────────────────────────────────────────────
+ * 6b. The four construction rays on a convex mirror
+ *
+ * Same frame and labels as the concave set. The surface bulges towards the
+ * light, so the focus and the centre of curvature sit behind it and every
+ * reflected ray is completed by a dashed backward extension.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+const X_C: Vec = { x: 132, y: 45 };
+const X_R = 40;
+const X_P: Vec = { x: 92, y: 45 };
+const X_F: Vec = { x: 112, y: 45 };
+
+function convexMirrorBase(): Element[] {
+  return [
+    line({ x: 8, y: 45 }, { x: 138, y: 45 }, AXIS),
+    ...mirrorArc(X_C, X_R, 142, 218, -1),
+    point(X_C),
+    point(X_F),
+    point(X_P),
+    label({ x: X_C.x, y: 39.5 }, "C", { math: true, size: 3.2 }),
+    label({ x: X_F.x, y: 39.5 }, "F", { math: true, size: 3.2 }),
+    label({ x: X_P.x - 4, y: 39.5 }, "P", { math: true, size: 3.2, anchor: "end" }),
+  ];
+}
+
+/* 1. Parallel to the axis → the backward extension passes through F */
+const xr1Top = hitCircle({ x: 8, y: 55 }, { x: 1, y: 0 }, X_C, X_R, "near");
+const xr1Bottom = hitCircle({ x: 8, y: 35 }, { x: 1, y: 0 }, X_C, X_R, "near");
+const xr1TopB = bounce(xr1Top, X_C, { x: 1, y: 0 });
+const xr1BottomB = bounce(xr1Bottom, X_C, { x: 1, y: 0 });
+
+export const ruleParallelConvex: FigureSpec = {
+  id: "mirror-rule-parallel-convex",
+  title: "Rule 1 on a convex mirror — parallel rays appear to come from F",
+  alt: "Two rays parallel to the principal axis strike a convex mirror and diverge. Their dashed backward extensions meet at the focus F behind the mirror.",
+  caption:
+    "A ray parallel to the principal axis reflects outward at i = r; extended backward, it passes through the focus F behind the surface.",
+  frame: { width: 140, height: 90 },
+  source: "Fig. 9.5",
+  elements: [
+    ...convexMirrorBase(),
+    arrow({ x: 8, y: 55 }, xr1Top, INCIDENT),
+    arrow({ x: 8, y: 35 }, xr1Bottom, INCIDENT),
+    arrow(xr1Top, add(xr1Top, mul(xr1TopB.out, 24)), RAY),
+    arrow(xr1Bottom, add(xr1Bottom, mul(xr1BottomB.out, 24)), RAY),
+    line(xr1Top, X_F, GUIDE),
+    line(xr1Bottom, X_F, GUIDE),
+  ],
+  checks: [
+    { kind: "reflect", i: xr1TopB.iDeg, r: xr1TopB.rDeg, tolDeg: 1e-6 },
+    { kind: "reflect", i: xr1BottomB.iDeg, r: xr1BottomB.rDeg, tolDeg: 1e-6 },
+    {
+      kind: "value",
+      label: "the backward extension crosses the axis at F",
+      actual: axisCrossX(xr1Top, xr1TopB.out, 45),
+      expected: X_F.x,
+      tol: 1.2,
+    },
+  ],
+};
+
+/* 2. Directed towards F → leaves parallel to the axis */
+const xr2Hit = polar(X_C, 163, X_R);
+const xr2Start = add(xr2Hit, mul(unit(sub(xr2Hit, X_F)), 30));
+const xr2B = bounce(xr2Hit, X_C, sub(xr2Hit, xr2Start));
+
+export const ruleFocusConvex: FigureSpec = {
+  id: "mirror-rule-focus-convex",
+  title: "Rule 2 on a convex mirror — a ray aimed at F leaves parallel",
+  alt: "A ray directed towards the focus F behind a convex mirror strikes the surface above the axis and leaves parallel to the principal axis.",
+  caption:
+    "A ray aimed at the focus behind a convex mirror is reflected parallel to the principal axis; the dashed extension marks the direction towards F.",
+  frame: { width: 140, height: 90 },
+  source: "Fig. 9.5",
+  elements: [
+    ...convexMirrorBase(),
+    arrow(xr2Start, xr2Hit, INCIDENT),
+    arrow(xr2Hit, add(xr2Hit, mul(xr2B.out, 34)), RAY),
+    line(xr2Hit, X_F, GUIDE),
+  ],
+  checks: [
+    { kind: "reflect", i: xr2B.iDeg, r: xr2B.rDeg, tolDeg: 1e-6 },
+    {
+      kind: "value",
+      label: "reflected ray ∥ axis (degrees off)",
+      actual: angleBetween(xr2B.out, { x: -1, y: 0 }),
+      expected: 0,
+      tol: 1.5,
+    },
+  ],
+};
+
+/* 3. Directed towards C → meets the surface along the normal */
+const xr3Hit = polar(X_C, 152, X_R);
+const xr3Start = polar(X_C, 152, X_R + 28);
+const xr3B = bounce(xr3Hit, X_C, sub(xr3Hit, xr3Start));
+const xr3Dir = unit(sub(xr3Hit, xr3Start));
+const xr3Perp = { x: -xr3Dir.y, y: xr3Dir.x };
+
+export const ruleCentreConvex: FigureSpec = {
+  id: "mirror-rule-centre-convex",
+  title: "Rule 3 on a convex mirror — a ray aimed at C retraces its path",
+  alt: "A ray directed towards the centre of curvature C behind a convex mirror meets the surface along the radius and returns along exactly the same line; the dashed extension runs on to C.",
+  caption:
+    "Along the radius the ray meets the surface at normal incidence, so it reflects straight back along its own path. The dashed extension carries the line on to C behind the mirror.",
+  frame: { width: 140, height: 90 },
+  source: "Fig. 9.5",
+  elements: [
+    ...convexMirrorBase(),
+    arrow(xr3Start, xr3Hit, INCIDENT),
+    arrow(add(xr3Hit, mul(xr3Perp, 1.8)), add(xr3Start, mul(xr3Perp, 1.8)), s("ok", 0.55, "dash")),
+    line(xr3Hit, X_C, GUIDE),
+  ],
+  checks: [
+    { kind: "reflect", i: xr3B.iDeg, r: xr3B.rDeg, tolDeg: 1e-6 },
+    {
+      kind: "value",
+      label: "reflected ray reverses the incident ray",
+      actual: Math.abs(angleBetween(xr3B.out, sub(xr3Start, xr3Hit))),
+      expected: 0,
+      tol: 1e-6,
+    },
+  ],
+};
+
+/* 4. At the pole → equal angles with the axis, on the object side */
+const xr4Start = add(X_P, mul(dir(150), 40));
+const xr4B = bounce(X_P, X_C, sub(X_P, xr4Start));
+const xr4End = add(X_P, mul(xr4B.out, 36));
+
+export const rulePoleConvex: FigureSpec = {
+  id: "mirror-rule-pole-convex",
+  title: "Rule 4 on a convex mirror — a ray at the pole reflects symmetrically",
+  alt: "A ray striking the pole P of a convex mirror at 30 degrees to the principal axis is reflected into the same half-plane at 30 degrees on the other side of the axis, obeying i = r.",
+  caption:
+    "At the pole the principal axis is the normal, so the ray is reflected to the other side of the axis at the same angle and stays in front of the mirror.",
+  frame: { width: 140, height: 90 },
+  source: "Fig. 9.5",
+  elements: [
+    ...convexMirrorBase(),
+    arrow(xr4Start, X_P, INCIDENT),
+    arrow(X_P, xr4End, RAY),
+    ...angleMark(X_P, 150, 180, { r: 9, label: "i", labelR: 12.5 }),
+    ...angleMark(X_P, 180, 210, { r: 9, label: "r", labelR: 12.5 }),
+  ],
+  checks: [
+    { kind: "reflect", i: xr4B.iDeg, r: xr4B.rDeg, tolDeg: 1e-6 },
+    {
+      kind: "value",
+      label: "the drawn reflected ray follows the solved direction",
+      actual: angleBetween(xr4B.out, sub(xr4End, X_P)),
+      expected: 0,
+      tol: 1e-6,
+    },
+    {
+      kind: "value",
+      label: "the reflected ray stays in front of the mirror (x < P)",
+      actual: Math.sign(X_P.x - xr4End.x),
+      expected: 1,
+      tol: 0,
+    },
+  ],
+};
+
+/* ────────────────────────────────────────────────────────────────────────
+ * 6c. Image formation: one solved plate per placement
+ *
+ * The object, the mirror and the image are one scene. The mirror equation
+ * fixes the image, the two construction rays are bounced off the arc, and
+ * every plate asserts that both rays pass through the image tip (or, at F,
+ * that they leave parallel). Nothing is placed by eye.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+type MirrorRayMode = "parallel" | "focus" | "centre" | "pole";
+
+type MirrorImageCaseInput = {
+  id: string;
+  title: string;
+  alt: string;
+  caption: string;
+  kind: "concave" | "convex";
+  /** Foot of the object arrow, on the principal axis. */
+  objectX: number;
+  ho?: number;
+  /** The two construction rays the textbook uses for this placement. */
+  rays: readonly MirrorRayMode[];
+};
+
+const IC_FRAME = { width: 150, height: 90 };
+const IC_Y = 46;
+const IC_P: Vec = { x: 110, y: IC_Y };
+const IC_R = 30;
+
+function mirrorImageCase({ id, title, alt, caption, kind, objectX, ho = 5, rays }: MirrorImageCaseInput): FigureSpec {
+  const concave = kind === "concave";
+  const C: Vec = { x: IC_P.x + (concave ? -IC_R : IC_R), y: IC_Y };
+  const F: Vec = { x: IC_P.x + (concave ? -IC_R / 2 : IC_R / 2), y: IC_Y };
+  const focal = concave ? -IC_R / 2 : IC_R / 2;
+  const u = objectX - IC_P.x;
+  const v = 1 / (1 / focal - 1 / u);
+  const finite = Number.isFinite(v) && Math.abs(v) < 240;
+  /**
+   * The object stands above the axis on screen (−y), so a real image lands
+   * below it (+y) and an erect virtual image stays up with the object.
+   */
+  const B: Vec = { x: objectX, y: IC_Y - ho };
+  const I: Vec = finite ? { x: IC_P.x + v, y: IC_Y + (v / u) * ho } : B;
+  const virtual = finite && v > 0;
+
+  /**
+   * C and F letters sit in a band under the axis. A real image and its A′
+   * share that band, so a letter on the same column steps to the side with
+   * the most room; with nothing in the way it simply follows the object.
+   */
+  const blocked = finite && !virtual ? [I.x] : [];
+  const sider = (p: Vec) => {
+    let best: 1 | -1 = 1;
+    let bestGap = -Infinity;
+    for (const side of [1, -1] as const) {
+      const ink = p.x + side * 4.3;
+      const gap = blocked.length ? Math.min(...blocked.map((x) => Math.abs(x - ink) - 2.2)) : 0;
+      if (gap > bestGap) {
+        bestGap = gap;
+        best = side;
+      }
+    }
+    return best;
+  };
+  const letter = (p: Vec, text: string, side: 1 | -1, y = IC_Y + 7.6) =>
+    label({ x: p.x + side * 2.5, y }, text, {
+      math: true,
+      size: 3.1,
+      anchor: side > 0 ? "start" : "end",
+    });
+
+  const elements: Element[] = [
+    line({ x: 6, y: IC_Y }, { x: IC_FRAME.width - 4, y: IC_Y }, AXIS),
+    ...mirrorArc(C, IC_R, concave ? -38 : 142, concave ? 38 : 218, concave ? 1 : -1),
+    point(C),
+    point(F),
+    point(IC_P),
+    arrow({ x: objectX, y: IC_Y }, B, s("ink", 0.7)),
+    letter(C, "C", sider(C)),
+    letter(F, "F", sider(F)),
+    letter(IC_P, "P", concave ? 1 : -1),
+    label({ x: objectX - 2.6, y: B.y + 0.6 }, "A", { math: true, size: 3.1, anchor: "end" }),
+  ];
+
+  if (finite) {
+    elements.push(arrow({ x: I.x, y: IC_Y }, I, virtual ? VIRTUAL : s("ink", 0.7)));
+    // With the object at C the image tip sits on C's own column; shift A′
+    // clear of the C/F letter band so the two never collide.
+    const tipOnLetterColumn = !virtual && Math.abs(I.x - C.x) < 3;
+    elements.push(
+      label(
+        {
+          x: I.x - (tipOnLetterColumn ? 3.6 : 0),
+          y: I.y + (virtual ? -4.6 : 4.6),
+        },
+        "A′",
+        {
+          math: true,
+          size: 3.1,
+          anchor: tipOnLetterColumn ? "end" : "middle",
+        },
+      ),
+    );
+  }
+
+  const checks: LawCheck[] = [];
+  const dirs: Vec[] = [];
+
+  for (const mode of rays) {
+    if (mode === "parallel") {
+      const hit = hitCircle(B, { x: 1, y: 0 }, C, IC_R, concave ? "far" : "near");
+      const b = bounce(hit, C, { x: 1, y: 0 });
+      dirs.push(b.out);
+      elements.push(arrow(B, hit, INCIDENT));
+      if (virtual) {
+        elements.push(arrow(hit, add(hit, mul(b.out, 26)), RAY), line(hit, I, GUIDE));
+      } else {
+        elements.push(arrow(hit, add(hit, mul(b.out, (finite ? dist(hit, I) : 34) + 5)), RAY));
+      }
+      checks.push({ kind: "reflect", i: b.iDeg, r: b.rDeg, tolDeg: 1e-6 });
+      if (finite) {
+        checks.push({
+          kind: "value",
+          label: "the parallel ray reaches the image tip",
+          actual: distToLine(I, hit, b.out),
+          expected: 0,
+          tol: 1.2,
+        });
+      }
+    }
+
+    if (mode === "focus") {
+      const hit = hitCircle(B, sub(F, B), C, IC_R, concave ? "far" : "near");
+      const b = bounce(hit, C, sub(hit, B));
+      dirs.push(b.out);
+      elements.push(arrow(B, hit, INCIDENT), arrow(hit, add(hit, mul(b.out, 42)), RAY));
+      if (virtual) elements.push(line(hit, I, GUIDE));
+      checks.push({ kind: "reflect", i: b.iDeg, r: b.rDeg, tolDeg: 1e-6 });
+      if (finite) {
+        checks.push({
+          kind: "value",
+          label: "the focus ray reaches the image tip",
+          actual: distToLine(I, hit, b.out),
+          expected: 0,
+          tol: 1.2,
+        });
+      }
+    }
+
+    if (mode === "centre") {
+      const towardSurface = concave ? (objectX < C.x ? sub(C, B) : sub(B, C)) : sub(C, B);
+      const hit = hitCircle(B, towardSurface, C, IC_R, concave ? "far" : "near");
+      const b = bounce(hit, C, sub(hit, B));
+      dirs.push(b.out);
+      const back = unit(sub(B, hit));
+      const perp = { x: -back.y, y: back.x };
+      elements.push(
+        arrow(B, hit, INCIDENT),
+        arrow(add(hit, mul(perp, 1.5)), add(B, mul(perp, 1.5)), RAY),
+      );
+      if (virtual) elements.push(line(hit, I, GUIDE));
+      checks.push({ kind: "reflect", i: b.iDeg, r: b.rDeg, tolDeg: 1e-6 });
+      if (finite) {
+        checks.push({
+          kind: "value",
+          label: "the radial ray reaches the image tip",
+          actual: distToLine(I, hit, b.out),
+          expected: 0,
+          tol: 1.2,
+        });
+      }
+    }
+
+    if (mode === "pole") {
+      const b = bounce(IC_P, C, sub(IC_P, B));
+      dirs.push(b.out);
+      elements.push(arrow(B, IC_P, INCIDENT), arrow(IC_P, add(IC_P, mul(b.out, 34)), RAY));
+      if (virtual) elements.push(line(IC_P, I, GUIDE));
+      checks.push({ kind: "reflect", i: b.iDeg, r: b.rDeg, tolDeg: 1e-6 });
+      if (finite) {
+        checks.push({
+          kind: "value",
+          label: "the pole ray reaches the image tip",
+          actual: distToLine(I, IC_P, b.out),
+          expected: 0,
+          tol: 1.2,
+        });
+      }
+    }
+  }
+
+  if (!finite && dirs.length === 2) {
+    checks.push({
+      kind: "value",
+      label: "the reflected rays leave almost parallel (image at infinity)",
+      actual: angleBetween(dirs[0], dirs[1]),
+      expected: 0,
+      tol: 2,
+    });
+  }
+
+  return {
+    id,
+    title,
+    alt,
+    caption,
+    frame: IC_FRAME,
+    source: "Fig. 9.6",
+    elements,
+    checks,
+  };
+}
+
+/* At infinity: two parallel rays converge on F. No object arrow, no image height. */
+const infHitTop = hitCircle({ x: 14, y: 55 }, { x: 1, y: 0 }, { x: IC_P.x - IC_R, y: IC_Y }, IC_R, "far");
+const infHitBottom = hitCircle({ x: 14, y: 37 }, { x: 1, y: 0 }, { x: IC_P.x - IC_R, y: IC_Y }, IC_R, "far");
+const infTopB = bounce(infHitTop, { x: IC_P.x - IC_R, y: IC_Y }, { x: 1, y: 0 });
+const infBottomB = bounce(infHitBottom, { x: IC_P.x - IC_R, y: IC_Y }, { x: 1, y: 0 });
+
+export const concaveImageInfinity: FigureSpec = {
+  id: "mirror-image-object-at-infinity",
+  title: "Concave mirror — an object at infinity images at F",
+  alt: "Two parallel rays from a distant object strike a concave mirror above and below the axis and converge at the principal focus F, where the image forms.",
+  caption:
+    "Parallel rays from infinity are brought together at the focus: the image is real, inverted and very small, and it sits at F.",
+  frame: IC_FRAME,
+  source: "Fig. 9.6",
+  elements: [
+    line({ x: 6, y: IC_Y }, { x: IC_FRAME.width - 4, y: IC_Y }, AXIS),
+    ...mirrorArc({ x: IC_P.x - IC_R, y: IC_Y }, IC_R, -38, 38, 1),
+    arrow({ x: 14, y: 55 }, infHitTop, INCIDENT),
+    arrow({ x: 14, y: 37 }, infHitBottom, INCIDENT),
+    arrow(infHitTop, add(infHitTop, mul(infTopB.out, dist(infHitTop, { x: IC_P.x - IC_R / 2, y: IC_Y }) + 13)), RAY),
+    arrow(infHitBottom, add(infHitBottom, mul(infBottomB.out, dist(infHitBottom, { x: IC_P.x - IC_R / 2, y: IC_Y }) + 13)), RAY),
+    point({ x: IC_P.x - IC_R, y: IC_Y }),
+    point({ x: IC_P.x - IC_R / 2, y: IC_Y }),
+    point(IC_P),
+    label({ x: IC_P.x - IC_R, y: IC_Y + 6.9 }, "C", { math: true, size: 3.1 }),
+    label({ x: IC_P.x - IC_R / 2, y: IC_Y + 6.9 }, "F", { math: true, size: 3.1 }),
+    label({ x: IC_P.x + 3.4, y: IC_Y + 6.9 }, "P", { math: true, size: 3.1, anchor: "start" }),
+    label({ x: 8, y: 62 }, "parallel rays from a distant object", { anchor: "start", size: 2.8, color: "muted" }),
+  ],
+  checks: [
+    { kind: "reflect", i: infTopB.iDeg, r: infTopB.rDeg, tolDeg: 1e-6 },
+    { kind: "reflect", i: infBottomB.iDeg, r: infBottomB.rDeg, tolDeg: 1e-6 },
+    {
+      kind: "value",
+      label: "the reflected rays cross the axis at F",
+      actual: axisCrossX(infHitTop, infTopB.out, IC_Y),
+      expected: IC_P.x - IC_R / 2,
+      tol: 1,
+    },
+  ],
+};
+
+export const concaveImageBeyondC = mirrorImageCase({
+  id: "mirror-image-object-beyond-c",
+  title: "Concave mirror — object beyond C",
+  alt: "An object beyond the centre of curvature C. The ray parallel to the axis reflects through F and the ray through C returns along itself; the reflected rays meet between C and F, forming a small inverted real image.",
+  caption: "Object beyond C: the image lies between C and F — real, inverted and small.",
+  kind: "concave",
+  objectX: 66,
+  rays: ["parallel", "centre"],
+});
+
+export const concaveImageAtC = mirrorImageCase({
+  id: "mirror-image-object-at-c",
+  title: "Concave mirror — object at C",
+  alt: "An object standing at the centre of curvature C. The ray parallel to the axis reflects through F and the ray through F reflects parallel to the axis; they meet directly below C, giving an inverted image of the same size.",
+  caption: "Object at C: the image forms at C — real, inverted and the same size as the object.",
+  kind: "concave",
+  objectX: 80,
+  rays: ["parallel", "focus"],
+});
+
+export const concaveImageBetweenCF = mirrorImageCase({
+  id: "mirror-image-object-between-c-f",
+  title: "Concave mirror — object between C and F",
+  alt: "An object between the centre of curvature C and the focus F. The ray parallel to the axis reflects through F and the ray through F reflects parallel to the axis; they meet beyond C, forming a magnified inverted real image.",
+  caption: "Object between C and F: the image falls beyond C — real, inverted and large.",
+  kind: "concave",
+  objectX: 84,
+  rays: ["parallel", "focus"],
+});
+
+export const concaveImageAtF = mirrorImageCase({
+  id: "mirror-image-object-at-f",
+  title: "Concave mirror — object at F",
+  alt: "An object standing at the focus F. The ray parallel to the axis reflects through F and the ray along the radius through C returns along itself; the two reflected rays leave almost parallel to each other, so the image is at infinity.",
+  caption: "Object at F: the reflected rays leave parallel, so the image is at infinity — real, inverted and very large.",
+  kind: "concave",
+  objectX: 95,
+  rays: ["parallel", "centre"],
+});
+
+export const concaveImageBetweenFP = mirrorImageCase({
+  id: "mirror-image-object-between-f-p",
+  title: "Concave mirror — object between F and P",
+  alt: "An object between the focus F and the pole P. The ray along the radius through C returns along itself and the ray striking the pole reflects at equal angles; their backward extensions meet behind the mirror, forming an erect virtual image above the axis.",
+  caption: "Object between F and P: the reflected rays diverge, and their backward extensions meet behind the mirror — virtual, erect and large.",
+  kind: "concave",
+  objectX: 104,
+  rays: ["centre", "pole"],
+});
+
+export const convexImageAny = mirrorImageCase({
+  id: "mirror-image-convex",
+  title: "Convex mirror — object in front of the surface",
+  alt: "An object in front of a convex mirror. The ray parallel to the axis reflects outwards with its dashed extension through F, and the ray directed towards C returns along itself with its dashed extension through C; the extensions meet behind the mirror, between P and F, forming an erect virtual image.",
+  caption: "Convex mirror: wherever the object stands, the image is behind the mirror — virtual, erect and small.",
+  kind: "convex",
+  objectX: 88,
+  rays: ["parallel", "centre"],
+});
+
+/* ────────────────────────────────────────────────────────────────────────
  * 7–8. Cartesian sign convention, one figure per mirror
  *
  * Same scene as the construction figures: P at the origin of the frame, +x is
@@ -552,96 +1098,7 @@ export const signConventionConvex = signFigure({
   hi: 5.92307692307692,
 });
 
-/* ────────────────────────────────────────────────────────────────────────
- * 9. A real image from a concave mirror (object between F and C)
- * ──────────────────────────────────────────────────────────────────────── */
-
-const OBJ = {
-  axisY: 50,
-  C: { x: 58, y: 50 },
-  R: 44,
-  P: { x: 102, y: 50 },
-  F: { x: 80, y: 50 },
-  O: { x: 69, y: 50 },
-  I: { x: 36, y: 50 },
-  ho: 5,
-  hi: -10,
-};
-
-const objB: Vec = { x: OBJ.O.x, y: OBJ.axisY + OBJ.ho };
-const imgM: Vec = { x: OBJ.I.x, y: OBJ.axisY + OBJ.hi };
-
-/** Parallel ray: leaves B horizontally, bounces at N, crosses F, meets the image tip. */
-const parHit = hitCircle(objB, { x: 1, y: 0 }, OBJ.C, OBJ.R, "far");
-const parB = bounce(parHit, OBJ.C, { x: 1, y: 0 });
-
-/** Focus ray: from B through F, hits the lower half, leaves parallel to the axis. */
-const focHit = hitCircle(objB, sub(OBJ.F, objB), OBJ.C, OBJ.R, "far");
-const focB = bounce(focHit, OBJ.C, sub(focHit, objB));
-
 const endAtX = (from: Vec, d: Vec, x: number): Vec => ({ x, y: from.y + ((x - from.x) / d.x) * d.y });
-
-/** Perpendicular distance from p to the line through a along d. */
-const distToLine = (p: Vec, a: Vec, d: Vec): number => {
-  const u = unit(d);
-  return Math.abs((p.x - a.x) * u.y - (p.y - a.y) * u.x);
-};
-
-export const concaveRealImage: FigureSpec = {
-  id: "concave-real-image",
-  title: "A concave mirror forms a real, inverted image",
-  alt: "An object between the focus F and the centre of curvature C of a concave mirror. The ray from its tip drawn parallel to the axis reflects through F, and the ray through F reflects parallel to the axis; both reflected rays cross beyond C, where the inverted image stands.",
-  caption:
-    "Object between F and C, so the image falls beyond C: real, inverted and magnified. Both reflected rays were solved from the mirror surface, and they meet within a unit of the tip of the image.",
-  frame: { width: 140, height: 80 },
-  source: "Fig. 9.5",
-  elements: [
-    line({ x: 6, y: OBJ.axisY }, { x: 136, y: OBJ.axisY }, AXIS),
-    ...mirrorArc(OBJ.C, OBJ.R, -18, 18, 1),
-    arrow(OBJ.O, objB, s("ink", 0.7)),
-    arrow(OBJ.I, imgM, s("ink", 0.7)),
-    arrow(objB, parHit, INCIDENT),
-    arrow(parHit, endAtX(parHit, parB.out, 10), RAY),
-    arrow(objB, focHit, INCIDENT),
-    arrow(focHit, { x: 26, y: focHit.y }, RAY),
-    point(OBJ.C),
-    point(OBJ.F),
-    point(OBJ.P),
-    label({ x: OBJ.C.x, y: OBJ.axisY - 5.6 }, "C", { math: true, size: 3.2 }),
-    label({ x: OBJ.F.x, y: OBJ.axisY - 5.6 }, "F", { math: true, size: 3.2 }),
-    label({ x: OBJ.P.x + 3, y: OBJ.axisY - 5.6 }, "P", { math: true, size: 3.2, anchor: "start" }),
-    label({ x: OBJ.O.x - 2.5, y: OBJ.axisY + OBJ.ho - 2.5 }, "h_o (+)", { anchor: "end", size: 3 }),
-    label({ x: OBJ.I.x - 2.5, y: OBJ.axisY + OBJ.hi + 2.5 }, "h_i (−)", { anchor: "end", size: 3 }),
-    ...dimension(OBJ.I.x, OBJ.P.x, 30, "v", 27.4),
-    ...dimension(OBJ.O.x, OBJ.P.x, 20, "u", 17.4),
-    label({ x: 104, y: 72 }, "object between F and C", { anchor: "end", size: 2.9, color: "muted" }),
-  ],
-  checks: [
-    { kind: "reflect", i: parB.iDeg, r: parB.rDeg, tolDeg: 1e-6 },
-    { kind: "reflect", i: focB.iDeg, r: focB.rDeg, tolDeg: 1e-6 },
-    {
-      kind: "value",
-      label: "the parallel ray crosses the axis at F",
-      actual: axisCrossX(parHit, parB.out, OBJ.axisY),
-      expected: OBJ.F.x,
-      tol: 1,
-    },
-    {
-      kind: "value",
-      label: "the parallel ray passes through the image tip",
-      actual: distToLine(imgM, parHit, parB.out),
-      expected: 0,
-      tol: 1,
-    },
-    {
-      kind: "value",
-      label: "the focus ray passes through the image tip",
-      actual: distToLine(imgM, focHit, focB.out),
-      expected: 0,
-      tol: 1.5,
-    },
-  ],
-};
 
 /* ────────────────────────────────────────────────────────────────────────
  * 10. The mirror-equation proof, drawn from the same solved scene
@@ -1927,7 +2384,7 @@ export const refractionHeaderCrossing: FigureSpec = {
   alt: "An incident ray crosses a horizontal boundary and bends into the second transparent medium.",
   caption: "A ray changes direction when it crosses the boundary between two transparent media.",
   frame: { width: 120, height: 52 },
-  labelSize: 2.8,
+  labelSize: 3.2,
   elements: [
     body([vec(0, 0), vec(120, 0), vec(120, 26), vec(0, 26)], "glass"),
     line(vec(0, 26), vec(120, 26), s("ink", 1)),
@@ -2130,7 +2587,7 @@ export const refractionSnellDiagram: FigureSpec = {
   alt: "A ray crosses a boundary; i and r are measured from the dashed normal at the point of incidence.",
   caption: "Media 1 and 2 with the incident angle i, refracted angle r and normal N.",
   frame: { width: 72, height: 48 },
-  labelSize: 2.8,
+  labelSize: 3.2,
   elements: [
     body([vec(0, 0), vec(72, 0), vec(72, 24), vec(0, 24)], "glass"),
     line(vec(0, 24), vec(72, 24), s("ink", 1)),
@@ -2160,15 +2617,29 @@ export const refractionSnellDiagram: FigureSpec = {
   ],
 };
 
-const RF_DS_I1 = SLAB_TRACE.events[0].angleOfIncidence;
-const RF_DS_R1 = SLAB_TRACE.events[0].angleAfter;
-const RF_DS_R2 = SLAB_TRACE.events[1].angleOfIncidence;
-const RF_DS_I2 = SLAB_TRACE.events[1].angleAfter;
-const RF_DS_D = dir(SLAB_INCIDENCE);
-const RF_DS_Q = add(SLAB_TRACE.points[2], mul(RF_DS_D, 12));
+/* The section figure runs the light bottom-to-top: it enters the left face low
+ * and leaves the right face high, so the emergent ray climbs. */
+const SLAB_UP_FROM: Vec = { x: 16, y: 15 };
+const SLAB_UP_INCIDENCE = 30;
+const SLAB_UP_TRACE = traceRay({
+  from: SLAB_UP_FROM,
+  angleDeg: SLAB_UP_INCIDENCE,
+  bodies: [SLAB],
+  tail: 26,
+});
+const SLAB_UP_IN = SLAB_UP_TRACE.events[0];
+const SLAB_UP_OUT = SLAB_UP_TRACE.events[1];
+const SLAB_UP_INSIDE = angleOf(SLAB_UP_TRACE.points[1], SLAB_UP_TRACE.points[2]);
+
+const RF_DS_I1 = SLAB_UP_IN.angleOfIncidence;
+const RF_DS_R1 = SLAB_UP_IN.angleAfter;
+const RF_DS_I2 = SLAB_UP_OUT.angleOfIncidence;
+const RF_DS_R2 = SLAB_UP_OUT.angleAfter;
+const RF_DS_D = dir(SLAB_UP_INCIDENCE);
+const RF_DS_Q = add(SLAB_UP_TRACE.points[2], mul(RF_DS_D, 12));
 const RF_DS_FOOT = add(
-  SLAB_TRACE.points[1],
-  mul(RF_DS_D, dot(sub(RF_DS_Q, SLAB_TRACE.points[1]), RF_DS_D)),
+  SLAB_UP_TRACE.points[1],
+  mul(RF_DS_D, dot(sub(RF_DS_Q, SLAB_UP_TRACE.points[1]), RF_DS_D)),
 );
 const RF_DS_SHIFT = slabLateralShift(40, RF_DS_I1, 1.5)!;
 
@@ -2176,54 +2647,60 @@ export const refractionSlabFourAngles: FigureSpec = {
   id: "refraction-slab-four-angles",
   title: "Parallel-sided slab: four angles and lateral shift",
   alt:
-    "A ray enters a rectangular slab at i₁, refracts at r₁, meets the second face at i₂ and emerges at r₂; the emergent ray is parallel to the incident ray and shifted sideways.",
+    "A ray climbs into a rectangular slab through its lower left face at i₁, bends to r₁, meets the upper right face at i₂ and emerges at r₂; the emergent ray is parallel to the incident ray and shifted sideways.",
   caption:
     "The parallel faces give r₁ = i₂; Snell’s law at both faces then gives i₁ = r₂. The emergent ray is parallel to the incident ray.",
   frame: { width: 132, height: 84 },
   labelSize: 3,
   elements: [
     body(SLAB.polygon, "glassStrong"),
-    arrow(SLAB_TRACE.points[0], SLAB_TRACE.points[1], INCIDENT),
-    arrow(SLAB_TRACE.points[1], SLAB_TRACE.points[2], RAY),
-    arrow(SLAB_TRACE.points[2], SLAB_TRACE.points[3], EMERGENT),
-    line(SLAB_TRACE.points[1], add(SLAB_TRACE.points[1], mul(RF_DS_D, 58)), s("muted", 0.4, "dot")),
-    ...normal(SLAB_TRACE.points[1], 0, 12),
-    ...normal(SLAB_TRACE.points[2], 0, 10),
-    ...angleMark(SLAB_TRACE.points[1], 150, 180, { r: 8, label: "i₁", labelR: 11.5, color: "hot" }),
-    ...angleMark(SLAB_TRACE.points[1], SLAB_INSIDE + 360, 360, {
-      r: 5.5,
+    arrow(SLAB_UP_TRACE.points[0], SLAB_UP_TRACE.points[1], INCIDENT),
+    arrow(SLAB_UP_TRACE.points[1], SLAB_UP_TRACE.points[2], RAY),
+    arrow(SLAB_UP_TRACE.points[2], SLAB_UP_TRACE.points[3], EMERGENT),
+    line(SLAB_UP_TRACE.points[1], add(SLAB_UP_TRACE.points[1], mul(RF_DS_D, 58)), s("muted", 0.4, "dot")),
+    ...normal(SLAB_UP_TRACE.points[1], 0, 12),
+    ...normal(SLAB_UP_TRACE.points[2], 0, 10),
+    ...angleMark(SLAB_UP_TRACE.points[1], 180, 180 + SLAB_UP_INCIDENCE, {
+      r: 8,
+      label: "i₁",
+      labelR: 11.5,
+      color: "hot",
+    }),
+    ...angleMark(SLAB_UP_TRACE.points[1], 0, SLAB_UP_INSIDE, {
+      r: 8,
       label: "r₁",
-      labelR: 10,
+      labelR: 15,
       color: "ray",
     }),
-    ...angleMark(SLAB_TRACE.points[2], SLAB_INSIDE + 180, 180, {
-      r: 5.5,
-      label: "r₂",
-      labelR: 9.5,
-      color: "ray",
-    }),
-    ...angleMark(SLAB_TRACE.points[2], SLAB_OUT.outDeg + 360, 360, {
-      r: 7,
+    ...angleMark(SLAB_UP_TRACE.points[2], 180, 180 + SLAB_UP_INSIDE, {
+      r: 8,
       label: "i₂",
+      labelR: 14.5,
+      color: "ray",
+    }),
+    ...angleMark(SLAB_UP_TRACE.points[2], 0, SLAB_UP_INCIDENCE, {
+      r: 7,
+      label: "r₂",
       labelR: 10.5,
       color: "ok",
     }),
     line(RF_DS_FOOT, RF_DS_Q, s("ok", 0.5, "dash")),
-    label(vec(102, 33), "lateral shift", { anchor: "start", size: 2.4, color: "ok" }),
-    label(vec(35, 54), "N₁", { anchor: "end", size: 2.7, color: "muted" }),
-    label(vec(93, 40), "N₂", { anchor: "start", size: 2.7, color: "muted" }),
-    label(vec(6, 78), "Medium 1 (n₁)", { anchor: "start", size: 2.6, color: "muted" }),
-    label(vec(68, 27), "Medium 2 (n₂)", { anchor: "middle", size: 2.6, color: "muted" }),
+    label(vec(102, 45.5), "lateral shift", { anchor: "start", size: 2.4, color: "ok" }),
+    label(vec(35, 37.5), "N₁", { anchor: "end", size: 2.7, color: "muted" }),
+    label(vec(95, 41.2), "N₂", { anchor: "start", size: 2.7, color: "muted" }),
+    label(vec(6, 7), "Medium 1 (n₁)", { anchor: "start", size: 2.6, color: "muted" }),
+    label(vec(68, 22), "Medium 2 (n₂)", { anchor: "middle", size: 2.6, color: "muted" }),
+    label(vec(128, 67), "∥ incident", { anchor: "end", size: 2.8, color: "ok" }),
   ],
   checks: [
     { kind: "snell", i: RF_DS_I1, r: RF_DS_R1, n1: 1, n2: 1.5 },
-    { kind: "snell", i: RF_DS_R2, r: RF_DS_I2, n1: 1.5, n2: 1 },
-    { kind: "value", label: "r₂ = r₁", actual: RF_DS_R2, expected: RF_DS_R1, tol: 1e-9 },
-    { kind: "value", label: "i₂ = i₁", actual: RF_DS_I2, expected: RF_DS_I1, tol: 1e-9 },
+    { kind: "snell", i: RF_DS_I2, r: RF_DS_R2, n1: 1.5, n2: 1 },
+    { kind: "value", label: "r₁ = i₂", actual: RF_DS_I2, expected: RF_DS_R1, tol: 1e-9 },
+    { kind: "value", label: "i₁ = r₂", actual: RF_DS_R2, expected: RF_DS_I1, tol: 1e-9 },
     {
       kind: "value",
       label: "emergent ray parallel to incident ray",
-      actual: Math.abs(SLAB_OUT.outDeg - SLAB_IN.inDeg),
+      actual: Math.abs(SLAB_UP_OUT.outDeg - SLAB_UP_IN.inDeg),
       expected: 0,
       tol: 1e-9,
     },
@@ -2240,21 +2717,21 @@ export const refractionSlabFourAngles: FigureSpec = {
 export const refractionParallelEmergence: FigureSpec = {
   id: "refraction-parallel-emergence",
   title: "Incident and emergent rays are parallel",
-  alt: "Two separated arrows point in the same direction, showing that the emergent ray is parallel to the incident ray.",
+  alt: "Two separated arrows both climbing to the right, showing that the emergent ray is parallel to the incident ray.",
   caption: "The emergent ray is parallel to the incident ray.",
-  frame: { width: 100, height: 44 },
-  labelSize: 2.8,
+  frame: { width: 100, height: 46 },
+  labelSize: 3.3,
   elements: [
-    arrow(vec(8, 36), vec(48, 12.94), INCIDENT),
-    arrow(vec(54, 30), vec(94, 6.94), EMERGENT),
-    label(vec(8, 41), "incident ray", { anchor: "start", size: 2.5, color: "hot" }),
-    label(vec(94, 15), "emergent ray", { anchor: "end", size: 2.5, color: "ok" }),
+    arrow(vec(8, 9), vec(48, 32.09), INCIDENT),
+    arrow(vec(54, 15), vec(94, 38.09), EMERGENT),
+    label(vec(8, 4.4), "incident ray", { anchor: "start", size: 2.5, color: "hot" }),
+    label(vec(94, 43), "emergent ray", { anchor: "end", size: 2.5, color: "ok" }),
   ],
   checks: [
     {
       kind: "value",
       label: "drawn rays are parallel",
-      actual: angleBetween(sub(vec(48, 12.94), vec(8, 36)), sub(vec(94, 6.94), vec(54, 30))),
+      actual: angleBetween(sub(vec(48, 32.09), vec(8, 9)), sub(vec(94, 38.09), vec(54, 15))),
       expected: 0,
       tol: 1e-3,
     },
@@ -2287,7 +2764,7 @@ export const refractionApparentConcept: FigureSpec = {
     point(RF_AC_O, 1.1),
     point(RF_AC_IMAGE, 1.1, "warn"),
     circle(RF_AC_EYE, 3, { stroke: INK, fill: null }),
-    label(vec(43, 11), "O", { anchor: "end", size: 3, math: true }),
+    label(vec(43, 14.5), "O", { anchor: "end", size: 3, math: true }),
     label(vec(43, 23), "O′", { anchor: "end", size: 3, math: true, color: "warn" }),
     label(vec(76, 68), "eye", { anchor: "start", size: 2.6, color: "muted" }),
     label(vec(76, 24), "virtual image", { anchor: "start", size: 2.5, color: "warn" }),
@@ -2420,7 +2897,7 @@ export const tirHeaderBounces: FigureSpec = {
   alt: "A ray zig-zags inside a denser strip, reflecting at each boundary with the rarer medium; no ray escapes into the rarer medium.",
   caption: "Repeated total internal reflection keeps the ray inside the denser medium.",
   frame: { width: 150, height: 64 },
-  labelSize: 2.8,
+  labelSize: 3.4,
   elements: [
     body([vec(0, TH_BOT), vec(150, TH_BOT), vec(150, TH_TOP), vec(0, TH_TOP)], "glassStrong"),
     line(vec(0, TH_TOP), vec(150, TH_TOP), s("ink", 1)),
@@ -2466,7 +2943,7 @@ export const tirPureReflection: FigureSpec = {
   alt: "An incident ray reaches a horizontal boundary and the entire ray reflects back into the first medium; no refracted ray is drawn.",
   caption: "Pure reflection: the entire ray returns to Medium 1.",
   frame: { width: 140, height: 92 },
-  labelSize: 2.8,
+  labelSize: 3.3,
   elements: [
     line(vec(4, 50), vec(136, 50), s("ink", 1)),
     ...normal(PB1.p, 90, 22, { text: "N" }),
@@ -2500,7 +2977,7 @@ export const tirPureRefraction: FigureSpec = {
   alt: "An incident ray reaches a horizontal boundary and bends into the second medium; no reflected ray is drawn.",
   caption: "Pure refraction: the ray bends into Medium 2.",
   frame: { width: 140, height: 92 },
-  labelSize: 2.8,
+  labelSize: 3.3,
   elements: [
     line(vec(4, 50), vec(136, 50), s("ink", 1)),
     ...normal(PB2.p, 90, 22, { text: "N" }),
@@ -2534,7 +3011,7 @@ export const tirPartialSplit: FigureSpec = {
   alt: "At a denser-to-rarer boundary an incident ray divides into a reflected ray in the denser medium and a refracted ray in the rarer medium.",
   caption: "In most real cases both partial reflection and refraction occur together.",
   frame: { width: 148, height: 90 },
-  labelSize: 2.8,
+  labelSize: 3.3,
   elements: [
     body([vec(0, 0), vec(148, 0), vec(148, 50), vec(0, 50)], "glassStrong"),
     line(vec(0, 50), vec(148, 50), s("ink", 1)),
@@ -2571,7 +3048,7 @@ export const tirCriticalAngle: FigureSpec = {
   alt: "From the denser lower medium a ray hits the boundary at the critical angle; the refracted ray runs exactly along the interface.",
   caption: "At i = i_c the refracted ray travels along the boundary: r = 90°.",
   frame: { width: 140, height: 88 },
-  labelSize: 2.8,
+  labelSize: 3.3,
   elements: [
     body([vec(0, 0), vec(140, 0), vec(140, 46), vec(0, 46)], "glassStrong"),
     line(vec(0, 46), vec(140, 46), s("ink", 1.2)),
@@ -2654,7 +3131,7 @@ function tirCaseSpec(index: 0 | 1 | 2): FigureSpec {
           ? "i = i_c: the refracted ray grazes the boundary."
           : "i < i_c: the ray refracts into the rarer medium.",
     frame: { width: 100, height: 92 },
-    labelSize: 2.8,
+    labelSize: 3.2,
     elements: [
       body([vec(0, 0), vec(100, 0), vec(100, 52), vec(0, 52)], "glassStrong"),
       line(vec(0, 52), vec(100, 52), s("ink", 1.1)),
@@ -2698,7 +3175,7 @@ export const tirFocused: FigureSpec = {
   alt: "A ray in the denser medium strikes the boundary above the critical angle and is reflected completely back; the rarer medium above is empty of rays.",
   caption: "i > i_c: the entire ray returns to the denser medium.",
   frame: { width: 140, height: 92 },
-  labelSize: 2.9,
+  labelSize: 3.3,
   elements: [
     body([vec(0, 0), vec(140, 0), vec(140, 50), vec(0, 50)], "glassStrong"),
     line(vec(0, 50), vec(140, 50), s("ink", 1.2)),
@@ -2783,7 +3260,7 @@ export const tirFibreLongitudinal: FigureSpec = {
   alt: "A ray zig-zags down the core of an optical fibre, reflecting at each core-cladding boundary with marked reflection points; it does not escape into the cladding.",
   caption: "Repeated reflections guide the ray forward inside the core (n₁ > n₂, i > i_c).",
   frame: { width: 150, height: 70 },
-  labelSize: 2.7,
+  labelSize: 3.2,
   elements: [
     body([vec(0, 16), vec(150, 16), vec(150, 54), vec(0, 54)], "glass"),
     body([vec(0, FL_BOT), vec(150, FL_BOT), vec(150, FL_TOP), vec(0, FL_TOP)], "glassStrong"),
@@ -2819,7 +3296,7 @@ export const tirTelecomSignal: FigureSpec = {
   alt: "A straight optical fibre with a ray and signal dots travelling along it, representing telecommunications.",
   caption: "Signals travel in the form of light.",
   frame: { width: 100, height: 42 },
-  labelSize: 2.5,
+  labelSize: 3.2,
   elements: [
     body([vec(4, 10), vec(96, 10), vec(96, 30), vec(4, 30)], "glassStrong"),
     arrow(vec(8, 20), vec(88, 20), TIR_IN),
@@ -2837,7 +3314,7 @@ export const tirEndoscope: FigureSpec = {
   alt: "A slender fibre with a viewing tip, representing the medical use of optical fibres in endoscopy.",
   caption: "Used in endoscopy.",
   frame: { width: 100, height: 46 },
-  labelSize: 2.5,
+  labelSize: 3.2,
   elements: [
     body([vec(6, 16), vec(72, 16), vec(72, 26), vec(6, 26)], "glassStrong"),
     line(vec(72, 21), vec(86, 21), s("ok", 0.9)),
@@ -3262,14 +3739,27 @@ export const RAY_OPTICS_FIGURES: readonly FigureSpec[] = [
   refractingTelescope,
   cassegrain,
   planeReflection,
-  concaveMirrorTerms,
-  convexMirrorTerms,
+  sphericalMirrorTerms,
+  planeMirrorType,
+  concaveMirrorType,
+  convexMirrorType,
   ruleParallel,
   ruleFocus,
   ruleCentre,
   rulePole,
+  ruleParallelConvex,
+  ruleFocusConvex,
+  ruleCentreConvex,
+  rulePoleConvex,
   signConventionConcave,
   signConventionConvex,
-  concaveRealImage,
+  concaveImageInfinity,
+  concaveImageBeyondC,
+  concaveImageAtC,
+  concaveImageBetweenCF,
+  concaveImageAtF,
+  concaveImageBetweenFP,
+  convexImageAny,
   mirrorEquationGeometry,
 ];
+
