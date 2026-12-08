@@ -73,7 +73,7 @@ export const chapters: Record<string, Chapter[]> = {
     { id: "ph-06", subjectSlug: "physics", number: 6, title: "Electromagnetic Induction", slug: "electromagnetic-induction", },
     { id: "ph-07", subjectSlug: "physics", number: 7, title: "Alternating Current", slug: "alternating-current", },
     { id: "ph-08", subjectSlug: "physics", number: 8, title: "Electromagnetic Waves", slug: "electromagnetic-waves", },
-    { id: "ph-09", subjectSlug: "physics", number: 9, title: "Ray Optics and Optical Instruments", slug: "ray-optics-and-optical-instruments", },
+    { id: "ph-09", subjectSlug: "physics", number: 9, title: "Ray Optics and Optical Instruments", slug: "ray-optics-and-optical-instruments", workStatus: "in-progress", },
     { id: "ph-10", subjectSlug: "physics", number: 10, title: "Wave Optics", slug: "wave-optics", },
     { id: "ph-11", subjectSlug: "physics", number: 11, title: "Dual Nature of Radiation and Matter", slug: "dual-nature-of-radiation-and-matter", },
     { id: "ph-12", subjectSlug: "physics", number: 12, title: "Atoms", slug: "atoms", },

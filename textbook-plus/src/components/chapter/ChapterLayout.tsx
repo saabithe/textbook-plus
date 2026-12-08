@@ -10,6 +10,7 @@ import { ReadingProgress } from "./ReadingProgress";
 import { AnnotationLayer } from "@/components/annotate/AnnotationLayer";
 import { PracticeSession } from "@/components/practice/PracticeSession";
 import { FlashcardDeck } from "@/components/flashcard/FlashcardDeck";
+import { ChapterStatusPill } from "@/components/subject/ChapterStatusPill";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -169,9 +170,12 @@ export function ChapterLayout({
         />
         <div className="flex items-start justify-between gap-6">
           <div className="min-w-0">
-            <p className="t-micro" style={{ color: subjectColor }}>
-              {eyebrow}
-            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <p className="t-micro" style={{ color: subjectColor }}>
+                {eyebrow}
+              </p>
+              {chapter.workStatus && <ChapterStatusPill status={chapter.workStatus} />}
+            </div>
             <h1 className="t-h1 mt-3">
               {chapter.titleArabic ? (
                 <span dir="rtl" className="arabic-font">
